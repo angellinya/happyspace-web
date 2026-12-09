@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 
-Sitemap: https://www.happyspacewellbeing.com/sitemap-index.xml
+Sitemap: https://happyspacewellbeing.com/sitemap-index.xml

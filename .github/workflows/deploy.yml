@@ -20,7 +20,7 @@ concurrency:
 env:
   # The live address (also set as the custom domain in Settings → Pages).
   # For a hidden test copy elsewhere, change SITE_URL and set PUBLIC_NOINDEX to 'true'.
-  SITE_URL: https://www.happyspacewellbeing.com
+  SITE_URL: https://happyspacewellbeing.com
   PUBLIC_NOINDEX: 'false'
 
 jobs:

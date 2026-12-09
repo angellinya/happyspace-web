@@ -84,7 +84,7 @@ The access key lives in `src/lib/forms.ts`. It is public by design (it can only 
 
 The site is published by `.github/workflows/deploy.yml` on every push to `main`, and rebuilt every morning so past events drop off on their own.
 
-- **Address:** `https://www.happyspacewellbeing.com`, set as `SITE_URL` in the workflow (it controls canonical links, the sitemap and social previews) and as the custom domain in the repo's Settings → Pages. `happyspacewellbeing.com` without www redirects to it.
+- **Address:** `https://happyspacewellbeing.com`, set as `SITE_URL` in the workflow (it controls canonical links, the sitemap and social previews) and as the custom domain in the repo's Settings → Pages. `www.happyspacewellbeing.com` redirects to it.
 - **DNS** (managed in Squarespace → Domains): four `A` records for `@` pointing to GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record `www` → `angellinya.github.io`.
 - **Test copies:** to publish somewhere hidden from search engines, change `SITE_URL` and set `PUBLIC_NOINDEX: 'true'`.
 

@@ -113,7 +113,7 @@ config = {
   "publish_mode": "simple",
   "media_folder": "src/assets/uploads",
   "public_folder": "uploads",
-  "site_url": "https://www.happyspacewellbeing.com",
+  "site_url": "https://happyspacewellbeing.com",
   "locale": "tr",
   "collections": collections,
 }
