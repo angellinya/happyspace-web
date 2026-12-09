@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { alternatesFor, type Lang } from '../i18n/config';
+import { getEntry, render } from 'astro:content';
+import { fullDate, parseLocal } from '../lib/dates';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const entry = await getEntry('legal', `${lang}/privacy`);
+if (!entry) throw new Error('Missing privacy notice');
+const { Content } = await render(entry);
+const updated = fullDate(parseLocal(entry.data.updated), lang);
+---
+<Base lang={lang} title={entry.data.title} description={entry.data.description} alternates={alternatesFor('privacy')}>
+  <PageHero label={lang === 'tr' ? 'Yasal' : 'Legal'} title={entry.data.title} lead={`${lang === 'tr' ? 'Son güncelleme' : 'Last updated'}: ${updated}`} />
+  <section class="section" style="padding-top: 0">
+    <div class="wrap"><div class="prose prose--legal"><Content /></div></div>
+  </section>
+</Base>

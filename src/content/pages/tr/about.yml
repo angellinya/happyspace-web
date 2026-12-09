@@ -1,0 +1,65 @@
+# Hakkımızda — Türkçe
+meta:
+  title: Hakkımızda
+  description: HappySpace, psikoloji eğitimli iki kız kardeş tarafından kuruldu. Psikoloji, nörobilim ve farkındalığı gündelik hayatla buluşturan felsefemizi ve kurucularımızı tanıyın.
+
+hero:
+  label: Hakkımızda
+  title: "Psikolojinin kültürle, bilimin gündelik hayatla buluştuğu yer."
+  lead: HappySpace, iki kız kardeş psikolog tarafından; ortak bir vizyon ve uzun soluklu bir yolculuk niyetiyle kuruldu.
+
+story:
+  label: Hikayemiz
+  statement: "Bilimsel derinliği şefkatli bir alanla buluşturmak."
+  body: |
+    HappySpace'i kurarken bir klinik ya da bir terapi platformu hayal etmedik. Hayal ettiğimiz şey, insanların kendileriyle ve çevreleriyle daha farkındalıklı, daha şefkatli ve daha anlamlı bir ilişki kurabilecekleri bir alandı.
+
+    Psikoloji, nörobilim ve farkındalık üzerine öğrendiklerimizi; danışmanlık, eğitim ve retreat alanlarında gündelik hayatın içine taşıyoruz. Bilgiyi bir sınıfta bırakmak yerine, bir sofraya, bir yürüyüşe, bir sohbete dönüştürmeyi seviyoruz.
+
+    Bizim için iyi oluş, kişinin kendini düzeltmesi ya da optimize etmesi değil. Kendini merakla tanıması, zorluklarla daha esnek bir ilişki kurması ve onun için gerçekten önemli olana doğru yaşayabilmesi.
+
+founders:
+  label: Kurucular
+  title: "Ayşıl & Aynil."
+  lead: İkimiz de üçüncü dalga psikolojik yaklaşımlardan besleniyoruz. Çalışmalarımızda tanıların ötesine bakmayı, kişinin yaşamla kurduğu ilişkiyi merkeze almayı önemsiyoruz.
+  people:
+    - key: aysil
+      name: Ayşıl
+      role: Psikolog · Mindfulness uzmanı
+      image: images/founder-aysil.jpg
+      imageAlt: Psikolog Ayşıl'ın siyah beyaz portresi.
+      credentials:
+        - "Psikoloji Yüksek Lisansı (MSc), onur derecesiyle — Ulster University"
+        - "Varoluşçu Terapi ve Nöropsikanaliz — Dr. Anna Scarnà · University of Oxford"
+        - "Kabul ve Adanmışlık Terapisi (ACT): ileri düzey eğitim, süpervizyon ve süreç odaklı terapi — Dr. İbrahim Bilgen · ACT Türkiye"
+        - "Travma ve The Heart of ACT — Dr. Robyn Walser"
+        - "İlişkisel Çerçeve Kuramı (RFT) — Dr. Siri Ming"
+        - "Depresyonda ACT — Jim Lucas · Contextual Consulting"
+        - "Obsesif Kompulsif Bozuklukta (OKB) ACT — Dr. Patricia Zurita Ona"
+        - "Yetişkinlerle Bilişsel Davranışçı Terapi (BDT) — Prof. Dr. Mehmet Zihni Sungur · EABCT ve KDTD"
+        - "Farkındalığa Dayalı Stres Azaltma (MBSR) ve Farkındalığa Dayalı Şefkatli Yaşam (MBCL) eğitimi — Dr. İhsan Yelkencioğlu · Ben İnsan Akademi"
+        - "Wellbeing Mentorluk Programı — Trusthuman Academy"
+        - "British Psychological Society (BPS) üyesi"
+    - key: aynil
+      name: Aynil
+      role: Psikolog · Nörobilim uzmanı
+      image: images/founder-aynil.jpg
+      imageAlt: Psikolog Aynil'in, tarihi bir taş binanın önünde çekilmiş siyah beyaz portresi.
+      credentials:
+        - "Psikoloji Lisansı (BSc), onur derecesiyle — University of Surrey"
+        - "Uygulamalı Nörobilim Yüksek Lisansı (MSc) — King's College London"
+        - "Kabul ve Adanmışlık Terapisi (ACT): ileri düzey eğitim, süpervizyon ve süreç odaklı terapi — Dr. İbrahim Bilgen · ACT Türkiye"
+        - "Travmada süreç odaklı ACT — Dr. Robyn Walser"
+        - "İlişkisel Çerçeve Kuramı (RFT) — Dr. Siri Ming"
+        - "Depresyonda ACT — Jim Lucas · Contextual Consulting"
+        - "Obsesif Kompulsif Bozuklukta (OKB) ACT — Dr. Patricia Zurita Ona"
+        - "Fiziksel sağlık sorunlarında ACT — Dr. Ray Owen"
+        - "Yetişkinlerle Bilişsel Davranışçı Terapi (BDT) — Prof. Dr. Mehmet Zihni Sungur · EABCT ve KDTD"
+        - "Çocuk ve ergenlerle Bilişsel Davranışçı Terapi — EABCT ve KDTD"
+        - "Wellbeing Mentorluk Programı — Trusthuman Academy"
+        - "British Psychological Society (BPS) üyesi"
+
+approach:
+  label: Yaklaşımımız
+  quote: "Kendini optimize etmeye değil, kendinle yaşamaya davet."
+  cta: Deneyimleri keşfet

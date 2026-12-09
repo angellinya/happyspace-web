@@ -1,0 +1,149 @@
+---
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Label from '../components/Label.astro';
+import LangChips from '../components/LangChips.astro';
+import Form from '../components/Form.astro';
+import EventRow from '../components/EventRow.astro';
+import { eventPath, path, type Alternates, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getEvents, isUpcoming, type Event } from '../lib/content';
+import { fullDate, time, weekday } from '../lib/dates';
+import { img } from '../lib/images';
+import { render } from 'astro:content';
+
+interface Props { event: Event; lang: Lang }
+const { event, lang } = Astro.props;
+const t = useT(lang);
+const d = event.data;
+const { Content } = await render(event);
+
+const all = await getEvents();
+const alt = all.find((e) => e.lang !== lang && e.data.translationKey === d.translationKey);
+const alternates: Alternates = { [lang]: eventPath(event.slug, lang) };
+if (alt) alternates[alt.lang] = eventPath(alt.slug, alt.lang);
+const others = all.filter((e) => e.lang === lang && e.id !== event.id && isUpcoming(e)).slice(0, 2);
+const upcoming = isUpcoming(event);
+
+// Every event page carries a wide photograph; if an event has none, a calm image for its type stands in.
+const fallbackImage: Record<string, string> = {
+  workshop: 'images/studio-practice.jpg',
+  talk: 'images/forest-light.jpg',
+  programme: 'images/studio-practice.jpg',
+  retreat: 'images/hero-daybeds.jpg',
+  gathering: 'images/still-life-ritual.jpg',
+};
+const image = d.image ?? fallbackImage[d.type];
+
+const sameDay = event.endObj && fullDate(event.endObj, lang) === fullDate(event.startObj, lang);
+const whenText = event.endObj && !sameDay
+  ? `${fullDate(event.startObj, lang)} – ${fullDate(event.endObj, lang)}`
+  : `${weekday(event.startObj, lang)}, ${fullDate(event.startObj, lang)}`;
+const timeText = d.schedule ?? `${time(event.startObj, lang)}${event.endObj ? ` – ${time(event.endObj, lang)}` : ''}`;
+
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: d.title,
+  description: d.summary,
+  startDate: event.startObj.toISOString(),
+  ...(event.endObj && { endDate: event.endObj.toISOString() }),
+  eventAttendanceMode:
+    d.format === 'online' ? 'https://schema.org/OnlineEventAttendanceMode'
+    : d.format === 'inperson' ? 'https://schema.org/OfflineEventAttendanceMode'
+    : 'https://schema.org/MixedEventAttendanceMode',
+  eventStatus: 'https://schema.org/EventScheduled',
+  inLanguage: d.languages.map((l) => (l === 'tr' ? 'tr-TR' : 'en')),
+  location: d.format === 'online' ? { '@type': 'VirtualLocation', url: new URL(eventPath(event.slug, lang), Astro.site).href } : { '@type': 'Place', name: d.location },
+  organizer: { '@type': 'Organization', name: 'HappySpace Wellbeing', url: Astro.site?.href },
+};
+---
+
+<Base lang={lang} title={d.title} description={d.summary} alternates={alternates} ogType="event" ogImage={img(image)} jsonLd={ld}>
+  <article>
+    <header class="ev-hero">
+      <div class="wrap ev-wrap">
+        <a class="link ev-back" href={path('events', lang)}><span aria-hidden="true">←</span> {t('nav.events')}</a>
+        <div class="ev-hero__grid">
+          <div class="ev-hero__text">
+            <Label text={t(`events.type.${d.type}`)} />
+            <h1 class="h2 ev-hero__title" data-reveal>{d.title}</h1>
+            <p class="ev-hero__summary" data-reveal data-reveal-delay="1">{d.summary}</p>
+          </div>
+          <dl class="ev-facts" data-reveal data-reveal-delay="2">
+            <div><dt class="meta muted">{t('events.when')}</dt><dd>{whenText}</dd></div>
+            <div><dt class="meta muted">{t('events.time')}</dt><dd>{timeText}</dd></div>
+            <div><dt class="meta muted">{t('events.where')}</dt><dd>{d.location}</dd></div>
+            <div><dt class="meta muted">{t('lang.deliveredIn')}</dt><dd><LangChips lang={lang} languages={d.languages} label={false} /></dd></div>
+            <div><dt class="meta muted">{t('events.host')}</dt><dd>{d.host}</dd></div>
+            {d.capacity && <div><dt class="meta muted">{t('events.capacity')}</dt><dd>{d.capacity}</dd></div>}
+            {d.price && <div><dt class="meta muted">{t('events.price')}</dt><dd>{d.price}</dd></div>}
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap ev-wrap"><Photo class="ev-banner" src={image} alt={d.image ? (d.imageAlt ?? '') : ''} priority sizes="(min-width: 1100px) 960px, 100vw" /></div>
+
+    <div class="ev-main">
+      <div class="wrap ev-wrap grid">
+        <div class="prose ev-body"><Content /></div>
+        {upcoming && (
+          <aside class="ev-register ground-sand grain" id="register" aria-labelledby="register-title">
+            <h2 id="register-title" class="h4">{t('events.register')}</h2>
+            <p class="small muted">{t(d.registerUrl ? 'events.registerLinkIntro' : 'events.registerIntro')}</p>
+            {d.registerUrl ? (
+              <a class="btn btn--solid" href={d.registerUrl} target="_blank" rel="noopener">{t('events.register')} <span class="arrow" aria-hidden="true">→</span></a>
+            ) : (
+              <Form name="event-registration" lang={lang} submitLabel={t('events.register')}>
+                <input type="hidden" name="event" value={`${d.title} — ${fullDate(event.startObj, lang)}`} />
+                <div class="field"><label for="ev-name">{t('form.name')}</label><input id="ev-name" type="text" name="name" required autocomplete="name" /></div>
+                <div class="field"><label for="ev-email">{t('form.email')}</label><input id="ev-email" type="email" name="email" required autocomplete="email" /></div>
+                <div class="field"><label for="ev-phone">{t('form.phone')}</label><input id="ev-phone" type="tel" name="phone" autocomplete="tel" /></div>
+                <div class="field"><label for="ev-msg">{t('form.message')}</label><textarea id="ev-msg" name="message" rows="2"></textarea></div>
+              </Form>
+            )}
+          </aside>
+        )}
+      </div>
+    </div>
+  </article>
+
+  {others.length > 0 && (
+    <section class="ev-more ground-sand grain" aria-labelledby="more-events">
+      <div class="wrap ev-wrap">
+        <h2 id="more-events" class="h4" style="margin-bottom: 1.25rem">{t('events.upcoming')}</h2>
+        <ul role="list" style="border-top: 1px solid var(--line)">{others.map((e) => <EventRow event={e} lang={lang} />)}</ul>
+      </div>
+    </section>
+  )}
+</Base>
+
+<style>
+  .ev-wrap { max-width: calc(60rem + 2 * var(--gutter)); }
+  .ev-hero { padding-top: calc(var(--header-h) + clamp(1.5rem, 3vw, 2.5rem)); padding-bottom: clamp(1.75rem, 3vw, 2.5rem); }
+  .ev-back { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); font-size: 0.92rem; }
+  .ev-hero__grid { display: grid; gap: 2rem; }
+  .ev-hero__text { display: grid; gap: 1rem; align-content: start; }
+  .ev-hero__title { max-width: 20ch; }
+  .ev-hero__summary { color: var(--ink-soft); line-height: 1.6; max-width: 38rem; text-wrap: pretty; }
+  .ev-facts { display: grid; border-top: 1px solid var(--line); align-content: start; font-size: 0.92rem; }
+  .ev-facts > div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; padding-block: 0.6rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+  @media (min-width: 900px) { .ev-hero__grid { grid-template-columns: 1fr 21rem; gap: 3.5rem; align-items: start; } }
+  .ev-wrap :global(.ev-banner) { width: 100%; aspect-ratio: auto; height: clamp(11rem, 30vw, 20rem); }
+  .ev-wrap :global(.ev-banner img) { width: 100%; height: 100%; object-fit: cover; }
+  .ev-main { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(3.5rem, 6vw, 5.5rem); }
+  .ev-body { grid-column: 1 / -1; font-size: 1.02rem; line-height: 1.75; }
+  .ev-body > :global(* + *) { margin-top: 1.1em; }
+  .ev-body :global(h2) { font-size: 1.5rem; margin-top: 1.9em; }
+  .ev-body > :global(p:first-child::first-letter) { font-size: 3.4em; }
+  .ev-register :global(.form) { gap: 1.1rem; }
+  .ev-register :global(.field input), .ev-register :global(.field textarea) { padding-block: 0.45rem 0.5rem; font-size: 0.98rem; }
+  .ev-register :global(.field textarea) { min-height: 4.5rem; }
+  .ev-register { grid-column: 1 / -1; padding: clamp(1.5rem, 2.5vw, 2rem); display: grid; gap: 1rem; margin-top: 2.5rem; align-self: start; }
+  @media (min-width: 900px) {
+    .ev-body { grid-column: 1 / 8; }
+    .ev-register { grid-column: 9 / 13; margin-top: 0; position: sticky; top: calc(var(--header-h) + 1.5rem); }
+  }
+  .ev-more { padding-block: clamp(2.5rem, 5vw, 4rem); }
+</style>

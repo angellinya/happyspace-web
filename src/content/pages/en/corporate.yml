@@ -1,0 +1,42 @@
+# Organisations (HappySpace Work) — English
+meta:
+  title: For organisations — HappySpace Work
+  description: Psychology and wellbeing workshops, mindfulness practice, talks and bespoke programmes for organisations. Experiences that make wellbeing part of working culture.
+
+hero:
+  label: HappySpace Work
+  title: "Making wellbeing part of working culture."
+  lead: For organisations, we design experiences that are scientifically grounded, human-centred and genuinely carried into everyday working life.
+  image: images/garden-path.jpg
+  imageAlt: A wooden garden path running between green bamboo and broad-leafed plants.
+
+offerings:
+  label: What we offer
+  items:
+    - title: Psychology & Wellbeing Workshops
+      body: Interactive sessions on stress, self-compassion, boundaries, emotional resilience and psychological wellbeing.
+    - title: Mindfulness & Awareness
+      body: Short, workable sessions in breathing, awareness and self-compassion that settle into a team's daily rhythm.
+    - title: Wellbeing Talks
+      body: Scientifically grounded, inspiring talks on psychology, neuroscience and wellbeing, with expert speakers.
+    - title: Bespoke Programmes
+      body: Workshop series and longer wellbeing programmes, designed around your organisation's needs.
+
+process:
+  label: Process
+  title: "How we work together."
+  steps:
+    - title: We listen
+      body: We begin by understanding your team's rhythm, priorities and expectations.
+    - title: We design
+      body: We shape content, format and duration around your organisation's culture.
+    - title: We deliver together
+      body: Online or in person — attentive, interactive and inclusive sessions.
+    - title: We sustain the impact
+      body: Follow-up resources and recommendations help practices take root in everyday working life.
+
+form:
+  label: Get in touch
+  title: "Would you like to work together?"
+  lead: Tell us a little about your organisation and what you have in mind; we will be in touch within a few days.
+  teamSizes: ["1–25", "26–100", "101–500", "500+"]

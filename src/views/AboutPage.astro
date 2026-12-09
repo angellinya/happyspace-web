@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Label from '../components/Label.astro';
+import Symbol from '../components/Symbol.astro';
+import { alternatesFor, path, type Lang } from '../i18n/config';
+import { getPage } from '../lib/content';
+import { paragraphs, rich } from '../lib/rich';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = await getPage(lang, 'about');
+const people = p.founders.people as any[];
+const ld = people.map((f) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: f.name,
+  jobTitle: f.role,
+  worksFor: { '@type': 'Organization', name: 'HappySpace Wellbeing' },
+}));
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('about')} jsonLd={ld}>
+  <PageHero label={p.hero.label} title={p.hero.title} lead={p.hero.lead} class="page-hero--rosewood" />
+
+  <section class="section story" aria-labelledby="story-title">
+    <div class="wrap grid">
+      <div class="story__head">
+        <Label num={1} text={p.story.label} />
+        <h2 id="story-title" class="statement story__statement" set:html={rich(p.story.statement)} data-reveal />
+      </div>
+      <div class="story__body prose-copy" data-reveal>
+        {paragraphs(p.story.body).map((para, i) => <p class:list={{ lead: i === 0 }}>{para}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section id="founders" class="section founders-full" aria-labelledby="founders-full-title">
+    <div class="wrap">
+      <header class="section-head">
+        <Label num={2} text={p.founders.label} />
+        <h2 id="founders-full-title" class="h1" set:html={rich(p.founders.title)} data-reveal />
+        {p.founders.lead && <p class="lead founders-full__lead" data-reveal>{p.founders.lead}</p>}
+      </header>
+      {people.map((f, i) => (
+        <article class:list={['person', { 'person--flip': i % 2 === 1 }]} id={f.key} aria-labelledby={`${f.key}-name`}>
+          <div class="person__media" data-reveal>
+            <Photo src={f.image} alt={f.imageAlt} ratio="portrait" sizes="(min-width: 900px) 40vw, 100vw" position="center 25%" />
+          </div>
+          <div class="person__text">
+            <p class="role person__role">{f.role}</p>
+            <h3 id={`${f.key}-name`} class="h2 person__name">{f.name}</h3>
+            <ul class="person__creds" role="list" data-reveal>
+              {f.credentials.map((c: string) => {
+                const k = c.lastIndexOf(' — ');
+                return k > 0
+                  ? <li><span class="cred__what">{c.slice(0, k)}</span><span class="cred__where">{c.slice(k + 3)}</span></li>
+                  : <li><span class="cred__what">{c}</span></li>;
+              })}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section ground-burgundy grain approach" aria-label={p.approach.label}>
+    <div class="wrap approach__inner">
+      <Symbol size="2.4rem" class="approach__mark" />
+      <Label text={p.approach.label} />
+      <p class="quote approach__quote" set:html={rich(p.approach.quote)} data-reveal />
+      <a class="btn btn--solid" href={path('experiences', lang)}>{p.approach.cta} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* The story sits closer to the rosewood opening */
+  .story { padding-top: calc(var(--section) * 0.55); padding-bottom: calc(var(--section) * 0.5); }
+  /* Story and founders share the ivory ground, so one modest gap separates them */
+  .founders-full { padding-top: calc(var(--section) * 0.5); }
+  .story__head { grid-column: 1 / -1; display: grid; gap: 2rem; align-content: start; margin-bottom: 3rem; }
+  .story__statement { max-width: 20ch; }
+  .story__body { grid-column: 1 / -1; }
+  /* Every story paragraph matches the opening one */
+  .story__body p { font-size: var(--fs-lead); line-height: 1.62; color: var(--ink); max-width: var(--measure); }
+  .story__body p + p { margin-top: 1.5rem; }
+  .story__body .lead { margin-bottom: 0; }
+  @media (min-width: 900px) {
+    .story__head { grid-column: 1 / 7; margin-bottom: 0; }
+    .story__body { grid-column: 8 / 13; padding-top: 3.5rem; }
+  }
+
+
+  .founders-full__lead { max-width: 40rem; }
+  .person { display: grid; gap: 2.5rem; padding-block: clamp(2rem, 5vw, 5rem); }
+  .person + .person { border-top: 1px solid var(--line); }
+  .person__text { display: grid; gap: 1.5rem; align-content: start; }
+  .person__role { color: var(--rosewood); font-size: 1.25rem; }
+  .person__name { line-height: 0.95; }
+  .person__creds { border-top: 1px solid var(--line); margin-top: 0.5rem; font-size: 0.92rem; }
+  .person__creds li { padding-block: 0.8rem; border-bottom: 1px solid var(--line); display: grid; gap: 0.2rem; }
+  .cred__what { color: var(--ink); line-height: 1.5; text-wrap: pretty; }
+  .cred__where { font-size: 0.84rem; color: var(--burgundy); opacity: 0.9; }
+  .person :global(img) { filter: grayscale(1); }
+  @media (min-width: 900px) {
+    .person { grid-template-columns: 5fr 1fr 6fr; align-items: start; }
+    .person__media { grid-column: 1; position: sticky; top: calc(var(--header-h) + 2rem); }
+    .person__text { grid-column: 3; padding-top: 2rem; }
+    /* Mirror the columns so both portraits get the same width */
+    .person--flip { grid-template-columns: 6fr 1fr 5fr; }
+    .person--flip .person__media { grid-column: 3; grid-row: 1; }
+    .person--flip .person__text { grid-column: 1; grid-row: 1; }
+  }
+
+  .approach__inner { display: grid; justify-items: center; text-align: center; gap: 2rem; }
+  .approach__inner :global(.approach__mark) { color: var(--ivory); }
+  .approach__quote { max-width: 24ch; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.4rem); font-weight: 300; }
+  .approach__inner .link, .approach__inner .btn { justify-self: center; }
+</style>

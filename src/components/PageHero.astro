@@ -1,0 +1,14 @@
+---
+import { rich } from '../lib/rich';
+import Label from './Label.astro';
+interface Props { label: string; title: string; lead?: string; class?: string }
+const { label, title, lead, class: cls } = Astro.props;
+---
+<section class:list={['page-hero', cls]}>
+  <div class="wrap">
+    <Label text={label} />
+    <h1 class="page-hero__title h1" set:html={rich(title)} data-reveal />
+    {lead && <p class="page-hero__lead lead" data-reveal data-reveal-delay="1">{lead}</p>}
+    <slot />
+  </div>
+</section>

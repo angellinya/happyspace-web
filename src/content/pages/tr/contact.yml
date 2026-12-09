@@ -1,0 +1,30 @@
+# İletişim — Türkçe
+meta:
+  title: İletişim
+  description: HappySpace ile iletişime geçin. Bireysel seanslar, atölyeler, kurumsal iş birlikleri, HappySpace Club ve basın soruları için.
+
+hero:
+  label: İletişim
+  title: "Bir mesaj, bir başlangıç."
+  lead: Bir soru, bir iş birliği fikri ya da sadece merhaba demek için. Her mesajı kişisel olarak okuyor ve en geç birkaç iş günü içinde yanıtlıyoruz.
+  image: images/hero-lake.jpg
+  imageAlt: Gün batımının yumuşak ışığında, göl kıyısındaki çimenlerde oturmuş, suya bakan bir kadın.
+
+topics:
+  - value: sessions
+    label: Bireysel seanslar
+  - value: workshops
+    label: Atölye, söyleşi ya da program
+  - value: retreats
+    label: Retreat'ler
+  - value: corporate
+    label: Kurumsal iş birliği
+  - value: club
+    label: HappySpace Club
+  - value: press
+    label: Basın ve iş birlikleri
+  - value: other
+    label: Diğer
+
+aside:
+  booking: Bireysel bir seans için doğrudan takvimimizden zaman seçebilirsin.

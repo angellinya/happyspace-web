@@ -1,0 +1,58 @@
+---
+import { eventPath, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import type { Event } from '../lib/content';
+import { day, monthLong, year, time, weekday } from '../lib/dates';
+import LangChips from './LangChips.astro';
+
+interface Props { event: Event; lang: Lang }
+const { event, lang } = Astro.props;
+const t = useT(lang);
+const d = event.data;
+const end = event.endObj ?? event.startObj;
+---
+<li class="event-row" data-end={end.toISOString()} data-format={d.format} data-languages={d.languages.join(' ')}>
+  <a href={eventPath(event.slug, lang)} class="event-row__link">
+    <time class="event-row__date" datetime={event.startObj.toISOString()}>
+      <span class="event-row__day">{day(event.startObj, lang)}</span>
+      <span class="event-row__month">{monthLong(event.startObj, lang)} {year(event.startObj, lang)}</span>
+      <span class="event-row__weekday">{weekday(event.startObj, lang)} · {time(event.startObj, lang)}</span>
+    </time>
+    <span class="event-row__main">
+      <span class="meta event-row__type">{t(`events.type.${d.type}`)}</span>
+      <span class="event-row__title">{d.title}</span>
+      <span class="event-row__summary">{d.summary}</span>
+    </span>
+    <span class="event-row__facts">
+      <span class="event-row__fact">{t(`format.${d.format}`)}</span>
+      <LangChips lang={lang} languages={d.languages} />
+      <span class="event-row__go" aria-hidden="true">→</span>
+    </span>
+  </a>
+</li>
+<style>
+  .event-row { border-bottom: 1px solid var(--line); }
+  .event-row__link {
+    display: grid; gap: 1.25rem 2rem; padding-block: clamp(1.75rem, 3vw, 2.5rem);
+    grid-template-columns: 1fr;
+  }
+  .event-row__date { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-items: baseline; }
+  .event-row__day { grid-row: span 2; font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 2rem + 3vw, 4.6rem); line-height: 0.9; font-variant-numeric: lining-nums; }
+  .event-row__month { font-size: var(--fs-small); font-weight: 500; text-transform: capitalize; align-self: end; }
+  .event-row__weekday { font-size: 0.78rem; color: var(--ink-soft); text-transform: capitalize; align-self: start; }
+  .event-row__main { display: grid; gap: 0.6rem; }
+  .event-row__type { color: var(--rosewood); }
+  :global(.ground-burgundy) .event-row__type, :global(.ground-deep) .event-row__type { color: var(--dusty-rose); }
+  .event-row__title { font-family: var(--serif); font-size: var(--fs-h4); line-height: 1.12; }
+  .event-row__summary { color: var(--ink-soft); font-size: 0.95rem; max-width: 34rem; }
+  .event-row__facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1rem; }
+  .event-row__fact { font-size: 0.78rem; letter-spacing: 0.06em; }
+  .event-row__go { margin-left: auto; font-size: 1.1rem; transition: transform 0.6s var(--ease); }
+  .event-row__link:hover .event-row__go { transform: translateX(6px); }
+  .event-row__link:hover .event-row__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  @media (min-width: 900px) {
+    .event-row__link { grid-template-columns: minmax(12rem, 3fr) minmax(0, 6fr) minmax(12rem, 3fr); align-items: start; }
+    .event-row__facts { flex-direction: column; align-items: flex-start; padding-left: 2rem; border-left: 1px solid var(--line); min-height: 100%; }
+    .event-row__go { margin-left: 0; margin-top: auto; }
+  }
+</style>

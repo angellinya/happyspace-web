@@ -1,0 +1,105 @@
+---
+/**
+ * Progressive-enhancement form wrapper for Netlify Forms.
+ * Works without JavaScript (falls back to a full POST); with JS it submits
+ * in place and shows a localised confirmation.
+ */
+import { path, type Lang } from '../i18n/config';
+import { useT, type UIKey } from '../i18n/ui';
+
+interface Props {
+  name: string;
+  lang: Lang;
+  submitLabel?: string;
+  success?: UIKey;
+  consent?: boolean;
+  class?: string;
+  inline?: boolean;
+}
+const { name, lang, submitLabel, success = 'form.success', consent = true, class: cls, inline = false } = Astro.props;
+const t = useT(lang);
+const consentHtml = t('form.consent').replace(
+  '{link}',
+  `<a href="${path('privacy', lang)}" target="_blank">${t('form.consentLink')}</a>`,
+);
+const id = `f-${name}`;
+---
+
+<form
+  class:list={['form', cls, { 'form--inline': inline }]}
+  name={name}
+  method="POST"
+  action={`${path('contact', lang)}?sent=${name}`}
+  data-netlify="true"
+  netlify-honeypot="company_website"
+  data-form
+  data-error={t('form.error')}
+  data-sending={t('form.sending')}
+  id={id}
+>
+  <input type="hidden" name="form-name" value={name} />
+  <input type="hidden" name="site_language" value={lang} />
+  <p class="hp" aria-hidden="true">
+    <label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <slot />
+
+  {
+    consent && (
+      <label class="check">
+        <input type="checkbox" name="consent" value="yes" required />
+        <span set:html={consentHtml} />
+      </label>
+    )
+  }
+
+  <slot name="after" />
+
+  <div class="form-actions">
+    <button class="btn btn--solid" type="submit">
+      <span data-label>{submitLabel ?? t('form.submit')}</span>
+      <span class="arrow" aria-hidden="true">→</span>
+    </button>
+  </div>
+  <p class="form-status" role="status" aria-live="polite" hidden data-status data-success={t(success)}></p>
+</form>
+
+<script>
+  const forms = document.querySelectorAll<HTMLFormElement>('[data-form]');
+  forms.forEach((form) => {
+    form.addEventListener('submit', async (e) => {
+      if (!form.checkValidity()) return;
+      e.preventDefault();
+      const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+      const label = btn?.querySelector<HTMLElement>('[data-label]');
+      const status = form.querySelector<HTMLElement>('[data-status]');
+      const original = label?.textContent ?? '';
+      if (btn) btn.disabled = true;
+      if (label) label.textContent = form.dataset.sending ?? '…';
+      try {
+        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
+        const res = await fetch('/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body,
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        if (status) {
+          status.textContent = status.dataset.success ?? '';
+          status.hidden = false;
+        }
+        form.classList.add('is-sent');
+        status?.focus?.();
+      } catch {
+        if (status) {
+          status.textContent = form.dataset.error ?? '';
+          status.hidden = false;
+        }
+      } finally {
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = original;
+      }
+    });
+  });
+</script>

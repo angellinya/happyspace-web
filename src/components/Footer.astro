@@ -1,0 +1,103 @@
+---
+import { path, routes, type Alternates, type Lang, type RouteKey } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getSettings } from '../lib/content';
+import Wordmark from './Wordmark.astro';
+import { rich } from '../lib/rich';
+
+interface Props { lang: Lang; alternates: Alternates }
+const { lang, alternates } = Astro.props;
+const t = useT(lang);
+const s = await getSettings();
+
+const explore: { key: RouteKey; label: string }[] = [
+  { key: 'about', label: t('nav.about') },
+  { key: 'experiences', label: t('nav.experiences') },
+  { key: 'club', label: t('nav.club') },
+  { key: 'events', label: t('nav.events') },
+  { key: 'corporate', label: t('nav.corporate') },
+  { key: 'contact', label: t('nav.contact') },
+];
+const year = new Date().getFullYear();
+const other: Lang = lang === 'tr' ? 'en' : 'tr';
+---
+
+<footer class="site-footer ground-deep grain">
+  <div class="wrap">
+    <div class="site-footer__main">
+      <div class="site-footer__brand">
+        <a href={path('home', lang)} class="site-footer__logo" aria-label="HappySpace Wellbeing"><Wordmark /></a>
+        <p class="site-footer__statement" set:html={rich(t('footer.statement'))} />
+      </div>
+
+      <nav class="site-footer__col site-footer__col--explore" aria-label={t('footer.explore')}>
+        <h2>{t('footer.explore')}</h2>
+        <ul role="list">
+          {explore.map((i) => <li><a href={path(i.key, lang)}>{i.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col site-footer__col--connect">
+        <h2>{t('footer.connect')}</h2>
+        <ul role="list">
+          <li><a href={`mailto:${s.email}`}>{s.email}</a></li>
+          <li><a href={s.instagram} target="_blank" rel="noopener">Instagram</a> · <a href={s.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href={s.calendly} target="_blank" rel="noopener">{t('nav.book')}</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2>{t('footer.hours')}</h2>
+        <ul role="list">
+          <li><span class="site-footer__dim">{t('footer.hoursTueFri')}</span> <span class="site-footer__nowrap">{s.hours.tueFri}</span></li>
+          <li><span class="site-footer__dim">{t('footer.hoursSat')}</span> <span class="site-footer__nowrap">{s.hours.sat}</span></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2>{t('lang.label')}</h2>
+        <ul role="list" class="site-footer__langs">
+          <li><span aria-current="true" class="is-current">{t(`lang.${lang}`)}</span></li>
+          <li><a href={alternates[other] ?? routes.home[other]} hreflang={other} lang={other} data-set-lang={other}>{other === 'tr' ? 'Türkçe' : 'English'}</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__base">
+      <p>© {year} HappySpace Wellbeing. {t('footer.rights')}</p>
+      <a href={path('privacy', lang)}>{t('footer.legal')}</a>
+      <a href="#main">{t('footer.top')} ↑</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-top: clamp(2.75rem, 4.5vw, 4rem); padding-bottom: 1.25rem; font-size: 0.85rem; line-height: 1.55; }
+  .site-footer__main { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.5rem; }
+  .site-footer__brand { grid-column: 1 / -1; display: grid; gap: 0.9rem; align-content: start; }
+  .site-footer__logo { color: var(--ivory); justify-self: start; }
+  .site-footer__statement { font-family: var(--serif); font-size: 1.15rem; line-height: 1.35; color: var(--dusty-rose); max-width: 20ch; }
+  .site-footer__col--explore { grid-column: 1 / -1; }
+  .site-footer__col--explore ul { grid-template-columns: repeat(2, max-content); column-gap: 2.75rem; }
+  .site-footer__col--connect { grid-column: 1 / -1; }
+  .site-footer__nowrap { white-space: nowrap; }
+  @media (min-width: 720px) {
+    .site-footer__col--explore, .site-footer__col--connect { grid-column: auto; }
+  }
+  @media (min-width: 1000px) {
+    .site-footer__main { grid-template-columns: 1.4fr 1.3fr 1.3fr 1fr 0.8fr; column-gap: 2.5rem; }
+    .site-footer__brand { grid-column: auto; }
+  }
+  .site-footer__col h2 { margin-bottom: 0.75rem; font-family: var(--sans); font-size: 0.66rem; font-weight: 500; line-height: 1.4; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ivory); opacity: 0.65; }
+  .site-footer__col ul { display: grid; row-gap: 0.3rem; }
+  .site-footer__col a { opacity: 0.92; transition: opacity 0.3s var(--ease); word-break: break-word; }
+  .site-footer__col a:hover { opacity: 1; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .site-footer__col .is-current { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .site-footer__dim { opacity: 0.65; margin-right: 0.35rem; }
+  .site-footer__col li { font-variant-numeric: tabular-nums; }
+  .site-footer__base {
+    margin-top: clamp(2rem, 3.5vw, 2.75rem); padding-top: 1rem; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; font-size: 0.74rem; opacity: 0.75;
+  }
+  .site-footer__base p { flex: 1 1 auto; }
+</style>

@@ -1,0 +1,12 @@
+---
+/** Shows the language(s) an experience is actually delivered in. */
+import type { Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+interface Props { lang: Lang; languages: Lang[]; label?: boolean }
+const { lang, languages, label = true } = Astro.props;
+const t = useT(lang);
+---
+<span class="langs">
+  {label && <span class="visually-hidden">{t('lang.deliveredIn')}:</span>}
+  {languages.map((l) => <span class="lang-chip" data-lang={l} lang={lang}>{t(`langs.${l}`)}</span>)}
+</span>

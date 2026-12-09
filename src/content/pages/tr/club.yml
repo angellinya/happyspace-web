@@ -1,0 +1,76 @@
+# HappySpace Club — Türkçe
+meta:
+  title: HappySpace Club
+  description: Psikoloji, farkındalık ve iyi oluş etrafında bir araya gelen, özenle oluşturulmuş bir üye topluluğu. Çok yakında; bekleme listesi açık.
+
+hero:
+  label: HappySpace Club
+  badge: Yükleniyor
+  title: "Kendine dönmek, yavaşlamak ve birlikte iyi hissetmek için bir alan."
+  lead: Psikoloji, mindfulness ve iyi oluş etrafında kurulan; öğrenmek, deneyimlemek ve gerçek bağlar kurmak için bir araya gelen özel bir üye topluluğu.
+  cta: Bekleme listesine katıl
+  image: images/club-hero-pool.jpg
+  imageAlt: Palmiyeler ve yemyeşil ağaçlarla çevrili, taş zeminli sakin bir havuz.
+
+moments:
+  label: Topluluk
+  title: Birlikte geçen zaman.
+  lead: Göl kıyısında bir sabah, stüdyoda sessiz bir pratik, kortta paylaşılan bir kahkaha. Club'ın ritmi; küçük, gerçek ve birlikte yaşanan anlardan oluşur.
+  items:
+    - image: images/lakeside-friends.jpg
+      imageAlt: Dağların ve bulutların altında, göl kıyısındaki ahşap bir iskelede oturan üç arkadaş.
+      caption: Göl kıyısında, sabah
+    - image: images/studio-practice.jpg
+      imageAlt: Kemerli, aydınlık bir stüdyoda yerde oturarak birlikte pratik yapan insanlar.
+      caption: Stüdyoda, birlikte nefes
+    - image: images/club-court.jpg
+      imageAlt: Yukarıdan çekilmiş, yeşil bir kortta oyuna hazırlanan bir kadın ve uzun gölgesi.
+      caption: Kortta, hafta sonu
+
+offerings:
+  label: Üyelik
+  title: "Bir yıl boyunca birlikte."
+  lead: Üyelik; yıl boyunca bir ritim, bir öğrenme alanı ve bir topluluk sunar. Her biri ayrı bir deneyim olarak özenle tasarlanır.
+  items:
+    - rhythm: Ayda iki kez
+      title: Online Wellbeing Buluşmaları
+      body: Mindfulness, öz-şefkat, journaling ve niyet belirleme üzerine; evinin sakinliğinde, birlikte yapılan rehberli pratikler.
+    - rhythm: Her ay
+      title: Psikoloji ve Wellbeing Sohbetleri
+      body: Her ay seçilen bir tema etrafında, HappySpace ekibi ya da konuk uzmanlar eşliğinde derinleşen sohbetler.
+    - rhythm: Yıl boyunca
+      title: Topluluk Buluşmaları
+      body: Özenle seçilmiş iş birlikçi markalarla; yoga, padel, yürüyüş gibi bedeni ve ilişkileri besleyen yüz yüze buluşmalar.
+    - rhythm: Her hafta
+      title: Haftalık Mini Pratikler
+      body: Gündelik hayata kolayca eşlik eden, birkaç dakikalık küçük ama düzenli pratikler.
+
+whoFor:
+  label: Kimin için?
+  title: "Club, belki de senin için."
+  items:
+    - Yeni şeyler denemekten keyif alıyorsan.
+    - Kendine zaman ayırmak istiyorsan.
+    - Psikolojiye ve insan zihnine ilgi duyuyorsan.
+    - Yeni ve anlamlı insanlarla tanışmak istiyorsan.
+    - İyi oluşun, bakım ürünlerinden çok daha fazlası olduğuna inanıyorsan.
+  image: images/club-hero-villa.jpg
+  imageAlt: Zeytin ağaçları, lavanta ve agavlarla çevrili, havuzlu sakin bir avlu ve şezlonglar.
+
+application:
+  label: Davetle
+  title: "Özenle oluşturulan bir topluluk."
+  lead: Aynı merakı paylaşan insanlarla birlikte öğrenmek, keşfetmek ve büyümek için bir alan. Bekleme listesine katıl; ilk davetlerden biri senin olsun.
+
+form:
+  interestsLabel: En çok ilgini çeken
+  interests:
+    - Mindfulness ve meditasyon
+    - Psikoloji sohbetleri
+    - Nörobilim
+    - Journaling
+    - Hareket ve doğa
+    - Yeni insanlarla tanışmak
+  motivationLabel: Seni HappySpace Club'a ne çekiyor? (isteğe bağlı)
+  heardLabel: Bizi nereden duydun? (isteğe bağlı)
+  submit: Bekleme listesine katıl

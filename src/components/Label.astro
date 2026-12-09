@@ -1,0 +1,11 @@
+---
+/** Editorial section label in the Club page's "01 — Label" pattern. */
+interface Props { num?: string | number; text: string; class?: string; as?: 'p' | 'span' | 'h2' }
+const { num, text, class: cls, as: Tag = 'p' } = Astro.props;
+const n = typeof num === 'number' ? String(num).padStart(2, '0') : num;
+---
+<Tag class:list={['eyebrow', cls]}>
+  {n && <span class="num">{n}</span>}
+  {n && <span class="rule" aria-hidden="true"></span>}
+  <span>{text}</span>
+</Tag>

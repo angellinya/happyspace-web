@@ -1,0 +1,66 @@
+# Ana sayfa — Türkçe
+meta:
+  title: İyi yaşama sanatı
+  description: HappySpace; psikoloji, nörobilim ve farkındalığı gündelik hayatla buluşturan bir wellbeing ve yaşam markası. Bilimden beslenen, hayattan ilham alan deneyimler.
+
+hero:
+  eyebrow: Psikoloji · Nörobilim · Farkındalık
+  title: "İyi yaşama\nsanatı."
+  lead: Bilimden beslenen, hayattan ilham alan bir alan. Kendinle ve dünyayla daha farkındalıklı, daha şefkatli ve daha anlamlı bir ilişki kurman için.
+  primaryCta: Dünyamızı keşfet
+  image: images/hero-lake.jpg
+  imageAlt: Gün batımının yumuşak ışığında, göl kıyısındaki çimenlerde oturmuş, suya bakan bir kadın.
+
+philosophy:
+  label: Felsefemiz
+  statement: "Kendini düzeltmen gerekmiyor. Seni, kendinle daha yakından tanışmaya davet ediyoruz."
+  body: |
+    HappySpace, psikolojinin, nörobilimin ve farkındalık pratiklerinin bilgisini gündelik hayatın dokusuna taşır. Bilimsel derinliği şefkatli bir alanla buluşturur; öğrenmeyi, deneyimlemeyi ve birlikte olmayı aynı sofraya koyar.
+
+    Burada iyi oluş, ulaşılması gereken bir hedef değil. Her gün yeniden seçilen bir yaşam biçimi.
+  pillars:
+    - title: Psikoloji
+      body: Kabul ve Adanmışlık Terapisi (ACT), Bilişsel Davranışçı Terapi ve varoluşçu bakış; iç dünyamızı anlamak için sağlam, kanıta dayalı bir zemin.
+    - title: Nörobilim
+      body: Dikkatin, duyguların ve alışkanlıkların beyinde nasıl şekillendiğini merakla ve sadelikle anlatıyoruz.
+    - title: Farkındalık
+      body: Mindfulness ve öz-şefkat pratikleri, bilginin bedende ve sıradan anlarda yaşanır hâle gelmesini sağlar.
+  link: Hikayemizi oku
+  image: images/tree-bench-sunset.jpg
+  imageAlt: Gün batımında, yaşlı bir ağacın altındaki bankta oturmuş, ormanlık tepelere bakan bir kadın.
+  caption: Kendi temponda, kendi yolunda.
+
+experiences:
+  label: Deneyimler
+  title: "Özenle kurgulanmış deneyimler."
+  lead: Bire bir görüşmelerden küçük grup atölyelerine, söyleşilerden doğanın içindeki retreat'lere; her deneyim, bilgiyle yaşam arasında kurulmuş bir köprü.
+  link: Tüm deneyimler
+
+club:
+  label: HappySpace Club
+  badge: Yükleniyor
+  title: "Büyümek için bir alan.\nAit olmak için bir yer."
+  body: HappySpace Club; psikoloji, farkındalık ve iyi oluş etrafında bir araya gelen, özenle oluşturulmuş küçük bir üye topluluğu. Öğrenmek, deneyimlemek ve gerçek bağlar kurmak için.
+  quote: İyi hissetmek bir hedef değil, birlikte geliştirdiğimiz bir pratik.
+  primaryCta: Club'ı keşfet
+  image: images/club-court.jpg
+  imageAlt: Yukarıdan çekilmiş, yeşil bir kortta oyuna hazırlanan bir kadın ve uzun gölgesi.
+
+founders:
+  label: Kurucular
+  title: "İki kız kardeş. Ortak bir merak."
+  body: |
+    Ayşıl ve Aynil, psikoloji eğitimlerini Birleşik Krallık'ta tamamladı. Biri farkındalık ve varoluşçu düşünceye, diğeri nörobilime yöneldi.
+
+    HappySpace, bu iki yolun kesiştiği yerde; ortak bir vizyon ve uzun soluklu bir yolculuk niyetiyle doğdu.
+  quote: HappySpace'te sunduğumuz alan; durmaya, hissetmeye ve derinleşmeye niyet edenler için.
+  link: Kurucularla tanış
+
+upcoming:
+  label: Yaklaşan
+  title: "Takvimde yakında."
+
+newsletter:
+  label: Bağlantıda kal
+  body: Yaklaşan deneyimler, Club'dan haberler ve hafta boyunca eşlik edecek küçük pratikler. Gelen kutuna gürültü değil, bir nefes alanı.
+  instagram: Gündelik anlar için Instagram'da

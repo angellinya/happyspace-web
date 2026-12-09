@@ -1,0 +1,65 @@
+# About — English
+meta:
+  title: About
+  description: HappySpace was founded by two sisters trained in psychology. Discover our philosophy, bringing psychology, neuroscience and mindfulness into everyday life — and meet the founders.
+
+hero:
+  label: About
+  title: "Where psychology meets culture, and science meets everyday life."
+  lead: HappySpace was founded by two sisters, both psychologists — from a shared vision, and the intention of a long journey.
+
+story:
+  label: Our story
+  statement: "Pairing scientific depth with a compassionate space."
+  body: |
+    When we began HappySpace, we did not imagine a clinic or a therapy platform. We imagined a space in which people could form a more conscious, more compassionate and more meaningful relationship with themselves and the world around them.
+
+    We bring what we have learned in psychology, neuroscience and mindfulness into everyday life — through counselling, education and retreats. Rather than leaving knowledge in a classroom, we like to turn it into a shared table, a walk, a conversation.
+
+    For us, wellbeing is not about fixing or optimising yourself. It is about coming to know yourself with curiosity, holding difficulty with more flexibility, and living toward what truly matters to you.
+
+founders:
+  label: The founders
+  title: "Ayşıl & Aynil."
+  lead: We both draw on third-wave psychological approaches. In our work, we look beyond diagnoses and place a person's relationship with their life at the centre.
+  people:
+    - key: aysil
+      name: Ayşıl
+      role: Psychologist · Mindfulness specialist
+      image: images/founder-aysil.jpg
+      imageAlt: Black and white portrait of psychologist Ayşıl.
+      credentials:
+        - "MSc Psychology, with Honours — Ulster University"
+        - "Existential Therapy and Neuropsychoanalysis — Dr Anna Scarnà · University of Oxford"
+        - "Acceptance and Commitment Therapy (ACT): advanced training, supervision and process-based therapy — Dr İbrahim Bilgen · ACT Türkiye"
+        - "Trauma and The Heart of ACT — Dr Robyn Walser"
+        - "Relational Frame Theory (RFT) — Dr Siri Ming"
+        - "ACT for depression — Jim Lucas · Contextual Consulting"
+        - "ACT for obsessive-compulsive disorder (OCD) — Dr Patricia Zurita Ona"
+        - "Cognitive Behavioural Therapy (CBT) with adults — Prof Dr Mehmet Zihni Sungur · EABCT and KDTD"
+        - "Mindfulness-Based Stress Reduction (MBSR) and Mindfulness-Based Compassionate Living (MBCL) training — Dr İhsan Yelkencioğlu · Ben İnsan Akademi"
+        - "Wellbeing Mentorship Programme — Trusthuman Academy"
+        - "Member of the British Psychological Society (BPS)"
+    - key: aynil
+      name: Aynil
+      role: Psychologist · Neuroscience specialist
+      image: images/founder-aynil.jpg
+      imageAlt: Black and white portrait of psychologist Aynil in front of a historic stone building.
+      credentials:
+        - "BSc Psychology, with Honours — University of Surrey"
+        - "MSc Applied Neuroscience — King's College London"
+        - "Acceptance and Commitment Therapy (ACT): advanced training, supervision and process-based therapy — Dr İbrahim Bilgen · ACT Türkiye"
+        - "Process-based ACT for trauma — Dr Robyn Walser"
+        - "Relational Frame Theory (RFT) — Dr Siri Ming"
+        - "ACT for depression — Jim Lucas · Contextual Consulting"
+        - "ACT for obsessive-compulsive disorder (OCD) — Dr Patricia Zurita Ona"
+        - "ACT for physical health problems — Dr Ray Owen"
+        - "Cognitive Behavioural Therapy (CBT) with adults — Prof Dr Mehmet Zihni Sungur · EABCT and KDTD"
+        - "CBT with children and adolescents — EABCT and KDTD"
+        - "Wellbeing Mentorship Programme — Trusthuman Academy"
+        - "Member of the British Psychological Society (BPS)"
+
+approach:
+  label: Our approach
+  quote: "Not an invitation to optimise yourself, but to live with yourself."
+  cta: Discover our experiences

@@ -1,0 +1,94 @@
+# Deneyimler — Türkçe
+meta:
+  title: Deneyimler
+  description: Bireysel seanslar, atölyeler, söyleşiler, programlar ve retreatler. Psikoloji, nörobilim ve farkındalık temelli, özenle kurgulanmış HappySpace deneyimleri.
+
+hero:
+  label: Deneyimler
+  caption: Bire bir · Küçük gruplar · Doğada
+  title: "Bilgiyle yaşam arasında bir köprü."
+  lead: Her deneyimi; bilimsel bir temel, şefkatli bir alan ve gündelik hayata taşınabilir bir pratik üzerine kuruyoruz. Kimi bire bir, kimi küçük bir grupla; kimi online, kimi doğanın içinde.
+  image: images/garden-path.jpg
+  imageAlt: Yeşil bambular ve geniş yapraklı bitkiler arasında uzanan ahşap bir bahçe yolu.
+
+items:
+  - key: sessions
+    title: Bireysel Seanslar
+    kicker: Bire bir
+    summary: Duygusal ve psikolojik zorluklarla baş etmek, kendini daha derinden anlamak için kişiye özel bir süreç.
+    body: |
+      Bireysel seanslar, yaşadıklarını yargısız bir alanda konuşabileceğin, sana özel kurgulanan bir süreçtir. Kabul ve Adanmışlık Terapisi (ACT), Bilişsel Davranışçı Terapi (BDT) ve varoluşçu yaklaşımları bütüncül bir şekilde bir araya getiririz.
+
+      Amaç seni bir kalıba sokmak değil; zorlayıcı duygu ve düşüncelerle ilişkini dönüştürmek ve senin için gerçekten önemli olana doğru adım atabilmeni desteklemek.
+    format: hybrid
+    languages: [tr, en]
+    detail: Psikolog Ayşıl ve Psikolog Aynil eşliğinde
+    cta: book
+    image: images/sessions-journal.jpg
+    imagePosition: center
+    imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
+  - key: workshops
+    title: "Atölyeler"
+    kicker: Küçük gruplar
+    summary: Stres, öz-şefkat, sınırlar ve duygusal dayanıklılık üzerine; deneyimleyerek öğrenilen interaktif buluşmalar.
+    body: |
+      Atölyelerimiz bir dersten çok bir buluşma gibi tasarlanır. Kısa bir bilimsel çerçeve, birlikte yapılan pratikler ve paylaşım için ayrılmış sakin bir alan.
+
+      Gruplarımızı bilerek küçük tutarız; böylece herkes görülür, duyulur ve kendi temposunda katılabilir.
+    format: hybrid
+    languages: [tr, en]
+    detail: Bireylere ve kurumlara özel
+    cta: events
+    image: images/workshops-candle.jpg
+    imagePosition: 62% center
+    imageAlt: Deniz kenarında, keten bir örtünün üzerindeki mumu kibritle yakan bir el.
+  - key: talks
+    title: "Söyleşiler"
+    kicker: Merak için
+    summary: Psikoloji, nörobilim ve iyi oluş üzerine; bilimsel temelli, merak uyandıran ve herkes için anlaşılır konuşmalar.
+    body: |
+      Beynimiz dikkat ve alışkanlıkları nasıl şekillendirir? Öz-şefkat neden bir zayıflık değildir? Söyleşilerimizde güncel araştırmaları sadeleştirerek, gündelik hayatla ilişkilendirerek ve abartıdan uzak bir dille paylaşırız.
+
+      Kurumlar, kültür mekânları ve topluluklar için özel söyleşiler de tasarlıyoruz.
+    format: hybrid
+    languages: [tr, en]
+    detail: Konuk uzmanlarla ya da HappySpace ekibiyle
+    cta: events
+    image: images/talks-candle-box.jpg
+    imagePosition: center 45%
+    imageAlt: Beyaz keten üzerinde, kurutulmuş çiçekler ve gül yapraklarıyla süslenmiş kraft bir kutuda üç mum.
+  - key: programmes
+    title: "Programlar"
+    kicker: Haftalar boyunca
+    summary: Farkındalık ve öz-şefkat pratiklerini haftalar boyunca hayatına yerleştirmen için yapılandırılmış, derinleşen yolculuklar.
+    body: |
+      Değişim çoğu zaman tek bir anda değil, tekrar eden küçük anlarda gerçekleşir. Programlarımız, belirli bir tema etrafında haftalar boyunca süren buluşmalar, ev pratikleri ve yazılı kaynaklarla bu tekrar için bir yapı sunar.
+
+      Mindfulness temelli programlarımız MBSR ve MBCL eğitimlerinden beslenir.
+    format: hybrid
+    languages: [tr]
+    detail: Sınırlı kontenjan
+    cta: events
+    image: images/programmes-path.jpg
+    imagePosition: 53% center
+    imageAlt: Altın saatte, ağaçlar ve uzun otlar arasındaki bir yolda yürüyen bir kişi.
+  - key: retreats
+    title: "Retreat'ler"
+    kicker: Doğanın içinde
+    summary: Birkaç günlüğüne yavaşlamak; pratik, sohbet ve sessizliğin dengelendiği küçük gruplar.
+    body: |
+      Retreat'lerimiz, gündelik akıştan birkaç gün uzaklaşıp doğanın içinde yavaşlamak için tasarlanır. Sabah pratikleri, psikoloji temelli sohbetler, sessiz yürüyüşler ve paylaşılan sofralar.
+
+      Her retreat'i mekânın ruhuna göre, küçük ve özenli bir grup için kurguluyoruz. Yeni tarihlerden ilk sen haberdar olmak için bültenimize katılabilirsin.
+    format: inperson
+    languages: [tr]
+    detail: Yılda birkaç kez, küçük gruplarla
+    cta: contact
+    image: images/hero-daybeds.jpg
+    imageAlt: Gün batımında dağlara bakan, çizgili minderli ve havlularla hazırlanmış açık hava dinlenme yatakları.
+
+corporate:
+  label: HappySpace Work
+  title: "İyi oluşu çalışma kültürünün bir parçası yapmak."
+  body: Kurumlara özel atölyeler, söyleşiler ve programlar tasarlıyoruz.
+  link: Kurumlar için

@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Form from '../components/Form.astro';
+import { alternatesFor, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getPage, getSettings } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'contact');
+const s = await getSettings();
+const langOptions = lang === 'tr'
+  ? [{ v: 'tr', l: 'Türkçe' }, { v: 'en', l: 'English' }]
+  : [{ v: 'en', l: 'English' }, { v: 'tr', l: 'Türkçe' }];
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('contact')}>
+  <PageHero label={p.hero.label} title={p.hero.title} lead={p.hero.lead} />
+
+  <section class="section contact" style="padding-top: 0" aria-label={p.hero.label}>
+    <div class="wrap grid">
+      <aside class="contact__aside">
+        <Photo src={p.hero.image} alt={p.hero.imageAlt} ratio="portrait" sizes="(min-width: 900px) 30vw, 100vw" class="contact__photo" position="66% center" />
+        <dl class="contact__list">
+          <div><dt class="meta muted">{t('contact.email')}</dt><dd><a class="link" href={`mailto:${s.email}`}>{s.email}</a></dd></div>
+          <div><dt class="meta muted">{t('nav.book')}</dt><dd><p class="small muted">{p.aside.booking}</p><a class="link" href={s.calendly} target="_blank" rel="noopener">Calendly <span class="arrow" aria-hidden="true">↗</span></a></dd></div>
+          <div><dt class="meta muted">{t('footer.hours')}</dt><dd>{t('footer.hoursTueFri')} · {s.hours.tueFri}<br />{t('footer.hoursSat')} · {s.hours.sat}</dd></div>
+          <div><dt class="meta muted">{t('footer.connect')}</dt><dd class="contact__social"><a class="link" href={s.instagram} target="_blank" rel="noopener">Instagram</a><a class="link" href={s.linkedin} target="_blank" rel="noopener">LinkedIn</a></dd></div>
+        </dl>
+      </aside>
+      <div class="contact__form">
+        <Form name="contact" lang={lang}>
+          <div class="form-row form-row--2">
+            <div class="field"><label for="ct-name">{t('form.name')}</label><input id="ct-name" type="text" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="ct-email">{t('form.email')}</label><input id="ct-email" type="email" name="email" required autocomplete="email" /></div>
+          </div>
+          <div class="form-row form-row--2">
+            <div class="field">
+              <label for="ct-topic">{t('form.topic')}</label>
+              <select id="ct-topic" name="topic" required data-topic>
+                <option value="">{t('form.select')}</option>
+                {p.topics.map((o: any) => <option value={o.value}>{o.label}</option>)}
+              </select>
+            </div>
+            <fieldset class="field">
+              <legend>{t('form.preferredLang')}</legend>
+              <div class="choices">
+                {langOptions.map((o, i) => <label class="choice"><input type="radio" name="preferred_language" value={o.v} checked={i === 0} /><span>{o.l}</span></label>)}
+              </div>
+            </fieldset>
+          </div>
+          <div class="field"><label for="ct-msg">{t('form.message')}</label><textarea id="ct-msg" name="message" rows="6" required></textarea></div>
+        </Form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Pre-select the topic from ?topic=… (e.g. links from the Experiences page),
+  // and confirm no-JS submissions that return here with ?sent=…
+  const params = new URLSearchParams(location.search);
+  const sel = document.querySelector<HTMLSelectElement>('[data-topic]');
+  const topic = params.get('topic');
+  if (sel && topic && [...sel.options].some((o) => o.value === topic)) sel.value = topic;
+  if (params.get('sent')) {
+    const form = document.querySelector<HTMLFormElement>('form[name="contact"]');
+    const status = form?.querySelector<HTMLElement>('[data-status]');
+    if (form && status) { status.textContent = status.dataset.success ?? ''; status.hidden = false; form.classList.add('is-sent'); }
+  }
+</script>
+
+<style>
+  .contact__aside { grid-column: 1 / -1; display: grid; gap: 2.5rem; margin-bottom: 4rem; align-content: start; }
+  .contact__form { grid-column: 1 / -1; }
+  @media (min-width: 900px) {
+    .contact__aside { grid-column: 1 / 5; margin-bottom: 0; }
+    .contact__form { grid-column: 6 / 13; }
+  }
+  .contact__list { display: grid; border-top: 1px solid var(--line); }
+  .contact__list > div { display: grid; gap: 0.6rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .contact__list dd { display: grid; gap: 0.5rem; }
+  .contact__social { display: flex !important; gap: 1.5rem; }
+</style>

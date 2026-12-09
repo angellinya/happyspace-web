@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import EventRow from '../components/EventRow.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import Label from '../components/Label.astro';
+import { alternatesFor, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getEvents, getPage, isUpcoming } from '../lib/content';
+import { rich } from '../lib/rich';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'events');
+const home = await getPage(lang, 'home');
+const all = await getEvents(lang);
+const upcoming = all.filter((e) => isUpcoming(e));
+const past = all.filter((e) => !isUpcoming(e)).reverse().slice(0, 6);
+const filters = [
+  { key: 'all', label: t('events.filterAll') },
+  { key: 'online', label: t('format.online') },
+  { key: 'inperson', label: t('format.inperson') },
+  { key: 'lang-tr', label: t('langs.tr') },
+  { key: 'lang-en', label: t('langs.en') },
+];
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('events')}>
+  <PageHero label={p.hero.label} title={p.hero.title} lead={p.hero.lead} class="page-hero--rosewood" />
+
+  <section class="section events-list" aria-label={t('events.upcoming')} style="padding-top: calc(var(--section) * 0.55)">
+    <div class="wrap">
+      {upcoming.length > 0 && (
+        <div class="filters" role="group" aria-label={t('events.filterLabel')} data-filters>
+          {filters.map((f, i) => (
+            <button type="button" class="filter" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}>{f.label}</button>
+          ))}
+        </div>
+      )}
+      {upcoming.length ? (
+        <ul class="events-list__ul" role="list" data-event-list>
+          {upcoming.map((e) => <EventRow event={e} lang={lang} />)}
+        </ul>
+      ) : (
+        <p class="lead">{t('events.none')}</p>
+      )}
+      <p class="lead events-list__empty" hidden data-empty>{t('events.none')}</p>
+    </div>
+  </section>
+
+  {past.length > 0 && (
+    <section class="section section--tight ground-sand grain" aria-labelledby="past-title">
+      <div class="wrap">
+        <h2 id="past-title" class="h3" style="margin-bottom: 2.5rem">{t('events.past')}</h2>
+        <ul role="list" class="past-list">{past.map((e) => <EventRow event={e} lang={lang} />)}</ul>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--tight ground-rose grain" aria-labelledby="ev-connect-title">
+    <div class="wrap events-connect">
+      <div class="stack">
+        <Label text={home.newsletter.label} />
+        <h2 id="ev-connect-title" class="h3" set:html={rich(home.newsletter.title)} />
+      </div>
+      <div class="stack">
+        <p class="muted">{home.newsletter.body}</p>
+        <NewsletterForm lang={lang} />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const list = document.querySelector<HTMLElement>('[data-event-list]');
+  const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const now = Date.now();
+  list?.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
+    if (Date.parse(el.dataset.end ?? '') < now) el.remove();
+  });
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const apply = (key: string) => {
+    let shown = 0;
+    list?.querySelectorAll<HTMLElement>('[data-format]').forEach((el) => {
+      const fmt = el.dataset.format ?? '';
+      const langs = (el.dataset.languages ?? '').split(' ');
+      const ok =
+        key === 'all' ||
+        (key === 'online' && (fmt === 'online' || fmt === 'hybrid')) ||
+        (key === 'inperson' && (fmt === 'inperson' || fmt === 'hybrid')) ||
+        (key.startsWith('lang-') && langs.includes(key.slice(5)));
+      el.hidden = !ok;
+      if (ok) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  };
+  buttons.forEach((b) =>
+    b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply(b.dataset.filter ?? 'all');
+    }),
+  );
+</script>
+
+<style>
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 2.5rem; }
+  .filter { min-height: 2.5rem; padding: 0.45rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-size: var(--fs-small); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
+  .filter:hover { border-color: var(--burgundy); }
+  .filter[aria-pressed='true'] { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+  .events-list__ul, .past-list { border-top: 1px solid var(--line); }
+  .past-list { opacity: 0.75; }
+  .events-connect { display: grid; gap: 2.5rem; }
+  @media (min-width: 900px) { .events-connect { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+</style>

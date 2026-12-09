@@ -1,0 +1,8 @@
+# Site-wide settings — editable in the CMS under "Site settings".
+email: happyspacewellbeing@gmail.com
+calendly: https://calendly.com/happyspacewellbeing
+instagram: https://www.instagram.com/happyspace.wellbeing/
+linkedin: https://www.linkedin.com/company/happyspacewellbeing/
+hours:
+  tueFri: "10:00 – 18:00"
+  sat: "11:00 – 17:00"

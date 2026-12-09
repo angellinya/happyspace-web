@@ -1,0 +1,66 @@
+# Homepage — English
+meta:
+  title: The art of living well
+  description: HappySpace is a wellbeing and lifestyle brand bringing psychology, neuroscience and mindfulness into everyday life. Experiences rooted in science and inspired by life.
+
+hero:
+  eyebrow: Psychology · Neuroscience · Mindfulness
+  title: "The art of\nliving well."
+  lead: A space rooted in science and inspired by life — for a more conscious, more compassionate and more meaningful relationship with yourself and the world around you.
+  primaryCta: Enter our world
+  image: images/hero-lake.jpg
+  imageAlt: A woman sitting in long grass by a lake, looking out across the water in soft evening light.
+
+philosophy:
+  label: Our philosophy
+  statement: "You are not something to be fixed. We invite you to become better acquainted with yourself."
+  body: |
+    HappySpace brings the knowledge of psychology, neuroscience and mindfulness into the texture of everyday life. We pair scientific depth with a compassionate space, and set learning, experience and connection at the same table.
+
+    Here, wellbeing is not a destination to arrive at. It is a calm and conscious way of living — chosen again, each day.
+  pillars:
+    - title: Psychology
+      body: Acceptance and Commitment Therapy (ACT), Cognitive Behavioural Therapy and existential thought — steady, evidence-based ground for understanding our inner lives.
+    - title: Neuroscience
+      body: We explore, with curiosity and clarity, how attention, emotion and habit take shape in the brain.
+    - title: Mindfulness
+      body: Mindfulness and self-compassion practices allow knowledge to settle into the body, and into ordinary moments.
+  link: Read our story
+  image: images/tree-bench-sunset.jpg
+  imageAlt: A woman sitting on a bench beneath an old tree at sunset, looking out over wooded hills.
+  caption: At your own pace, on your own path.
+
+experiences:
+  label: Experiences
+  title: "Thoughtfully curated experiences."
+  lead: From one-to-one sessions to small-group workshops, from talks to retreats held in nature — each experience is a bridge between knowledge and life.
+  link: All experiences
+
+club:
+  label: HappySpace Club
+  badge: Loading
+  title: "A space to grow.\nA place to belong."
+  body: HappySpace Club is a small, carefully composed members' community gathered around psychology, mindfulness and wellbeing — for learning, experiencing and forming real connection.
+  quote: Feeling well is not a goal, but a practice we cultivate together.
+  primaryCta: Discover the Club
+  image: images/club-court.jpg
+  imageAlt: An overhead view of a woman preparing to play on a green court, her long shadow beside her.
+
+founders:
+  label: The founders
+  title: "Two sisters. One shared curiosity."
+  body: |
+    Ayşıl and Aynil trained in psychology in the United Kingdom. One was drawn toward mindfulness and existential thought, the other toward neuroscience.
+
+    HappySpace was born where those two paths meet — from a shared vision, and the intention of a long journey.
+  quote: The space we offer at HappySpace is for those who intend to pause, to feel, and to go deeper.
+  link: Meet the founders
+
+upcoming:
+  label: Upcoming
+  title: "On the calendar."
+
+newsletter:
+  label: Stay connected
+  body: Upcoming experiences, news from the Club and small practices to carry through the week. Not noise in your inbox — a little room to breathe.
+  instagram: Everyday moments on Instagram

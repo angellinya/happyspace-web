@@ -1,0 +1,50 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { img } from '../lib/images';
+
+interface Props {
+  src?: string | ImageMetadata;
+  alt: string;
+  sizes?: string;
+  widths?: number[];
+  class?: string;
+  ratio?: 'portrait' | 'tall' | 'land' | 'wide' | 'auto';
+  priority?: boolean;
+  zoom?: boolean;
+  position?: string;
+}
+const {
+  src,
+  alt,
+  sizes = '100vw',
+  widths = [480, 800, 1200, 1600, 2200],
+  class: cls,
+  ratio = 'auto',
+  priority = false,
+  zoom = false,
+  position,
+} = Astro.props;
+const meta = typeof src === 'string' ? img(src) : src;
+const usable = meta ? widths.filter((w) => w <= meta.width) : [];
+if (meta && usable.length === 0) usable.push(meta.width);
+---
+<div class:list={['media', cls, ratio !== 'auto' && `ratio-${ratio}`, { 'media--zoom': zoom }]}>
+  {
+    meta && (
+      <Picture
+        src={meta}
+        alt={alt}
+        widths={usable}
+        sizes={sizes}
+        formats={['webp']}
+        fallbackFormat="webp"
+        quality={82}
+        loading={priority ? 'eager' : 'lazy'}
+        fetchpriority={priority ? 'high' : 'auto'}
+        decoding={priority ? 'sync' : 'async'}
+        style={position ? `object-position:${position}` : undefined}
+      />
+    )
+  }
+</div>

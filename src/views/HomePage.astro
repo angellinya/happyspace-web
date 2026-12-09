@@ -1,0 +1,385 @@
+---
+import Base from '../layouts/Base.astro';
+import LoadingMark from '../components/LoadingMark.astro';
+import Photo from '../components/Photo.astro';
+import Label from '../components/Label.astro';
+import Symbol from '../components/Symbol.astro';
+import SoftDrift from '../components/SoftDrift.astro';
+import LangChips from '../components/LangChips.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { alternatesFor, eventPath, path, type Lang } from '../i18n/config';
+import { day, monthLong, year, time, weekday } from '../lib/dates';
+import { useT } from '../i18n/ui';
+import { getEvents, getPage, getSettings, isUpcoming } from '../lib/content';
+import { rich, paragraphs } from '../lib/rich';
+import { img } from '../lib/images';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'home');
+const ex = await getPage(lang, 'experiences');
+const about = await getPage(lang, 'about');
+const settings = await getSettings();
+const events = (await getEvents(lang)).filter((e) => isUpcoming(e)).slice(0, 3);
+const founders = about.founders.people as { key: string; name: string; role: string; image: string; imageAlt: string }[];
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('home')} header="overlay" ogImage={img(p.hero.image)}>
+  {
+    lang === 'tr' && (
+      <script is:inline>
+        // Returning visitors who explicitly chose English land on the English home.
+        try {
+          if (localStorage.getItem('hs-lang') === 'en' && !document.referrer.startsWith(location.origin)) location.replace('/en/');
+        } catch (e) {}
+      </script>
+    )
+  }
+
+  <!-- Hero -->
+  <section class="hero on-image" aria-labelledby="hero-title">
+    <Photo src={p.hero.image} alt={p.hero.imageAlt} priority class="hero__media" sizes="100vw" position="66% 40%" />
+    <div class="hero__veil" aria-hidden="true"></div>
+    <div class="hero__content wrap">
+      <p class="eyebrow hero__eyebrow" data-reveal="fade">{p.hero.eyebrow}</p>
+      <h1 id="hero-title" class="display hero__title" set:html={rich(p.hero.title)} data-reveal />
+      <div class="hero__foot">
+        <p class="hero__lead" data-reveal data-reveal-delay="1">{p.hero.lead}</p>
+        <div class="hero__ctas" data-reveal data-reveal-delay="2">
+          <a href="#philosophy" class="btn">{p.hero.primaryCta}</a>
+          <a href={settings.calendly} class="link" target="_blank" rel="noopener">{t('nav.book')} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+    <a href="#philosophy" class="hero__scroll" aria-hidden="true" tabindex="-1"><span></span></a>
+  </section>
+
+  <!-- 01 Philosophy -->
+  <section id="philosophy" class="section philosophy" aria-labelledby="philosophy-title">
+    <div class="wrap grid">
+      <div class="philosophy__head">
+        <Label num={1} text={p.philosophy.label} />
+        <h2 id="philosophy-title" class="statement philosophy__statement" set:html={rich(p.philosophy.statement)} data-reveal />
+      </div>
+      <figure class="philosophy__figure" data-reveal>
+        <Photo src={p.philosophy.image} alt={p.philosophy.imageAlt} ratio="tall" sizes="(min-width: 900px) 34vw, 90vw" position="42% center" />
+        <figcaption class="caption"><em>{p.philosophy.caption}</em></figcaption>
+      </figure>
+      <div class="philosophy__body">
+        <div class="prose-copy lead" data-reveal>
+          {paragraphs(p.philosophy.body).map((para) => <p>{para}</p>)}
+        </div>
+        <ul class="pillars" role="list">
+          {
+            p.philosophy.pillars.map((pl: { title: string; body: string }, i: number) => (
+              <li class="pillar" data-reveal data-reveal-delay={String(i + 1)}>
+                <span class="pillar__num">{['I', 'II', 'III'][i]}</span>
+                <h3 class="pillar__title">{pl.title}</h3>
+                <p class="pillar__body">{pl.body}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <a href={path('about', lang)} class="link">{p.philosophy.link} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Experiences -->
+  <section class="section experiences" aria-labelledby="exp-title">
+    <div class="wrap">
+      <header class="section-head">
+        <div class="stack">
+          <Label num={2} text={p.experiences.label} />
+          <h2 id="exp-title" class="h2 section-head__title" set:html={rich(p.experiences.title)} data-reveal />
+        </div>
+        <p class="lead" data-reveal>{p.experiences.lead}</p>
+      </header>
+      <ol class="xcards" role="list">
+        {
+          ex.items.map((item: any, i: number) => (
+            <li class="xcard" data-reveal>
+              <a class="xcard__link" href={`${path('experiences', lang)}#${item.key}`}>
+                <span class="xcard__media">
+                  <Photo src={item.image} alt="" sizes="(min-width: 1100px) 19vw, (min-width: 640px) 34vw, 68vw" widths={[480, 800, 1200]} position={item.imagePosition} zoom />
+                  <span class="xcard__shade" aria-hidden="true"></span>
+                  <span class="xcard__num">{String(i + 1).padStart(2, '0')}</span>
+                  <span class="xcard__title" set:html={rich(item.title)} />
+                </span>
+                <span class="xcard__body">{item.summary}</span>
+                <span class="xcard__meta">{t(`format.${item.format}`)} <span class="arrow" aria-hidden="true">→</span></span>
+              </a>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="experiences__foot">
+        <a href={path('experiences', lang)} class="btn">{p.experiences.link}</a>
+        <a href={path('corporate', lang)} class="link">{ex.corporate.link} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Club -->
+  <section class="club-teaser ground-burgundy grain" aria-labelledby="club-title">
+    <div class="club-teaser__grid">
+      <div class="club-teaser__media">
+        <Photo src={p.club.image} alt={p.club.imageAlt} sizes="(min-width: 900px) 45vw, 100vw" />
+      </div>
+      <div class="club-teaser__content">
+        <div class="club-teaser__top">
+          <Label num={3} text={p.club.label} />
+          <p class="club-badge"><LoadingMark size="0.85rem" />{p.club.badge}</p>
+        </div>
+        <Symbol size="2rem" class="club-teaser__mark" />
+        <h2 id="club-title" class="h2" set:html={rich(p.club.title)} data-reveal />
+        <p class="lead" data-reveal>{p.club.body}</p>
+        <blockquote class="quote club-teaser__quote" data-reveal>“{p.club.quote}”</blockquote>
+        <div class="club-teaser__ctas" data-reveal>
+          <a href={path('club', lang)} class="btn btn--solid">{p.club.primaryCta}</a>
+          <a href={`${path('club', lang)}#apply`} class="link">{t('cta.waitlist')} <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Founders -->
+  <section class="section founders" aria-labelledby="founders-title">
+    <div class="wrap grid">
+      <div class="founders__text">
+        <Label num={4} text={p.founders.label} />
+        <h2 id="founders-title" class="h2" set:html={rich(p.founders.title)} data-reveal />
+        <div class="prose-copy" data-reveal>
+          {paragraphs(p.founders.body).map((para) => <p>{para}</p>)}
+        </div>
+        <blockquote class="quote founders__quote" data-reveal>“{p.founders.quote}”</blockquote>
+        <a href={`${path('about', lang)}#founders`} class="link">{p.founders.link} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      {
+        founders.map((f, i) => (
+          <figure class:list={['founders__portrait', `founders__portrait--${i + 1}`]} data-reveal data-reveal-delay={String(i + 1)}>
+            <Photo src={f.image} alt={f.imageAlt} ratio="portrait" sizes="(min-width: 900px) 25vw, 46vw" position="center 30%" />
+            <figcaption>
+              <span class="founders__name">{f.name}</span>
+              <span class="role">{f.role}</span>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 05 Upcoming -->
+  <section class="section upcoming" aria-labelledby="upcoming-title">
+    <SoftDrift />
+    <div class="wrap">
+      <header class="section-head">
+        <div class="stack">
+          <Label num={5} text={p.upcoming.label} />
+          <h2 id="upcoming-title" class="h2 section-head__title" set:html={rich(p.upcoming.title)} data-reveal />
+        </div>
+      </header>
+      {
+        events.length ? (
+          <ul class="ecards" role="list" data-upcoming>
+            {events.map((e) => (
+              <li class="ecard" data-end={(e.endObj ?? e.startObj).toISOString()} data-reveal>
+                <a class="ecard__link" href={eventPath(e.slug, lang)}>
+                  <time class="ecard__date" datetime={e.startObj.toISOString()}>
+                    <span class="ecard__day">{day(e.startObj, lang)}</span>
+                    <span class="ecard__when">
+                      <span class="ecard__month">{monthLong(e.startObj, lang)} {year(e.startObj, lang)}</span>
+                      <span class="ecard__time">{weekday(e.startObj, lang)} · {time(e.startObj, lang)}</span>
+                    </span>
+                  </time>
+                  <span class="ecard__type">{t(`events.type.${e.data.type}`)}</span>
+                  <span class="ecard__title">{e.data.title}</span>
+                  <span class="ecard__foot">
+                    <span class="ecard__format">{t(`format.${e.data.format}`)}</span>
+                    <LangChips lang={lang} languages={e.data.languages} />
+                    <span class="ecard__go" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="lead upcoming__none">{t('events.none')}</p>
+        )
+      }
+      <div class="upcoming__foot">
+        <a href={path('events', lang)} class="btn">{t('cta.allEvents')}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Stay connected -->
+  <section class="section section--tight ground-ivory grain connect" aria-labelledby={p.newsletter.title ? 'connect-title' : undefined} aria-label={p.newsletter.title ? undefined : p.newsletter.label}>
+    <div class="wrap grid">
+      <div class="connect__head">
+        <Label num={6} text={p.newsletter.label} />
+        {p.newsletter.title && <h2 id="connect-title" class="h2" set:html={rich(p.newsletter.title)} data-reveal />}
+      </div>
+      <div class="connect__form">
+        <p class="muted">{p.newsletter.body}</p>
+        <NewsletterForm lang={lang} />
+        <a href={settings.instagram} class="link" target="_blank" rel="noopener">{p.newsletter.instagram} <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Hide events that have finished since the last build.
+  const now = Date.now();
+  document.querySelectorAll<HTMLElement>('[data-upcoming] [data-end]').forEach((el) => {
+    if (Date.parse(el.dataset.end ?? '') < now) el.remove();
+  });
+</script>
+
+<style>
+  .hero { --heading: var(--ivory); }
+  .club-teaser .quote { font-weight: 300; }
+
+  /* Hero */
+  .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--ivory); overflow: hidden; background: var(--burgundy-deep); }
+  .hero :global(.hero__media) { position: absolute; inset: 0; border-radius: 0; }
+  .hero__veil { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 29, 26, 0.34) 0%, rgba(46, 29, 26, 0.24) 32%, rgba(46, 29, 26, 0.36) 60%, rgba(46, 29, 26, 0.66) 100%); }
+  .hero__content { position: relative; padding-top: calc(var(--header-h) + 4rem); padding-bottom: clamp(3rem, 7vw, 5.5rem); display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+  .hero__eyebrow { opacity: 0.92; }
+  .hero__title { max-width: 11ch; }
+  .hero__foot { display: grid; gap: 2rem; margin-top: 1rem; }
+  .hero__lead { font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem); line-height: 1.6; max-width: 31rem; opacity: 0.95; text-wrap: pretty; }
+  .hero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; }
+  @media (min-width: 900px) {
+    .hero__foot { grid-template-columns: 1fr auto; align-items: end; }
+  }
+  .hero__scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 4.5rem; overflow: hidden; display: none; }
+  .hero__scroll span { position: absolute; inset: 0; background: var(--ivory); animation: scroll-line 2.6s var(--ease) infinite; }
+  @keyframes scroll-line { 0% { transform: translateY(-100%); } 60%, 100% { transform: translateY(100%); } }
+  @media (min-width: 900px) { .hero__scroll { display: block; } }
+  @media (prefers-reduced-motion: reduce) { .hero__scroll { display: none; } }
+
+  /* Philosophy */
+  .philosophy__head { grid-column: 1 / -1; display: grid; gap: 2rem; justify-items: center; text-align: center; margin-bottom: clamp(3rem, 6vw, 5rem); }
+  .philosophy__statement { max-width: 28ch; }
+  .philosophy__figure { grid-column: 1 / -1; margin-bottom: 3rem; }
+  .philosophy__body { grid-column: 1 / -1; display: grid; gap: 3rem; align-content: start; }
+  .philosophy__body .lead { color: var(--ink); }
+  @media (min-width: 900px) {
+    .philosophy__head { grid-column: 2 / 12; }
+    /* Two equal columns, mirrored about the centre; the photograph spans the full height of the text */
+    .philosophy__figure { grid-column: 1 / 6; margin-bottom: 0; display: flex; flex-direction: column; gap: 0.9rem; }
+    .philosophy__figure :global(.media) { flex: 1 1 auto; aspect-ratio: auto; min-height: 30rem; }
+    .philosophy__figure .caption { margin-top: 0; }
+    .philosophy__body { grid-column: 8 / 13; padding-top: 0; align-content: space-between; }
+  }
+  .pillars { border-top: 1px solid var(--line); }
+  .pillar { display: grid; grid-template-columns: 3rem 1fr; gap: 0.35rem 1rem; padding-block: 1.6rem; border-bottom: 1px solid var(--line); }
+  .pillar__num { grid-row: span 2; font-family: var(--serif); color: var(--rosewood); font-size: 1.1rem; }
+  .pillar__title { font-family: var(--serif); font-size: 1.7rem; line-height: 1.1; }
+  .pillar__body { color: var(--ink-soft); font-size: 0.98rem; }
+
+  /* 01 and 02 share the ivory ground, so one modest gap separates them */
+  .philosophy { padding-bottom: calc(var(--section) * 0.5); }
+  .experiences { padding-top: calc(var(--section) * 0.5); }
+
+  /* Experiences: five photo cards (a swipeable strip below 1100px) */
+  .xcards {
+    display: grid; grid-auto-flow: column; grid-auto-columns: minmax(15rem, 68%); gap: clamp(0.9rem, 1.6vw, 1.5rem);
+    overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+    margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
+    padding-bottom: 0.5rem;
+  }
+  .xcards::-webkit-scrollbar { display: none; }
+  .xcard { scroll-snap-align: start; }
+  .xcard__link { display: grid; grid-template-rows: auto auto 1fr; gap: 1rem; height: 100%; }
+  .xcard__media { position: relative; display: block; border-radius: var(--radius); overflow: hidden; isolation: isolate; }
+  .xcard__media :global(.media) { aspect-ratio: 3 / 4.3; border-radius: 0; }
+  /* One shared grade (a little less saturation, a touch of warmth) makes photos from different sources read as a set */
+  .xcard__media :global(img) { filter: saturate(0.86) sepia(0.1) contrast(0.97) brightness(1.01); }
+  /* A light veil at the top keeps the number readable on pale photos */
+  .xcard__media::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 30%; z-index: 1; background: linear-gradient(180deg, rgba(36, 24, 20, 0.42) 0%, rgba(36, 24, 20, 0) 100%); pointer-events: none; }
+  .xcard__num, .xcard__title { z-index: 1; }
+  .xcard__shade { position: absolute; inset: 40% 0 0 0; background: linear-gradient(180deg, rgba(36, 24, 20, 0) 0%, rgba(36, 24, 20, 0.5) 55%, rgba(36, 24, 20, 0.78) 100%); pointer-events: none; }
+  .xcard__num { position: absolute; top: 1.1rem; left: 1.2rem; font-family: var(--serif); font-size: 1.05rem; color: var(--ivory); font-variant-numeric: lining-nums; text-shadow: 0 1px 12px rgba(20, 12, 10, 0.4); }
+  .xcard__title { position: absolute; left: 1.2rem; right: 1.2rem; bottom: 1.1rem; font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 1.3rem + 0.7vw, 1.95rem); line-height: 1.05; color: var(--ivory); text-shadow: 0 1px 16px rgba(20, 12, 10, 0.35); }
+  .xcard__body { color: var(--ink-soft); font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
+  .xcard__meta { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--heading); display: inline-flex; gap: 0.5rem; align-items: center; align-self: end; }
+  .xcard__meta .arrow { transition: transform 0.6s var(--ease); }
+  .xcard__link:hover :global(.media img) { transform: scale(1.05); }
+  .xcard__link:hover .xcard__meta .arrow { transform: translateX(5px); }
+  .xcard__link:focus-visible { outline: none; }
+  .xcard__link:focus-visible .xcard__media { outline: 2px solid var(--burgundy); outline-offset: 3px; }
+  @media (min-width: 640px) { .xcards { grid-auto-columns: minmax(15rem, 40%); } }
+  @media (min-width: 1100px) {
+    .xcards { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding-inline: 0; }
+  }
+  .experiences__foot { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.5rem 2.5rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+
+  /* Club teaser */
+  .club-teaser__grid { display: grid; }
+  .club-teaser__media { min-height: 62vw; position: relative; }
+  .club-teaser__media :global(.media) { position: absolute; inset: clamp(0.75rem, 1.6vw, 1.5rem); border-radius: var(--radius-lg); }
+  .club-teaser__content { padding: clamp(4rem, 8vw, 8rem) var(--gutter); display: grid; gap: 1.75rem; align-content: center; max-width: 46rem; }
+  .club-teaser__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+  .club-teaser__content :global(.club-teaser__mark) { color: var(--ivory); margin-top: 1rem; }
+  .club-teaser__quote { border-top: 1px solid var(--line); padding-top: 1.75rem; margin-top: 0.5rem; font-size: clamp(1.35rem, 1.1rem + 1vw, 1.9rem); }
+  .club-teaser__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-top: 0.5rem; }
+  @media (min-width: 900px) {
+    .club-teaser__grid { grid-template-columns: 5fr 6fr; min-height: 92vh; }
+    .club-teaser__media { min-height: 0; }
+    .club-teaser__content { padding-left: clamp(3rem, 7vw, 7rem); }
+  }
+  .club-badge { display: inline-flex; align-items: center; gap: 0.6rem; font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); padding: 0.55rem 1.05rem; }
+
+  /* Founders */
+  .founders__text { grid-column: 1 / -1; display: grid; gap: 1.75rem; align-content: start; margin-bottom: 3.5rem; }
+  .founders__quote { max-width: 24ch; font-size: clamp(1.4rem, 1.15rem + 1vw, 2rem); }
+  .founders__portrait { grid-column: span 6; display: grid; gap: 1rem; align-content: start; align-self: start; }
+  .founders__portrait figcaption { display: grid; gap: 0.35rem; }
+  .founders__name { font-family: var(--serif); font-size: 1.9rem; line-height: 1; }
+  .founders__portrait--2 { margin-top: 3.5rem; }
+  @media (min-width: 900px) {
+    .founders__text { grid-column: 1 / 6; margin-bottom: 0; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
+    .founders__portrait--1 { grid-column: 7 / 10; }
+    .founders__portrait--2 { grid-column: 10 / 13; margin-top: 9rem; }
+  }
+  .founders :global(img) { filter: grayscale(1) contrast(1.02); }
+
+  /* Upcoming: compact event cards on the soft drifting gradient */
+  .upcoming { isolation: isolate; overflow: hidden; }
+  .ecards { display: grid; gap: clamp(1rem, 2vw, 1.75rem); }
+  .ecard__link {
+    display: grid; grid-template-rows: auto auto auto 1fr; gap: 0.9rem; height: 100%;
+    padding: clamp(1.6rem, 2.6vw, 2.25rem); border-radius: var(--radius);
+    background: rgba(249, 237, 226, 0.72); border: 1px solid rgba(255, 255, 255, 0.55);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 18px 40px -28px rgba(94, 41, 37, 0.35);
+    backdrop-filter: blur(10px);
+    transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), background-color 0.6s var(--ease);
+  }
+  .ecard__link:hover { transform: translateY(-4px); background: rgba(249, 237, 226, 0.9); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 26px 50px -30px rgba(94, 41, 37, 0.45); }
+  .ecard__date { display: flex; align-items: center; gap: 0.9rem; padding-bottom: 1.1rem; margin-bottom: 0.2rem; border-bottom: 1px solid var(--line); }
+  .ecard__day { font-family: var(--serif); font-weight: 300; font-size: clamp(3rem, 2.4rem + 1.6vw, 4rem); line-height: 0.9; color: var(--heading); font-variant-numeric: lining-nums; }
+  .ecard__when { display: grid; gap: 0.2rem; }
+  .ecard__month { font-size: var(--fs-small); font-weight: 500; text-transform: capitalize; color: var(--ink); }
+  .ecard__time { font-size: 0.78rem; color: var(--ink-soft); text-transform: capitalize; }
+  .ecard__type { font-size: var(--fs-micro); font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rosewood); }
+  .ecard__title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.85rem); line-height: 1.12; color: var(--heading); text-wrap: balance; }
+  .ecard__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; align-self: end; padding-top: 0.8rem; }
+  .ecard__format { font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .ecard__go { margin-left: auto; color: var(--heading); transition: transform 0.6s var(--ease); }
+  .ecard__link:hover .ecard__go { transform: translateX(5px); }
+  .upcoming__foot { display: flex; justify-content: center; margin-top: clamp(2.5rem, 5vw, 3.5rem); }
+  .upcoming__none { text-align: center; margin-inline: auto; }
+  @media (min-width: 760px) { .ecards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (prefers-reduced-motion: reduce) { .ecard__link, .ecard__link:hover { transform: none; } }
+
+  /* Connect */
+  .connect__head { grid-column: 1 / -1; display: grid; gap: 1.5rem; justify-items: center; text-align: center; margin-bottom: 2.5rem; }
+  .connect__form { grid-column: 1 / -1; display: grid; gap: 1.75rem; justify-items: center; text-align: center; max-width: 34rem; width: 100%; margin-inline: auto; }
+  .connect__form :global(form) { width: 100%; text-align: left; }
+  .connect__form :global(.form-actions) { display: flex; justify-content: center; }
+  .connect__form .link { justify-self: center; }
+</style>

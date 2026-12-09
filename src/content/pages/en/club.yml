@@ -1,0 +1,76 @@
+# HappySpace Club — English
+meta:
+  title: HappySpace Club
+  description: A carefully composed members' community gathered around psychology, mindfulness and wellbeing. Coming soon — the waiting list is now open.
+
+hero:
+  label: HappySpace Club
+  badge: Loading
+  title: "A place to return to yourself, to slow down, and to feel well together."
+  lead: A private members' community built around psychology, mindfulness and wellbeing — gathered for learning, for experience, and for real connection.
+  cta: Join the waiting list
+  image: images/club-hero-pool.jpg
+  imageAlt: A calm stone-edged pool surrounded by palms and lush green trees.
+
+moments:
+  label: Community
+  title: Time, shared.
+  lead: A morning by the lake, a quiet practice in the studio, laughter shared on court. The Club's rhythm is made of small, real moments, lived together.
+  items:
+    - image: images/lakeside-friends.jpg
+      imageAlt: Three friends sitting on a wooden jetty by a lake, beneath mountains and clouds.
+      caption: By the lake, in the morning
+    - image: images/studio-practice.jpg
+      imageAlt: People practising together, seated on the floor of a bright, arched studio.
+      caption: In the studio, breathing together
+    - image: images/club-court.jpg
+      imageAlt: An overhead view of a woman preparing to play on a green court, her long shadow beside her.
+      caption: On court, at the weekend
+
+offerings:
+  label: Membership
+  title: "A year, together."
+  lead: Membership offers a rhythm through the year, a space for learning and a community. Each element is considered as an experience in its own right.
+  items:
+    - rhythm: Twice a month
+      title: Online Wellbeing Gatherings
+      body: Guided practices in mindfulness, self-compassion, journaling and intention-setting — shared together, from the quiet of your own home.
+    - rhythm: Every month
+      title: Psychology & Wellbeing Conversations
+      body: A monthly theme, explored in depth with the HappySpace team or invited experts.
+    - rhythm: Through the year
+      title: Community Gatherings
+      body: In-person gatherings with carefully chosen partner brands — yoga, padel, walks — that nourish the body and our relationships.
+    - rhythm: Every week
+      title: Weekly Small Practices
+      body: Small, regular practices of a few minutes each, made to accompany everyday life.
+
+whoFor:
+  label: Who it is for
+  title: "Perhaps the Club is for you."
+  items:
+    - If you enjoy trying new things.
+    - If you want to make time for yourself.
+    - If you are curious about psychology and the human mind.
+    - If you would like to meet new and interesting people.
+    - If you believe wellbeing is far more than self-care products.
+  image: images/club-hero-villa.jpg
+  imageAlt: A calm courtyard with a pool and loungers, framed by trees, lavender and agave.
+
+application:
+  label: By invitation
+  title: "A community, thoughtfully composed."
+  lead: A space to learn, explore and grow alongside people who share your curiosity. Join the waiting list, and let one of the first invitations be yours.
+
+form:
+  interestsLabel: What interests you most
+  interests:
+    - Mindfulness & meditation
+    - Psychology conversations
+    - Neuroscience
+    - Journaling
+    - Movement & nature
+    - Meeting new people
+  motivationLabel: What draws you to HappySpace Club? (optional)
+  heardLabel: How did you hear about us? (optional)
+  submit: Join the waiting list

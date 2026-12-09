@@ -1,0 +1,30 @@
+# Contact — English
+meta:
+  title: Contact
+  description: Get in touch with HappySpace about individual sessions, workshops, partnerships with organisations, HappySpace Club or press enquiries.
+
+hero:
+  label: Contact
+  title: "One message, a beginning."
+  lead: A question, an idea for working together, or simply to say hello. We read every message personally and reply within a few working days.
+  image: images/hero-lake.jpg
+  imageAlt: A woman sitting in long grass by a lake, looking out across the water in soft evening light.
+
+topics:
+  - value: sessions
+    label: Individual sessions
+  - value: workshops
+    label: Workshop, talk or programme
+  - value: retreats
+    label: Retreats
+  - value: corporate
+    label: Working with organisations
+  - value: club
+    label: HappySpace Club
+  - value: press
+    label: Press & partnerships
+  - value: other
+    label: Something else
+
+aside:
+  booking: For an individual session, you can choose a time directly from our calendar.

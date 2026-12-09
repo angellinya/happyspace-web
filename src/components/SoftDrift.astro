@@ -1,0 +1,30 @@
+---
+/**
+ * A soft, slowly drifting gradient of brand tones (dusty rose, peach, sand), placed behind content.
+ * The parent needs `position: relative` and `isolation: isolate`. Set `--slide` on an ancestor to ease it sideways.
+ * Still under reduced motion.
+ */
+---
+<div class="drift" aria-hidden="true">
+  <div class="drift__layer">
+    <span class="drift__blob drift__blob--a"></span>
+    <span class="drift__blob drift__blob--b"></span>
+    <span class="drift__blob drift__blob--c"></span>
+  </div>
+</div>
+
+<style>
+  .drift { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: linear-gradient(135deg, #f6e6db 0%, var(--ivory) 45%, #efe3d6 100%); }
+  .drift__layer { position: absolute; inset: -20% -10%; transition: transform 1.4s var(--ease); transform: translateX(calc(var(--slide, 0) * -4%)); }
+  .drift__blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.75; will-change: transform; }
+  .drift__blob--a { width: 46%; aspect-ratio: 1; left: 2%; top: 8%; background: var(--dusty-rose); animation: drift-a 26s ease-in-out infinite alternate; }
+  .drift__blob--b { width: 38%; aspect-ratio: 1; right: 6%; top: 30%; background: #e9c9b4; animation: drift-b 32s ease-in-out infinite alternate; }
+  .drift__blob--c { width: 34%; aspect-ratio: 1; left: 38%; bottom: 0; background: var(--sand); animation: drift-c 38s ease-in-out infinite alternate; }
+  @keyframes drift-a { to { transform: translate(18%, 14%) scale(1.12); } }
+  @keyframes drift-b { to { transform: translate(-22%, -10%) scale(0.92); } }
+  @keyframes drift-c { to { transform: translate(-14%, -18%) scale(1.1); } }
+  @media (prefers-reduced-motion: reduce) {
+    .drift__blob { animation: none; }
+    .drift__layer { transition: none; }
+  }
+</style>

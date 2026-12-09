@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Symbol from '../components/Symbol.astro';
+import { routes, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Base lang={lang} title="404" alternates={{ tr: '/404/', en: '/en/404/' }} header="burgundy" ground="burgundy" noindex>
+  <section class="nf grain">
+    <div class="wrap nf__inner">
+      <Symbol size="3rem" class="nf__mark" />
+      <p class="eyebrow">404</p>
+      <h1 class="h1">{t('notfound.title')}</h1>
+      <p class="lead">{t('notfound.body')}</p>
+      <a class="btn btn--solid" href={routes.home[lang]}>{t('notfound.cta')}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .nf { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 3rem) 5rem; }
+  .nf__inner { display: grid; gap: 1.75rem; justify-items: start; max-width: 60rem; }
+  .nf__inner :global(.nf__mark) { color: var(--ivory); }
+</style>

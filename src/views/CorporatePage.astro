@@ -1,0 +1,94 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Photo from '../components/Photo.astro';
+import Label from '../components/Label.astro';
+import Form from '../components/Form.astro';
+import { alternatesFor, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getPage } from '../lib/content';
+import { rich } from '../lib/rich';
+import { img } from '../lib/images';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'corporate');
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('corporate')} ogImage={img(p.hero.image)}>
+  <PageHero label={p.hero.label} title={p.hero.title} lead={p.hero.lead} />
+  <div class="wrap"><Photo src={p.hero.image} alt={p.hero.imageAlt} ratio="wide" priority sizes="(min-width: 1440px) 1340px, 100vw" /></div>
+
+  <section class="section" aria-labelledby="corp-offer-title">
+    <div class="wrap">
+      <header class="section-head"><Label num={1} text={p.offerings.label} as="h2" /></header>
+      <ol class="index-list" role="list" id="corp-offer-title">
+        {p.offerings.items.map((o: any, i: number) => (
+          <li class="index-row" data-reveal>
+            <span class="index-row__num">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="index-row__title">{o.title}</h3>
+            <p class="index-row__body">{o.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-sand grain" aria-labelledby="corp-process-title">
+    <div class="wrap">
+      <header class="section-head">
+        <Label num={2} text={p.process.label} />
+        <h2 id="corp-process-title" class="h2 section-head__title" set:html={rich(p.process.title)} data-reveal />
+      </header>
+      <ol class="steps steps--4" role="list">
+        {p.process.steps.map((st: any, i: number) => (
+          <li class="step" data-reveal data-reveal-delay={String(i)}>
+            <span class="step__num">{String(i + 1).padStart(2, '0')} —</span>
+            <h3 class="step__title">{st.title}</h3>
+            <p class="step__body">{st.body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section ground-burgundy grain" id="enquire" aria-labelledby="corp-form-title">
+    <div class="wrap grid">
+      <div class="corp-form__head">
+        <Label num={3} text={p.form.label} />
+        <h2 id="corp-form-title" class="h2" set:html={rich(p.form.title)} data-reveal />
+        <p class="lead">{p.form.lead}</p>
+      </div>
+      <div class="corp-form__body">
+        <Form name="corporate" lang={lang}>
+          <div class="form-row form-row--2">
+            <div class="field"><label for="c-name">{t('form.name')}</label><input id="c-name" type="text" name="name" required autocomplete="name" /></div>
+            <div class="field"><label for="c-email">{t('form.email')}</label><input id="c-email" type="email" name="email" required autocomplete="email" /></div>
+          </div>
+          <div class="form-row form-row--2">
+            <div class="field"><label for="c-org">{t('form.organisation')}</label><input id="c-org" type="text" name="organisation" required autocomplete="organization" /></div>
+            <div class="field"><label for="c-role">{t('form.role')}</label><input id="c-role" type="text" name="role" autocomplete="organization-title" /></div>
+          </div>
+          <fieldset class="field">
+            <legend>{t('form.teamSize')}</legend>
+            <div class="choices">
+              {p.form.teamSizes.map((s: string) => <label class="choice"><input type="radio" name="team_size" value={s} /><span>{s}</span></label>)}
+            </div>
+          </fieldset>
+          <div class="field"><label for="c-msg">{t('form.message')}</label><textarea id="c-msg" name="message" rows="4" required></textarea></div>
+        </Form>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .corp-form__head { grid-column: 1 / -1; display: grid; gap: 1.75rem; align-content: start; margin-bottom: 3rem; }
+  .corp-form__body { grid-column: 1 / -1; }
+  @media (min-width: 900px) {
+    .corp-form__head { grid-column: 1 / 6; margin-bottom: 0; }
+    .corp-form__body { grid-column: 7 / 13; }
+  }
+  .index-row__title { font-size: var(--fs-h4); font-weight: 400; }
+</style>

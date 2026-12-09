@@ -1,0 +1,22 @@
+---
+import Symbol from './Symbol.astro';
+interface Props { large?: boolean; sub?: boolean }
+const { large = false, sub = true } = Astro.props;
+---
+<span class:list={['wordmark', { 'wordmark--large': large }]} lang="en">
+  <Symbol class="wordmark__symbol" size={large ? 'clamp(2.6rem, 1.8rem + 3vw, 4.4rem)' : '2.05rem'} />
+  <span class="wordmark__text">
+    <span class="wordmark__name">HappySpace</span>
+    {sub && <span class="wordmark__sub">Wellbeing</span>}
+  </span>
+</span>
+<style>
+  .wordmark { display: inline-flex; align-items: center; gap: 0.75rem; }
+  .wordmark__text { display: inline-flex; flex-direction: column; line-height: 1; gap: 0.3rem; }
+  .wordmark__name { font-family: var(--serif); font-size: 1.6rem; font-weight: 400; letter-spacing: -0.01em; }
+  .wordmark__sub { font-family: var(--sans); font-size: 0.72rem; font-weight: 400; letter-spacing: 0.14em; text-transform: lowercase; padding-left: 0.05em; opacity: 0.85; }
+  .wordmark--large { gap: 1.1rem; }
+  .wordmark--large .wordmark__name { font-size: clamp(2.4rem, 1.6rem + 3.2vw, 4.25rem); font-weight: 300; letter-spacing: -0.02em; line-height: 0.95; }
+  .wordmark--large .wordmark__sub { font-size: 1rem; letter-spacing: 0.16em; margin-top: 0.4rem; }
+  .wordmark :global(.wordmark__symbol) { flex: 0 0 auto; }
+</style>

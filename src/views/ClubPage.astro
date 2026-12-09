@@ -1,0 +1,298 @@
+---
+/**
+ * HappySpace Club — calm, premium, community-led.
+ * Ivory and sand alternate (opening · community · membership · who it is for), with one deliberate burgundy moment: the invitation.
+ */
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Symbol from '../components/Symbol.astro';
+import Form from '../components/Form.astro';
+import { alternatesFor, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getPage } from '../lib/content';
+import { rich } from '../lib/rich';
+import { img } from '../lib/images';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'club');
+const langOptions = lang === 'tr'
+  ? [{ v: 'tr', l: 'Türkçe' }, { v: 'en', l: 'English' }, { v: 'both', l: 'İkisi de' }]
+  : [{ v: 'en', l: 'English' }, { v: 'tr', l: 'Türkçe' }, { v: 'both', l: 'Either' }];
+const moments = (p.moments?.items ?? []) as { image: string; imageAlt: string; caption: string }[];
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('club')} header="overlay" ogImage={img(p.hero.image)}>
+  <div class="club">
+    <!-- Hero: the photograph, untouched -->
+    <section class="c-hero" aria-label={p.hero.label}>
+      <Photo src={p.hero.image} alt={p.hero.imageAlt} priority sizes="100vw" position="center 55%" class="c-hero__photo" />
+      <div class="c-hero__shade" aria-hidden="true"></div>
+      <div class="wrap c-hero__caption">
+        <p class="c-hero__name">{p.hero.label}</p>
+        <p class="c-hero__date">{p.hero.badge}</p>
+      </div>
+    </section>
+
+    <!-- Opening -->
+    <section class="c-open" aria-labelledby="club-title">
+      <div class="wrap c-open__inner">
+        <Symbol size="2.4rem" class="c-open__mark" label="HappySpace" />
+        <h1 id="club-title" class="c-title" set:html={rich(p.hero.title)} />
+        <p class="c-lead">{p.hero.lead}</p>
+        <a class="c-btn" href="#apply">{p.hero.cta}</a>
+      </div>
+    </section>
+
+    <!-- Community -->
+    {moments.length > 0 && (
+      <section class="c-moments" aria-labelledby="moments-title">
+        <div class="wrap">
+          <header class="c-head">
+            <p class="c-eyebrow">{p.moments.label}</p>
+            <h2 id="moments-title" class="c-h2" set:html={rich(p.moments.title)} />
+            <p class="c-head__lead">{p.moments.lead}</p>
+          </header>
+          <div class="c-moments__grid">
+            {moments.map((m, i) => (
+              <figure class:list={['c-moment', `c-moment--${i + 1}`]}>
+                <Photo src={m.image} alt={m.imageAlt} sizes={i === 0 ? '(min-width: 900px) 44vw, 100vw' : '(min-width: 900px) 26vw, 100vw'} zoom position={i === 0 ? 'center 86%' : 'center'} />
+                <figcaption>{m.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <!-- Membership -->
+    <section class="c-members" aria-labelledby="members-title">
+      <div class="wrap">
+        <header class="c-head">
+          <p class="c-eyebrow">{p.offerings.label}</p>
+          <h2 id="members-title" class="c-h2" set:html={rich(p.offerings.title)} />
+          <p class="c-head__lead">{p.offerings.lead}</p>
+        </header>
+        <ul class="c-offers" role="list">
+          {p.offerings.items.map((o: any) => (
+            <li class="c-offer">
+              <p class="c-offer__rhythm">{o.rhythm}</p>
+              <h3 class="c-offer__title">{o.title}</h3>
+              <p class="c-offer__body">{o.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Who it is for -->
+    <section class="c-who" aria-labelledby="who-title">
+      <div class="wrap c-who__grid">
+      <div class="c-who__media">
+        <Photo src={p.whoFor.image} alt={p.whoFor.imageAlt} sizes="(min-width: 900px) 30vw, 100vw" position="40% center" />
+      </div>
+      <div class="c-who__content">
+        <p class="c-eyebrow">{p.whoFor.label}</p>
+        <h2 id="who-title" class="c-h2" set:html={rich(p.whoFor.title)} />
+        <ul class="c-who__list" role="list">
+          {p.whoFor.items.map((it: string) => <li>{it}</li>)}
+        </ul>
+      </div>
+      </div>
+    </section>
+
+    <!-- Invitation: one rounded burgundy panel, set within the page like the photographs -->
+    <section id="apply" class="c-invite" aria-labelledby="apply-title">
+      <div class="wrap">
+      <div class="c-invite__panel ground-burgundy">
+        <div class="c-invite__intro">
+          <Symbol size="2rem" class="c-invite__mark" />
+          <p class="c-eyebrow">{p.application.label}</p>
+          <h2 id="apply-title" class="c-h2" set:html={rich(p.application.title)} />
+          <p class="c-invite__lead">{p.application.lead}</p>
+        </div>
+
+        <div class="c-form">
+          <Form name="club-application" lang={lang} submitLabel={p.form.submit} success="form.clubSuccess">
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="club-name">{t('form.name')}</label>
+                <input id="club-name" type="text" name="name" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="club-email">{t('form.email')}</label>
+                <input id="club-email" type="email" name="email" required autocomplete="email" />
+              </div>
+            </div>
+            <div class="form-row form-row--2">
+              <div class="field">
+                <label for="club-city">{t('form.city')}</label>
+                <input id="club-city" type="text" name="city" autocomplete="address-level2" />
+              </div>
+              <fieldset class="field">
+                <legend>{t('form.preferredLang')}</legend>
+                <div class="choices">
+                  {langOptions.map((o, i) => (
+                    <label class="choice"><input type="radio" name="preferred_language" value={o.v} checked={i === 0} /><span>{o.l}</span></label>
+                  ))}
+                </div>
+              </fieldset>
+            </div>
+            <fieldset class="field">
+              <legend>{p.form.interestsLabel}</legend>
+              <div class="choices">
+                {p.form.interests.map((it: string) => (
+                  <label class="choice"><input type="checkbox" name="interests" value={it} /><span>{it}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="club-motivation">{p.form.motivationLabel}</label>
+              <textarea id="club-motivation" name="motivation" rows="3"></textarea>
+            </div>
+            <div class="field">
+              <label for="club-heard">{p.form.heardLabel}</label>
+              <input id="club-heard" type="text" name="heard_from" />
+            </div>
+            <label class="check" slot="after">
+              <input type="checkbox" name="newsletter" value="yes" />
+              <span>{t('form.newsletterConsent')}</span>
+            </label>
+          </Form>
+        </div>
+      </div>
+      </div>
+    </section>
+
+  </div>
+</Base>
+
+<style>
+  /* ---------- Page tone: quiet, light, generous ---------- */
+  .club { --c-space: clamp(6rem, 4rem + 8vw, 11rem); background: var(--ivory); }
+  .c-eyebrow, .c-kicker {
+    font-family: var(--sans); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase;
+    color: var(--heading); line-height: 1.5;
+  }
+  .c-h2 {
+    font-family: var(--serif); font-weight: 300; color: var(--heading);
+    font-size: clamp(2rem, 1.5rem + 1.8vw, 3.2rem); line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .c-head { display: grid; justify-items: center; text-align: center; gap: 1.25rem; max-width: 40rem; margin: 0 auto clamp(3.5rem, 6vw, 5.5rem); }
+  .c-head__lead { color: var(--ink-soft); line-height: 1.75; max-width: 34rem; text-wrap: pretty; }
+  .c-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.85rem 2rem;
+    border: 1px solid currentColor; border-radius: var(--radius-pill); color: var(--heading);
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase;
+    transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+  }
+  .c-btn:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+
+  /* ---------- Hero ---------- */
+  /* The villa photo has a very pale sky, so the transparent bar needs a deeper top shading here (measured to WCAG AA) */
+  :global(body .site-header.site-header[data-variant='overlay']::before) {
+    inset: 0 0 -4.5rem 0;
+    background: linear-gradient(180deg, rgba(28, 18, 15, 0.7) 0%, rgba(28, 18, 15, 0.56) 50%, rgba(28, 18, 15, 0.22) 80%, rgba(28, 18, 15, 0) 100%);
+  }
+  .c-hero { height: min(100svh, calc(72vw + var(--header-h))); min-height: 30rem; position: relative; background: var(--sand); }
+  .c-hero :global(.c-hero__photo) { position: absolute; inset: 0; border-radius: 0; }
+  /* Shade only the lower band, where the caption sits — the rest of the photograph stays untouched */
+  .c-hero__shade { position: absolute; inset: auto 0 0 0; height: 50%; background: linear-gradient(180deg, rgba(36, 24, 20, 0) 0%, rgba(36, 24, 20, 0.36) 45%, rgba(36, 24, 20, 0.7) 100%); }
+  .c-hero__caption {
+    position: absolute; inset: auto 0 0 0; padding-bottom: clamp(2rem, 4.5vw, 3.75rem);
+    display: grid; justify-items: center; text-align: center; gap: 1.4rem; color: var(--ivory);
+    text-shadow: 0 1px 18px rgba(20, 12, 10, 0.35);
+  }
+  .c-hero__name { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem); line-height: 1; letter-spacing: -0.01em; }
+  .c-hero__date { display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; }
+
+  /* ---------- Opening ---------- */
+  .c-open { padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem) clamp(4rem, 2.5rem + 5vw, 7rem); }
+  .c-open__inner { display: grid; justify-items: center; text-align: center; gap: 1.6rem; max-width: 46rem; }
+  .c-open__inner :global(.c-open__mark) { color: var(--burgundy); }
+  .c-kicker { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem 0.9rem; }
+  .c-kicker__dot { width: 4px; height: 4px; border-radius: 50%; background: var(--rosewood); opacity: 0.7; }
+  .c-title {
+    font-family: var(--serif); font-weight: 300; color: var(--heading);
+    font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.9rem); line-height: 1.1; letter-spacing: -0.012em; max-width: 20ch; text-wrap: balance;
+  }
+  .c-lead { color: var(--ink-soft); font-size: 1.08rem; line-height: 1.75; max-width: 34rem; text-wrap: pretty; }
+  .c-open .c-btn { margin-top: 0.75rem; }
+
+  /* ---------- Community ---------- */
+  .c-moments { background: var(--sand); padding-block: var(--c-space); }
+  .c-moments__grid { display: grid; gap: 2.5rem; }
+  .c-moment { display: grid; gap: 0.9rem; align-content: start; }
+  .c-moment :global(.media) { aspect-ratio: 4 / 5; }
+  .c-moment figcaption { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-soft); }
+  @media (min-width: 900px) {
+    .c-moments__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+    .c-moment--1 { grid-column: 1 / 6; }
+    .c-moment--1 :global(.media) { aspect-ratio: 4 / 5.2; }
+    .c-moment--2 { grid-column: 7 / 10; margin-top: clamp(4rem, 9vw, 8rem); }
+    .c-moment--3 { grid-column: 10 / 13; margin-top: clamp(1.5rem, 3vw, 3rem); }
+  }
+
+  /* ---------- Membership ---------- */
+  .c-members { background: var(--ivory); padding-block: var(--c-space); }
+  .c-offers { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .c-offer { display: grid; gap: 0.85rem; align-content: start; padding: 2.25rem 0; border-bottom: 1px solid var(--line); }
+  .c-offer__rhythm { font-size: 0.66rem; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--rosewood); }
+  .c-offer__title { font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.2; color: var(--heading); }
+  .c-offer__body { color: var(--ink-soft); line-height: 1.75; font-size: 0.97rem; }
+  @media (min-width: 900px) {
+    .c-offers { grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 0; column-gap: clamp(1.5rem, 3vw, 3rem); }
+    .c-offer { border-bottom: 0; border-top: 1px solid var(--line); padding: 2.25rem 0 0; }
+    /* Rhythm, title and text share rows across all four columns, so each line starts at the same height */
+    .c-offers { grid-template-rows: auto auto auto; row-gap: 0; }
+    .c-offer { grid-row: span 3; grid-template-rows: subgrid; row-gap: 0.85rem; }
+  }
+
+  /* ---------- Who it is for ---------- */
+  .c-who { background: var(--sand); padding-block: var(--c-space); }
+  .c-who__grid { display: grid; gap: 3rem; align-items: center; }
+  .c-who__media :global(.media) { aspect-ratio: 1 / 1; max-width: 26rem; }
+  .c-who__content { display: grid; gap: 1.5rem; align-content: center; max-width: 36rem; }
+  .c-who__list { margin-top: 1rem; border-top: 1px solid var(--line); }
+  .c-who__list li { padding-block: 1.05rem; border-bottom: 1px solid var(--line); font-family: var(--serif); font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.4rem); line-height: 1.4; color: var(--heading); }
+  @media (min-width: 900px) {
+    .c-who__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+    .c-who__media { grid-column: 2 / 6; }
+    /* The image spans exactly from the label to the last line of the list */
+    .c-who__grid { align-items: stretch; }
+    .c-who__media { display: flex; }
+    .c-who__media :global(.media) { max-width: none; flex: 1 1 auto; aspect-ratio: auto; height: 100%; min-height: 24rem; }
+    .c-who__content { grid-column: 7 / 12; }
+  }
+
+  /* ---------- Invitation ---------- */
+  .c-invite { background: var(--ivory); padding-block: clamp(4rem, 2.5rem + 5vw, 7rem); }
+  .c-invite__panel {
+    border-radius: var(--radius-lg); padding: clamp(2.5rem, 1.5rem + 5vw, 6rem) clamp(1.5rem, 0.5rem + 5vw, 6rem);
+    display: grid; gap: clamp(2.5rem, 5vw, 3.5rem);
+    /* Fuller ivory so the copy and fields hold clearly on burgundy */
+    --ink-soft: rgba(249, 237, 226, 0.9);
+  }
+  .c-invite__intro { display: grid; gap: 1.25rem; align-content: start; justify-items: center; text-align: center; }
+  .c-invite__intro :global(.c-invite__mark) { color: var(--ivory); margin-bottom: 0.25rem; }
+  .c-invite .c-eyebrow { color: var(--ivory); }
+  .c-invite .c-h2 { color: var(--ivory); font-weight: 400; font-size: clamp(2rem, 1.5rem + 1.6vw, 3rem); max-width: 18ch; }
+  .c-invite__lead { color: var(--ivory); font-size: 1.05rem; line-height: 1.75; max-width: 26rem; text-wrap: pretty; }
+  .c-form { width: 100%; text-align: left; }
+  .c-form :global(.form) { gap: 1.9rem; }
+  .c-form :global(.form-row) { gap: 1.9rem; }
+  .c-form :global(.field) { gap: 0.6rem; }
+  .c-form :global(.choices) { gap: 0.55rem; }
+  .c-form :global(.form-actions) { display: flex; justify-content: flex-start; margin-top: 0.5rem; }
+  @media (min-width: 720px) {
+    .c-invite__panel { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(2.5rem, 7vw, 7.5rem); align-items: start; }
+    /* The introduction stays in place beside the form (no sticky sliding) */
+    .c-invite__intro { justify-items: start; text-align: left; }
+  }
+  /* Mid-size screens: the form column is narrow, so paired fields stack */
+  @media (max-width: 1199px) { .c-form :global(.form-row--2) { grid-template-columns: 1fr; } }
+  @media (max-width: 719px) {
+    .c-form :global(.form-actions) { justify-content: center; }
+  }
+</style>

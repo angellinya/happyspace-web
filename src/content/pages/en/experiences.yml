@@ -1,0 +1,94 @@
+# Experiences — English
+meta:
+  title: Experiences
+  description: Individual sessions, workshops, talks, programmes and retreats. Thoughtfully curated HappySpace experiences grounded in psychology, neuroscience and mindfulness.
+
+hero:
+  label: Experiences
+  caption: One-to-one · Small groups · In nature
+  title: "A bridge between knowledge and life."
+  lead: Every experience rests on three things — a scientific foundation, a compassionate space, and a practice you can carry into ordinary life. Some are one-to-one, some shared with a small group; some online, some held in nature.
+  image: images/garden-path.jpg
+  imageAlt: A wooden garden path running between green bamboo and broad-leafed plants.
+
+items:
+  - key: sessions
+    title: Individual Sessions
+    kicker: One to one
+    summary: A personal process for meeting emotional and psychological difficulty — and for understanding yourself more deeply.
+    body: |
+      Individual sessions offer an unhurried, non-judgemental space to speak about what you are living through, shaped entirely around you. We draw together Acceptance and Commitment Therapy (ACT), Cognitive Behavioural Therapy (CBT) and existential approaches in an integrated way.
+
+      The aim is never to fit you into a template, but to change your relationship with difficult thoughts and feelings — and to support you in moving toward what truly matters to you.
+    format: hybrid
+    languages: [tr, en]
+    detail: With psychologists Ayşıl and Aynil
+    cta: book
+    image: images/sessions-journal.jpg
+    imagePosition: center
+    imageAlt: An open journal with a ribbon bookmark on an oak table, beside a candle and a seashell.
+  - key: workshops
+    title: "Workshops"
+    kicker: Small groups
+    summary: Interactive gatherings on stress, self-compassion, boundaries and emotional resilience — learning through experience.
+    body: |
+      Our workshops are designed less like a lesson and more like a gathering: a short scientific frame, practices explored together, and a calm space set aside for sharing.
+
+      We keep groups deliberately small, so that everyone is seen, heard and free to take part at their own pace.
+    format: hybrid
+    languages: [tr, en]
+    detail: For individuals and organisations
+    cta: events
+    image: images/workshops-candle.jpg
+    imagePosition: 62% center
+    imageAlt: A hand lighting a candle with a match on linen by the sea.
+  - key: talks
+    title: "Talks"
+    kicker: For the curious
+    summary: Talks on psychology, neuroscience and wellbeing — scientifically grounded, quietly provocative and open to everyone.
+    body: |
+      How does the brain shape attention and habit? Why is self-compassion not a weakness? In our talks we distil current research, connect it to everyday life and share it in language free of exaggeration.
+
+      We also design bespoke talks for organisations, cultural venues and communities.
+    format: hybrid
+    languages: [tr, en]
+    detail: With guest experts or the HappySpace team
+    cta: events
+    image: images/talks-candle-box.jpg
+    imagePosition: center 45%
+    imageAlt: Three candles in a kraft box with dried flowers and rose petals, resting on white linen.
+  - key: programmes
+    title: "Programmes"
+    kicker: Over several weeks
+    summary: Structured, deepening journeys that weave mindfulness and self-compassion into daily life over several weeks.
+    body: |
+      Change rarely happens in a single moment; it happens in small moments, repeated. Our programmes offer a structure for that repetition — weekly gatherings around a theme, home practices and written resources.
+
+      Our mindfulness-based programmes draw on training in MBSR and MBCL.
+    format: hybrid
+    languages: [tr]
+    detail: Limited places
+    cta: events
+    image: images/programmes-path.jpg
+    imagePosition: 53% center
+    imageAlt: A person walking along a path between trees and tall grasses in golden evening light.
+  - key: retreats
+    title: "Retreats"
+    kicker: Held in nature
+    summary: A few days of slowing down — small groups, held in a balance of practice, conversation and silence.
+    body: |
+      Our retreats are an invitation to step away from the everyday for a few days and slow down in nature: morning practice, psychology-informed conversation, silent walks and shared tables.
+
+      Each retreat is composed around the spirit of its place, for a small and attentive group. Join our newsletter to be the first to hear of new dates.
+    format: inperson
+    languages: [tr]
+    detail: A few times a year, in small groups
+    cta: contact
+    image: images/hero-daybeds.jpg
+    imageAlt: Outdoor daybeds with striped cushions and folded towels, facing the mountains at sunset.
+
+corporate:
+  label: HappySpace Work
+  title: "Making wellbeing part of working culture."
+  body: We design workshops, talks and programmes for organisations.
+  link: For organisations

@@ -1,0 +1,42 @@
+# Kurumsal (HappySpace Work) — Türkçe
+meta:
+  title: Kurumsal — HappySpace Work
+  description: Kurumlara özel psikoloji ve wellbeing atölyeleri, mindfulness pratikleri, söyleşiler ve programlar. İyi oluşu çalışma kültürünün bir parçası hâline getiren deneyimler.
+
+hero:
+  label: HappySpace Work
+  title: "İyi oluşu çalışma kültürünün bir parçası hâline getirmek."
+  lead: Kurumlar için; bilimsel temelli, insanı merkeze alan ve gündelik iş hayatına gerçekten taşınabilen deneyimler tasarlıyoruz.
+  image: images/garden-path.jpg
+  imageAlt: Yeşil bambular ve geniş yapraklı bitkiler arasında uzanan ahşap bir bahçe yolu.
+
+offerings:
+  label: Neler sunuyoruz?
+  items:
+    - title: Psikoloji ve Wellbeing Atölyeleri
+      body: Stres, öz-şefkat, sınırlar, duygusal dayanıklılık ve psikolojik iyi oluş üzerine interaktif oturumlar.
+    - title: Mindfulness ve Farkındalık
+      body: Nefes, farkındalık ve öz-şefkat pratikleriyle ekiplerin gündelik ritmine yerleşen, kısa ve uygulanabilir oturumlar.
+    - title: Wellbeing Söyleşileri
+      body: Psikoloji, nörobilim ve iyi oluş üzerine; uzman konuşmacılar eşliğinde ilham veren, bilimsel temelli söyleşiler.
+    - title: Kurumunuza Özel Programlar
+      body: İhtiyaçlarınıza göre tasarlanan atölye serileri ve uzun soluklu wellbeing programları.
+
+process:
+  label: Süreç
+  title: "Birlikte nasıl çalışıyoruz?"
+  steps:
+    - title: İhtiyacı anlıyoruz
+      body: Ekibinizin ritmini, gündemini ve beklentilerini dinleyerek başlıyoruz.
+    - title: Deneyimi tasarlıyoruz
+      body: İçeriği, formatı ve süreyi kurumunuzun kültürüne göre kurguluyoruz.
+    - title: Birlikte gerçekleştiriyoruz
+      body: Online ya da yüz yüze; özenli, interaktif ve kapsayıcı oturumlar.
+    - title: Etkiyi sürdürüyoruz
+      body: Pratiklerin gündelik iş hayatına yerleşmesi için takip kaynakları ve devam önerileri sunuyoruz.
+
+form:
+  label: İletişim
+  title: "Birlikte çalışmak ister misiniz?"
+  lead: Kurumunuzdan ve ihtiyacınızdan kısaca bahsedin; size birkaç gün içinde dönüş yapalım.
+  teamSizes: ["1–25", "26–100", "101–500", "500+"]

@@ -1,59 +1,107 @@
-# happyspace
+# HappySpace Wellbeing — website
 
-Marketing site for happyspace — psikoloji, nörobilim ve farkındalık temelli danışmanlık, mindfulness ve inziva alanı. Built with Vite + React, styled to match the happyspace brand (Libre Baskerville / Almarai, navy + pink palette), with a live Calendly integration for booking.
+The bilingual (Turkish / English) website for HappySpace Wellbeing: *The art of living well.*
 
-## Pages
+Built with [Astro](https://astro.build) as a fast, fully static site. Content lives in plain Markdown/YAML files that the founders can edit through a visual CMS at `/admin`.
 
-- `/` — Home
-- `/hakkimizda` — About (founder bios)
-- `/hizmetler` — Services
-- `/club` — Club (coming soon)
-- `/iletisim` — Contact (with inline Calendly booking)
-- `/workshop` — Yaz Öncesi Reset workshop
+---
 
-Routing uses `HashRouter` (URLs look like `/#/hakkimizda`) so the site works unmodified on GitHub Pages without any server-side rewrite rules.
-
-## Develop
+## Quick start
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:4321
+npm run build      # type-checks, then builds to dist/
+npm run preview    # serves the production build
 ```
 
-## Build
+Node 20+ is required (Netlify is configured for Node 22).
 
-```bash
-npm run build   # outputs to dist/
-npm run preview # serve the production build locally
-```
+---
 
-`vite.config.js` uses `base: './'` (relative asset paths), so the build works from any subpath — a GitHub Pages project URL, a custom domain, or a Docker container root.
+## Languages & URLs
 
-## Deploy to GitHub Pages
+| Page          | Türkçe (default) | English              |
+| ------------- | ---------------- | -------------------- |
+| Home          | `/`              | `/en/`               |
+| About         | `/hakkimizda/`   | `/en/about/`         |
+| Experiences   | `/deneyimler/`   | `/en/experiences/`   |
+| Club          | `/club/`         | `/en/club/`          |
+| Events        | `/etkinlikler/`  | `/en/events/`        |
+| Organisations | `/kurumsal/`     | `/en/corporate/`     |
+| Contact       | `/iletisim/`     | `/en/contact/`       |
+| Privacy       | `/gizlilik/`     | `/en/privacy/`       |
 
-1. Push this repo to GitHub.
-2. In the repo settings, go to **Pages** and set the source to **GitHub Actions**.
-3. Push to `main` — `.github/workflows/deploy.yml` builds and deploys automatically.
+- **TR / EN switcher** in the header (desktop and mobile) and footer keeps visitors on the equivalent page. On event pages it goes to the translated version, which is linked by a shared `translationKey`.
+- **Preference memory:** visitors who choose English are taken to `/en/` the next time they arrive at the homepage.
+- **SEO:** each page has a localised `<title>` and description, `hreflang` alternates (`tr`, `en`, `x-default`), Open Graph locale, JSON-LD (Organization, Service, Event, Person) and a bilingual sitemap.
+- **Delivery language:** every experience and event shows the language(s) it is actually delivered in (e.g. an English-language talk shows "İngilizce" on the Turkish site).
+- Old URLs (`/hizmetler`, etc.) redirect to the new pages (see `public/_redirects`).
 
-No further config is needed (no `base` path to hardcode, thanks to the relative build).
+The route map lives in `src/i18n/config.ts`; interface strings (navigation, forms, labels) are in `src/i18n/ui.ts`.
 
-## Run with Docker
+---
 
-```bash
-docker build -t happyspace-web .
-docker run -p 8080:80 happyspace-web
-```
+## Editing content (CMS)
 
-Then open http://localhost:8080.
+All long-form copy is editable at **`/admin`** using [Sveltia CMS](https://github.com/sveltia/sveltia-cms) (Decap-compatible). Each language is its own entry, so Turkish and English can be updated independently.
 
-## Calendly
+| Collection                   | Files                              |
+| ---------------------------- | ---------------------------------- |
+| Events — Türkçe / English    | `src/content/events/{tr,en}/*.md`  |
+| Pages — Türkçe / English     | `src/content/pages/{tr,en}/*.yml`  |
+| Legal — Türkçe / English     | `src/content/legal/{tr,en}/*.md`   |
+| Site settings                | `src/content/settings/site.yml`    |
 
-The booking link lives in `src/siteConfig.js` (`CALENDLY_URL`). The nav "Randevu al" button and service page buttons open it as a popup; the Contact page embeds it inline.
+**Writing tips**
 
-## Content notes
+- The site uses no italics: headlines and quotes are always set upright.
+- Leave a blank line between paragraphs.
+- To link a Turkish and an English event, give both the same **Translation key**.
+- Event times are entered in **Istanbul time**. Past events drop off the "Upcoming" lists automatically.
+- Ticking **Draft** hides an event from the live site.
+- Uploaded images go to `src/assets/uploads/` and are automatically resized and served as AVIF/WebP.
 
-- Home, Hakkımızda, İletişim, and Workshop content is copied verbatim from the live site.
-- The Hizmetler page's three categories (Bireysel Yolculuklar / Grup Deneyimleri / İnziva ve Retreatler) reuse the real service descriptions from the homepage — the live site's `/bireysel`, `/grup`, `/inziva` sub-pages still had unpublished Squarespace placeholder text at the time this was built.
-- The Club page is a lightweight "coming soon" page for the same reason — the live Club page currently shows unfinished template content (a placeholder retreat).
+**Setting up CMS login (one-time, for a developer)**
 
-Update `src/siteConfig.js`, the page components in `src/pages/`, and the images in `public/images/` as the real content is finalized.
+1. Put this project in a GitHub repository and set `backend.repo` in `scripts/build-cms-config.py`.
+2. Run `python3 scripts/build-cms-config.py` to regenerate `public/admin/config.yml`.
+3. Founders can then sign in at `/admin` with a GitHub account that has access, either with a personal access token or through an OAuth app (see the Sveltia CMS docs). Every save becomes a commit, and Netlify redeploys automatically.
+4. To edit locally without signing in, run `npm run dev`, open `http://localhost:4321/admin/` in Chrome or Edge, and choose **Work with Local Repository**.
+
+If you change the shape of a page's YAML, update the field definitions in `scripts/build-cms-config.py` and regenerate.
+
+---
+
+## Forms
+
+Newsletter, Club application, contact, event registration and organisation enquiries all use **Netlify Forms**. There is no backend to run; submissions appear in the Netlify dashboard, where email notifications can be set up. Forms submit in place with a localised confirmation and still work without JavaScript. Each form includes a honeypot and a KVKK consent checkbox.
+
+Forms only work once deployed to Netlify. In local preview, submitting shows the error message.
+
+---
+
+## Journal (paused)
+
+The journal has been taken off the site for now. Its pages, components and the three bilingual essays are kept in `_archive/journal/`, which is not built or type-checked. To bring it back, move the files back into `src/` and restore the `journal` route, collection and navigation entry.
+
+## Design system
+
+`src/styles/global.css` defines the tokens and editorial components.
+
+- **Palette:** Ivory, Sand and Burgundy dominate. Rosewood, Dusty Rose and Terracotta are secondary. Mist Blue, Botanical Green and Butter Yellow are used only as small accents: language chips and the Club "opening" dot. Small text uses Rosewood rather than Terracotta to meet WCAG AA contrast.
+- **Type:** Cormorant Garamond throughout (headlines, statements, wordmark), always upright: no italics. Large headlines are set light (300); smaller serif titles use 500 so they stay legible. Instrument Sans for body text and navigation. Both are self-hosted and cover Turkish characters (İ, ı, ğ, ş). `lang` is set on every page so uppercase labels transform correctly in Turkish.
+- **Layout:** section openings are centred: a widely spaced capital label, then a burgundy headline, a short lead and an outlined button, following the brand references.
+- **Patterns:** the HappySpace symbol (vectorised from `happyspacesymbol.png` into `src/components/Symbol.astro` and `src/assets/brand/happyspace-symbol.svg`), "01 —" numbered section labels carried over from the original Club page, thin rules, editorial index lists, numbered steps and paper-grain grounds.
+- **Motion:** gentle reveal-on-scroll, image settling and underline transitions, all disabled under `prefers-reduced-motion`.
+
+---
+
+## Before launch — please review
+
+- [ ] **Events:** the three events are **sample content** (marked in each file) to show the layout. Replace them with real dates, or mark them as drafts.
+- [ ] **Delivery languages:** confirm which experiences are offered in English (currently sessions, workshops and talks in TR + EN; programmes and retreats in TR).
+- [ ] **Founder quotes:** the personal quotes were removed from the About page (kept in `_archive/about.*.before-quotes.yml`). Confirm the founders quote on the homepage is approved.
+- [ ] **Privacy / KVKK notice:** it is a template. Have it reviewed by a legal adviser and add the data controller's registered details.
+- [ ] **Photography:** the site uses HappySpace's own photos: the daybeds hero, garden path, lakeside friends, Club villa, tennis court, studio practice and the founder portraits, in `src/assets/images/`. The studio-practice image is a low-resolution crop; replace it with the full-size file if you have it. Confirm you hold the rights to every image before launch.
+- [ ] **CMS:** set the GitHub repository (see above).

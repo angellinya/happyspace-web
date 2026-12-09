@@ -1,0 +1,11 @@
+---
+import View from '../../views/EventPage.astro';
+import { getEvents } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const items = await getEvents('tr');
+  return items.map((item) => ({ params: { slug: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+---
+<View event={item} lang="tr" />

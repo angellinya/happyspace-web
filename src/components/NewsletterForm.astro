@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import Form from './Form.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+---
+<Form name="newsletter" lang={lang} submitLabel={t('form.subscribe')} success="form.newsletterSuccess" class="newsletter-form">
+  <div class="field">
+    <label for="nl-email">{t('form.email')}</label>
+    <input id="nl-email" type="email" name="email" required autocomplete="email" placeholder={t('form.newsletterPlaceholder')} />
+  </div>
+</Form>

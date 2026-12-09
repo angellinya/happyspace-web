@@ -1,0 +1,308 @@
+---
+/**
+ * Experiences — minimal, clear, serene. Opens like the Club page: a full photograph, then a centred opening.
+ * One ivory ground, one consistent layout per experience, fine rules as the only dividers.
+ */
+import Base from '../layouts/Base.astro';
+import Photo from '../components/Photo.astro';
+import Symbol from '../components/Symbol.astro';
+import SoftDrift from '../components/SoftDrift.astro';
+import { alternatesFor, path, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+import { getPage, getSettings } from '../lib/content';
+import { paragraphs, rich } from '../lib/rich';
+import { img } from '../lib/images';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = await getPage(lang, 'experiences');
+const s = await getSettings();
+
+const ctaFor = (item: any) => {
+  if (item.cta === 'book') return { href: s.calendly, label: t('nav.book'), external: true };
+  if (item.cta === 'events') return { href: path('events', lang), label: t('cta.allEvents'), external: false };
+  return { href: `${path('contact', lang)}?topic=${item.key}`, label: t('nav.contact'), external: false };
+};
+const langList = (langs: string[]) => langs.map((l) => t(`langs.${l}`)).join(' & ');
+
+const serviceLd = p.items.map((item: any) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: item.title.replace(/\*/g, ''),
+  description: item.summary,
+  provider: { '@type': 'Organization', name: 'HappySpace Wellbeing' },
+  availableLanguage: item.languages.map((l: string) => (l === 'tr' ? 'Turkish' : 'English')),
+}));
+---
+
+<Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('experiences')} jsonLd={serviceLd} header="overlay" ogImage={p.hero.image ? img(p.hero.image) : undefined}>
+  <!-- Hero: the photograph, with the name set quietly at its foot (as on the Club page) -->
+  <section class="x-hero" aria-label={p.hero.label}>
+    {p.hero.image && <Photo src={p.hero.image} alt={p.hero.imageAlt ?? ''} priority sizes="100vw" position="center 62%" class="x-hero__photo" />}
+    <div class="x-hero__shade" aria-hidden="true"></div>
+    <div class="wrap x-hero__caption">
+      <p class="x-hero__name">{p.hero.label}</p>
+      {p.hero.caption && <p class="x-hero__sub">{p.hero.caption}</p>}
+    </div>
+  </section>
+
+  <!-- Opening -->
+  <section class="x-open" aria-labelledby="x-title">
+    <div class="wrap x-open__inner">
+      <Symbol size="2.4rem" class="x-open__mark" label="HappySpace" />
+      <h1 id="x-title" class="x-title" set:html={rich(p.hero.title)} />
+      <p class="x-lead">{p.hero.lead}</p>
+      <a class="x-btn" href={s.calendly} target="_blank" rel="noopener">{t('nav.book')}</a>
+    </div>
+  </section>
+
+  <!-- The experiences: one slide each, with side arrows that name the number they lead to -->
+  <section class="x-slides" aria-roledescription="carousel" aria-label={p.hero.label} data-slider>
+    <div class="wrap">
+      <div class="x-stage">
+        <SoftDrift />
+
+        <button type="button" class="x-arrow x-arrow--prev" data-slider-prev aria-label={t('slider.prev')} hidden>
+          <span class="x-arrow__icon" aria-hidden="true">←</span>
+          <span class="x-arrow__num" data-slider-prev-num></span>
+        </button>
+
+        <div class="x-track" data-slider-track>
+          {p.items.map((item: any, i: number) => {
+            const cta = ctaFor(item);
+            const num = String(i + 1).padStart(2, '0');
+            return (
+              <article id={item.key} class="x-slide" role="group" aria-roledescription="slide" aria-label={`${num} ${t('slider.of')} ${String(p.items.length).padStart(2, '0')}`} data-slide data-num={num}>
+                <header class="x-slide__head">
+                  <p class="x-slide__num">{num}</p>
+                  <h2 id={`${item.key}-title`} class="x-slide__title" set:html={rich(item.title)} />
+                </header>
+                <div class="x-slide__body">
+                  <p class="x-slide__summary">{item.summary}</p>
+                  <div class="x-slide__text">
+                    {paragraphs(item.body).map((para) => <p>{para}</p>)}
+                  </div>
+                  <p class="x-slide__meta">
+                    <span>{t(`format.${item.format}`)}</span>
+                    <span class="x-dot" aria-hidden="true">·</span>
+                    <span><span class="visually-hidden">{t('lang.deliveredIn')}: </span>{langList(item.languages)}</span>
+                    {item.detail && <><span class="x-dot" aria-hidden="true">·</span><span>{item.detail}</span></>}
+                  </p>
+                  <a class="link x-slide__link" href={cta.href} target={cta.external ? '_blank' : undefined} rel={cta.external ? 'noopener' : undefined}>
+                    {cta.label} <span class="arrow" aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <button type="button" class="x-arrow x-arrow--next" data-slider-next aria-label={t('slider.next')} hidden>
+          <span class="x-arrow__num" data-slider-next-num></span>
+          <span class="x-arrow__icon" aria-hidden="true">→</span>
+        </button>
+
+        <nav class="x-pager" aria-label={p.hero.label}>
+          {p.items.map((item: any, i: number) => (
+            <a class="x-pager__item" href={`#${item.key}`} data-slider-dot={i} aria-label={`${String(i + 1).padStart(2, '0')} ${item.title.replace(/\*/g, '')}`}>{String(i + 1).padStart(2, '0')}</a>
+          ))}
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- Organisations -->
+  <section class="x-corp" aria-labelledby="corp-title">
+    <div class="wrap x-center">
+      <p class="x-eyebrow">{p.corporate.label}</p>
+      <h2 id="corp-title" class="x-h3" set:html={rich(p.corporate.title)} />
+      <p class="x-lead x-lead--small">{p.corporate.body}</p>
+      <a class="link" href={path('corporate', lang)}>{p.corporate.link} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Experiences slider: arrows name the number they lead to; works by swipe/scroll without JS
+  document.querySelectorAll<HTMLElement>('[data-slider]').forEach((root) => {
+    const track = root.querySelector<HTMLElement>('[data-slider-track]')!;
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-slider-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-slider-next]')!;
+    const prevNum = root.querySelector<HTMLElement>('[data-slider-prev-num]')!;
+    const nextNum = root.querySelector<HTMLElement>('[data-slider-next-num]')!;
+    const dots = [...root.querySelectorAll<HTMLAnchorElement>('[data-slider-dot]')];
+    const prevLabel = prev.getAttribute('aria-label') ?? '';
+    const nextLabel = next.getAttribute('aria-label') ?? '';
+    const titleOf = (el: HTMLElement) => el.querySelector('h2')?.textContent?.trim() ?? '';
+    let current = -1;
+
+    const render = (i: number) => {
+      if (i === current) return;
+      current = i;
+      root.style.setProperty('--slide', String(i));
+      const p = slides[i - 1];
+      const n = slides[i + 1];
+      prev.hidden = !p; next.hidden = !n;
+      if (p) { prevNum.textContent = p.dataset.num ?? ''; prev.setAttribute('aria-label', `${prevLabel}: ${p.dataset.num} ${titleOf(p)}`); }
+      if (n) { nextNum.textContent = n.dataset.num ?? ''; next.setAttribute('aria-label', `${nextLabel}: ${n.dataset.num} ${titleOf(n)}`); }
+      dots.forEach((d, k) => { d.classList.toggle('is-current', k === i); if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+      slides.forEach((s, k) => s.toggleAttribute('inert', k !== i));
+    };
+
+    const indexFromScroll = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i: number, smooth = true) => {
+      const k = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s) => s.removeAttribute('inert'));
+      track.scrollTo({ left: k * track.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+      render(k);
+    };
+
+    prev.addEventListener('click', () => go(current - 1));
+    next.addEventListener('click', () => go(current + 1));
+    dots.forEach((d, k) => d.addEventListener('click', (e) => { e.preventDefault(); go(k); history.replaceState(null, '', d.getAttribute('href')); }));
+    track.addEventListener('scroll', () => {
+      clearTimeout((track as any)._t);
+      (track as any)._t = setTimeout(() => render(indexFromScroll()), 80);
+    }, { passive: true });
+    root.addEventListener('keydown', (e) => {
+      if ((e.target as HTMLElement).closest('input, textarea')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(current - 1); }
+    });
+    window.addEventListener('resize', () => track.scrollTo({ left: current * track.clientWidth, behavior: 'auto' }));
+
+    // Deep links such as /deneyimler/#workshops open on that slide
+    const fromHash = () => {
+      const k = slides.findIndex((s) => '#' + s.id === location.hash);
+      if (k < 0) return false;
+      go(k, false);
+      root.scrollIntoView({ block: 'start' });
+      return true;
+    };
+    window.addEventListener('hashchange', fromHash);
+    if (!fromHash()) render(0);
+  });
+</script>
+
+<style>
+  .x-narrow { max-width: 72rem; }
+  .x-eyebrow { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.32em; text-transform: uppercase; color: var(--heading); }
+  .x-center { display: grid; justify-items: center; text-align: center; gap: 1.25rem; }
+  .x-center .link, .x-center .btn { justify-self: center; }
+  .x-h3 { font-family: var(--serif); font-weight: 300; color: var(--heading); font-size: clamp(1.7rem, 1.35rem + 1.2vw, 2.4rem); line-height: 1.15; text-wrap: balance; max-width: 22ch; }
+  .x-lead { color: var(--ink-soft); font-size: 1.08rem; line-height: 1.75; max-width: 36rem; text-wrap: pretty; }
+  .x-lead--small { font-size: 1rem; }
+
+  /* Hero — same treatment as the Club page */
+  :global(body .site-header.site-header[data-variant='overlay']::before) {
+    inset: 0 0 -4.5rem 0;
+    background: linear-gradient(180deg, rgba(28, 18, 15, 0.7) 0%, rgba(28, 18, 15, 0.56) 50%, rgba(28, 18, 15, 0.22) 80%, rgba(28, 18, 15, 0) 100%);
+  }
+  .x-hero { height: min(100svh, calc(72vw + var(--header-h))); min-height: 30rem; position: relative; background: var(--sand); }
+  .x-hero :global(.x-hero__photo) { position: absolute; inset: 0; border-radius: 0; }
+  .x-hero__shade { position: absolute; inset: auto 0 0 0; height: 50%; background: linear-gradient(180deg, rgba(36, 24, 20, 0) 0%, rgba(36, 24, 20, 0.36) 45%, rgba(36, 24, 20, 0.7) 100%); }
+  .x-hero__caption {
+    position: absolute; inset: auto 0 0 0; padding-bottom: clamp(2rem, 4.5vw, 3.75rem);
+    display: grid; justify-items: center; text-align: center; gap: 1.4rem; color: var(--ivory);
+    text-shadow: 0 1px 18px rgba(20, 12, 10, 0.35);
+  }
+  .x-hero__name { font-family: var(--serif); font-weight: 300; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.4rem); line-height: 1; letter-spacing: -0.01em; }
+  .x-hero__sub { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.34em; text-transform: uppercase; }
+
+  /* Opening */
+  .x-open { padding-block: clamp(4.5rem, 3rem + 6vw, 8.5rem) clamp(1rem, 2vw, 2rem); }
+  .x-open__inner { display: grid; justify-items: center; text-align: center; gap: 1.6rem; max-width: 46rem; }
+  .x-open__inner :global(.x-open__mark) { color: var(--burgundy); }
+  .x-title { font-family: var(--serif); font-weight: 300; color: var(--heading); font-size: clamp(2.2rem, 1.5rem + 2.4vw, 3.9rem); line-height: 1.1; letter-spacing: -0.012em; max-width: 20ch; text-wrap: balance; }
+  .x-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.1rem; padding: 0.85rem 2rem; margin-top: 0.75rem;
+    border: 1px solid currentColor; border-radius: var(--radius-pill); color: var(--heading);
+    font-size: 0.68rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase;
+    transition: background-color 0.5s var(--ease), color 0.5s var(--ease);
+  }
+  .x-btn:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+
+  /* Experiences slider */
+  .x-slides { padding-block: clamp(4rem, 8vw, 7.5rem); scroll-margin-top: calc(var(--header-h) - clamp(2rem, 5vw, 5rem)); }
+  .x-stage {
+    position: relative; overflow: hidden; border-radius: var(--radius-lg);
+    background: var(--ivory); isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1fr); padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+
+  .x-track {
+    grid-row: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 100%;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .x-track::-webkit-scrollbar { display: none; }
+  .x-slide {
+    scroll-snap-align: start; scroll-snap-stop: always; scroll-margin-top: calc(var(--header-h) + 2rem);
+    display: grid; gap: 1.5rem; align-content: start;
+    padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
+  }
+  .x-slide__head { display: grid; gap: 0.6rem; align-content: start; }
+  .x-slide__num { font-family: var(--serif); font-size: clamp(2.6rem, 2rem + 2vw, 4rem); font-weight: 300; line-height: 1; color: var(--rosewood); font-variant-numeric: lining-nums; }
+  .x-slide__title { font-family: var(--serif); font-weight: 300; color: var(--heading); font-size: clamp(2rem, 1.6rem + 1.4vw, 2.9rem); line-height: 1.08; }
+  .x-slide__body { display: grid; gap: 1.25rem; align-content: start; max-width: 38rem; }
+  .x-slide__summary { font-size: 1.12rem; line-height: 1.65; color: var(--ink); text-wrap: pretty; }
+  .x-slide__text { display: grid; gap: 0.9rem; color: var(--ink-soft); line-height: 1.8; }
+  .x-slide__meta { display: flex; flex-wrap: wrap; gap: 0.35rem 0.6rem; font-size: 0.88rem; color: var(--ink-soft); padding-top: 0.5rem; }
+  .x-dot { color: var(--rosewood); }
+  .x-slide__link { margin-top: 0.25rem; }
+
+  /* Arrows: each shows the number it leads to */
+  .x-arrow {
+    display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.7rem 1.1rem; min-height: 2.9rem;
+    border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: rgba(249, 237, 226, 0.7);
+    color: var(--heading); font-family: var(--serif); font-size: 1.1rem; line-height: 1; font-variant-numeric: lining-nums;
+    cursor: pointer; backdrop-filter: blur(6px);
+    transition: background-color 0.4s var(--ease), color 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .x-arrow:hover { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
+  .x-arrow__icon { font-family: var(--sans); font-size: 1rem; }
+  .x-arrow[hidden] { display: none; }
+
+  .x-pager { display: flex; justify-content: center; gap: 0.4rem; padding-inline: 1rem; }
+  .x-pager__item {
+    font-family: var(--serif); font-size: 0.95rem; color: var(--ink-soft); font-variant-numeric: lining-nums;
+    padding: 0.45rem 0.55rem; border-bottom: 1px solid transparent; transition: color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .x-pager__item:hover { color: var(--heading); }
+  .x-pager__item.is-current { color: var(--heading); border-bottom-color: var(--heading); }
+
+  /* Small screens: arrows sit beside the pager, below the slide */
+  .x-stage { grid-template-areas: 'track track track' 'prev pager next'; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 0.75rem; padding-inline: clamp(1rem, 3vw, 1.5rem); }
+  .x-track { grid-area: track; margin-inline: calc(clamp(1rem, 3vw, 1.5rem) * -1); }
+  .x-arrow--prev { grid-area: prev; }
+  .x-arrow--next { grid-area: next; }
+  .x-pager { grid-area: pager; align-self: center; }
+  @media (max-width: 899px) {
+    /* Phones: the arrows already name the numbers, so the row of numbers steps aside */
+    .x-pager { display: none; }
+    .x-arrow--next { justify-self: end; }
+  }
+
+  @media (min-width: 900px) {
+    .x-slide { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(3rem, 6vw, 6rem); padding-inline: clamp(6.5rem, 9vw, 8.5rem); }
+    /* Wide screens: arrows on the sides, vertically centred on the slide */
+    .x-stage { grid-template-areas: 'track' 'pager'; grid-template-columns: minmax(0, 1fr); padding-inline: 0; }
+    .x-track { margin-inline: 0; }
+    .x-arrow { position: absolute; top: 45%; transform: translateY(-50%); z-index: 1; flex-direction: column; gap: 0.35rem; padding: 1rem 0.9rem; border-radius: var(--radius-pill); }
+    .x-arrow--prev { left: clamp(1rem, 2vw, 2rem); }
+    .x-arrow--next { right: clamp(1rem, 2vw, 2rem); }
+    .x-arrow--next .x-arrow__num { order: 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .x-track { scroll-behavior: auto; }
+  }
+
+  /* Organisations */
+  /* Sits a little closer to the slider above */
+  .x-corp .x-h3 { max-width: 30ch; }
+  .x-corp { padding-block: clamp(1.5rem, 3vw, 3rem) clamp(5rem, 8vw, 7.5rem); }
+</style>
