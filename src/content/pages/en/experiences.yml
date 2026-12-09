@@ -8,7 +8,7 @@ hero:
   caption: One-to-one · Small groups · In nature
   title: "A bridge between knowledge and life."
   lead: Every experience rests on three things — a scientific foundation, a compassionate space, and a practice you can carry into ordinary life. Some are one-to-one, some shared with a small group; some online, some held in nature.
-  image: images/garden-path.jpg
+  image: images/garden-path.webp
   imageAlt: A wooden garden path running between green bamboo and broad-leafed plants.
 
 items:
@@ -24,7 +24,7 @@ items:
     languages: [tr, en]
     detail: With psychologists Ayşıl and Aynil
     cta: book
-    image: images/sessions-journal.jpg
+    image: images/sessions-journal.webp
     imagePosition: center
     imageAlt: An open journal with a ribbon bookmark on an oak table, beside a candle and a seashell.
   - key: workshops
@@ -39,7 +39,7 @@ items:
     languages: [tr, en]
     detail: For individuals and organisations
     cta: events
-    image: images/workshops-candle.jpg
+    image: images/workshops-candle.webp
     imagePosition: 62% center
     imageAlt: A hand lighting a candle with a match on linen by the sea.
   - key: talks
@@ -54,7 +54,7 @@ items:
     languages: [tr, en]
     detail: With guest experts or the HappySpace team
     cta: events
-    image: images/talks-candle-box.jpg
+    image: images/talks-candle-box.webp
     imagePosition: center 45%
     imageAlt: Three candles in a kraft box with dried flowers and rose petals, resting on white linen.
   - key: programmes
@@ -69,7 +69,7 @@ items:
     languages: [tr]
     detail: Limited places
     cta: events
-    image: images/programmes-path.jpg
+    image: images/programmes-path.webp
     imagePosition: 53% center
     imageAlt: A person walking along a path between trees and tall grasses in golden evening light.
   - key: retreats
@@ -84,7 +84,7 @@ items:
     languages: [tr]
     detail: A few times a year, in small groups
     cta: contact
-    image: images/hero-daybeds.jpg
+    image: images/hero-daybeds.webp
     imageAlt: Outdoor daybeds with striped cushions and folded towels, facing the mountains at sunset.
 
 corporate:

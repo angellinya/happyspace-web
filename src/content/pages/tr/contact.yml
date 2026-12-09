@@ -7,7 +7,7 @@ hero:
   label: İletişim
   title: "Bir mesaj, bir başlangıç."
   lead: Bir soru, bir iş birliği fikri ya da sadece merhaba demek için. Her mesajı kişisel olarak okuyor ve en geç birkaç iş günü içinde yanıtlıyoruz.
-  image: images/hero-lake.jpg
+  image: images/hero-lake.webp
   imageAlt: Gün batımının yumuşak ışığında, göl kıyısındaki çimenlerde oturmuş, suya bakan bir kadın.
 
 topics:

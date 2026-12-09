@@ -9,7 +9,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [en]
 host: Psikolog Aynil
-image: images/forest-light.jpg
+image: images/forest-light.webp
 imageAlt: Karlı dağların eteğinde, ağaçların arasından süzülen sabah güneşi ve berrak bir dere.
 translationKey: attention-and-the-brain
 ---

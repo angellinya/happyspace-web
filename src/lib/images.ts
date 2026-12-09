@@ -6,7 +6,7 @@ const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/**/*.{jpg,
 
 /**
  * Resolves CMS image paths (e.g. "/src/assets/uploads/photo.jpg" or
- * "images/hero-lake.jpg") to optimisable image metadata.
+ * "images/hero-lake.webp") to optimisable image metadata.
  */
 export function img(path?: string | null): ImageMetadata | undefined {
   if (!path) return undefined;

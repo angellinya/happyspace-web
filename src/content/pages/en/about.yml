@@ -26,7 +26,7 @@ founders:
     - key: aysil
       name: Ayşıl
       role: Psychologist · Mindfulness specialist
-      image: images/founder-aysil.jpg
+      image: images/founder-aysil.webp
       imageAlt: Black and white portrait of psychologist Ayşıl.
       credentials:
         - "MSc Psychology, with Honours — Ulster University"
@@ -43,7 +43,7 @@ founders:
     - key: aynil
       name: Aynil
       role: Psychologist · Neuroscience specialist
-      image: images/founder-aynil.jpg
+      image: images/founder-aynil.webp
       imageAlt: Black and white portrait of psychologist Aynil in front of a historic stone building.
       credentials:
         - "BSc Psychology, with Honours — University of Surrey"

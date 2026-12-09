@@ -27,11 +27,11 @@ const upcoming = isUpcoming(event);
 
 // Every event page carries a wide photograph; if an event has none, a calm image for its type stands in.
 const fallbackImage: Record<string, string> = {
-  workshop: 'images/studio-practice.jpg',
-  talk: 'images/forest-light.jpg',
-  programme: 'images/studio-practice.jpg',
-  retreat: 'images/hero-daybeds.jpg',
-  gathering: 'images/still-life-ritual.jpg',
+  workshop: 'images/studio-practice.webp',
+  talk: 'images/forest-light.webp',
+  programme: 'images/studio-practice.webp',
+  retreat: 'images/hero-daybeds.webp',
+  gathering: 'images/still-life-ritual.webp',
 };
 const image = d.image ?? fallbackImage[d.type];
 

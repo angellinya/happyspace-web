@@ -9,7 +9,7 @@ hero:
   title: "A place to return to yourself, to slow down, and to feel well together."
   lead: A private members' community built around psychology, mindfulness and wellbeing — gathered for learning, for experience, and for real connection.
   cta: Join the waiting list
-  image: images/club-hero-pool.jpg
+  image: images/club-hero-pool.webp
   imageAlt: A calm stone-edged pool surrounded by palms and lush green trees.
 
 moments:
@@ -17,13 +17,13 @@ moments:
   title: Time, shared.
   lead: A morning by the lake, a quiet practice in the studio, laughter shared on court. The Club's rhythm is made of small, real moments, lived together.
   items:
-    - image: images/lakeside-friends.jpg
+    - image: images/lakeside-friends.webp
       imageAlt: Three friends sitting on a wooden jetty by a lake, beneath mountains and clouds.
       caption: By the lake, in the morning
-    - image: images/studio-practice.jpg
+    - image: images/studio-practice.webp
       imageAlt: People practising together, seated on the floor of a bright, arched studio.
       caption: In the studio, breathing together
-    - image: images/club-court.jpg
+    - image: images/club-court.webp
       imageAlt: An overhead view of a woman preparing to play on a green court, her long shadow beside her.
       caption: On court, at the weekend
 
@@ -54,7 +54,7 @@ whoFor:
     - If you are curious about psychology and the human mind.
     - If you would like to meet new and interesting people.
     - If you believe wellbeing is far more than self-care products.
-  image: images/club-hero-villa.jpg
+  image: images/club-hero-villa.webp
   imageAlt: A calm courtyard with a pool and loungers, framed by trees, lavender and agave.
 
 application:

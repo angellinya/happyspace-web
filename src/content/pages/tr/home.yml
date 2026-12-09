@@ -8,7 +8,7 @@ hero:
   title: "İyi yaşama\nsanatı."
   lead: Bilimden beslenen, hayattan ilham alan bir alan. Kendinle ve dünyayla daha farkındalıklı, daha şefkatli ve daha anlamlı bir ilişki kurman için.
   primaryCta: Dünyamızı keşfet
-  image: images/hero-lake.jpg
+  image: images/hero-lake.webp
   imageAlt: Gün batımının yumuşak ışığında, göl kıyısındaki çimenlerde oturmuş, suya bakan bir kadın.
 
 philosophy:
@@ -26,7 +26,7 @@ philosophy:
     - title: Farkındalık
       body: Mindfulness ve öz-şefkat pratikleri, bilginin bedende ve sıradan anlarda yaşanır hâle gelmesini sağlar.
   link: Hikayemizi oku
-  image: images/tree-bench-sunset.jpg
+  image: images/tree-bench-sunset.webp
   imageAlt: Gün batımında, yaşlı bir ağacın altındaki bankta oturmuş, ormanlık tepelere bakan bir kadın.
   caption: Kendi temponda, kendi yolunda.
 
@@ -43,7 +43,7 @@ club:
   body: HappySpace Club; psikoloji, farkındalık ve iyi oluş etrafında bir araya gelen, özenle oluşturulmuş küçük bir üye topluluğu. Öğrenmek, deneyimlemek ve gerçek bağlar kurmak için.
   quote: İyi hissetmek bir hedef değil, birlikte geliştirdiğimiz bir pratik.
   primaryCta: Club'ı keşfet
-  image: images/club-court.jpg
+  image: images/club-court.webp
   imageAlt: Yukarıdan çekilmiş, yeşil bir kortta oyuna hazırlanan bir kadın ve uzun gölgesi.
 
 founders:

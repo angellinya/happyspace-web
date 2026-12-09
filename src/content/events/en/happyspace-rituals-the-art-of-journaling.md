@@ -9,7 +9,7 @@ location: Online · The link is shared after registration
 languages: [tr]
 price: 850 TL
 host: Psychologist Ayşıl and Psychologist Aynil
-image: images/still-life-ritual.jpg
+image: images/still-life-ritual.webp
 imageAlt: An open notebook, a pen, a cup of coffee and green sprigs on white linen.
 translationKey: happyspace-rituals-journaling
 registerUrl: https://calendly.com/happyspacewellbeing/happyspace-rituals-the-art-of-journaling

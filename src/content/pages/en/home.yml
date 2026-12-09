@@ -8,7 +8,7 @@ hero:
   title: "The art of\nliving well."
   lead: A space rooted in science and inspired by life — for a more conscious, more compassionate and more meaningful relationship with yourself and the world around you.
   primaryCta: Enter our world
-  image: images/hero-lake.jpg
+  image: images/hero-lake.webp
   imageAlt: A woman sitting in long grass by a lake, looking out across the water in soft evening light.
 
 philosophy:
@@ -26,7 +26,7 @@ philosophy:
     - title: Mindfulness
       body: Mindfulness and self-compassion practices allow knowledge to settle into the body, and into ordinary moments.
   link: Read our story
-  image: images/tree-bench-sunset.jpg
+  image: images/tree-bench-sunset.webp
   imageAlt: A woman sitting on a bench beneath an old tree at sunset, looking out over wooded hills.
   caption: At your own pace, on your own path.
 
@@ -43,7 +43,7 @@ club:
   body: HappySpace Club is a small, carefully composed members' community gathered around psychology, mindfulness and wellbeing — for learning, experiencing and forming real connection.
   quote: Feeling well is not a goal, but a practice we cultivate together.
   primaryCta: Discover the Club
-  image: images/club-court.jpg
+  image: images/club-court.webp
   imageAlt: An overhead view of a woman preparing to play on a green court, her long shadow beside her.
 
 founders:

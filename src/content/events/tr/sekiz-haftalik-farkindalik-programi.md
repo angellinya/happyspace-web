@@ -12,7 +12,7 @@ languages: [tr]
 capacity: 12 kişi
 host: Psikolog Ayşıl & Psikolog Aynil
 translationKey: eight-week-mindfulness
-image: images/coast-walk.jpg
+image: images/coast-walk.webp
 imageAlt: Kıyı boyunca uzanan toprak bir patikada, denize doğru yürüyen biri.
 ---
 

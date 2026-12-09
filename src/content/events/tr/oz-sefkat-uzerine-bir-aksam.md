@@ -11,7 +11,7 @@ languages: [tr]
 capacity: 16 kişi
 host: Psikolog Ayşıl
 translationKey: evening-self-compassion
-image: images/linen-coffee.jpg
+image: images/linen-coffee.webp
 imageAlt: Krem rengi yumuşak keten çarşafların üzerinde, beyaz bir fincanda kahve.
 ---
 

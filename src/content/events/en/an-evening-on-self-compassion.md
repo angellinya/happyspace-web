@@ -11,7 +11,7 @@ languages: [tr]
 capacity: 16 places
 host: Psychologist Ayşıl
 translationKey: evening-self-compassion
-image: images/linen-coffee.jpg
+image: images/linen-coffee.webp
 imageAlt: A white cup of coffee resting on soft, cream linen sheets.
 ---
 

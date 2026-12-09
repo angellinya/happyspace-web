@@ -92,7 +92,7 @@ The journal has been taken off the site for now. Its pages, components and the t
 - **Palette:** Ivory, Sand and Burgundy dominate. Rosewood, Dusty Rose and Terracotta are secondary. Mist Blue, Botanical Green and Butter Yellow are used only as small accents: language chips and the Club "opening" dot. Small text uses Rosewood rather than Terracotta to meet WCAG AA contrast.
 - **Type:** Cormorant Garamond throughout (headlines, statements, wordmark), always upright: no italics. Large headlines are set light (300); smaller serif titles use 500 so they stay legible. Instrument Sans for body text and navigation. Both are self-hosted and cover Turkish characters (İ, ı, ğ, ş). `lang` is set on every page so uppercase labels transform correctly in Turkish.
 - **Layout:** section openings are centred: a widely spaced capital label, then a burgundy headline, a short lead and an outlined button, following the brand references.
-- **Patterns:** the HappySpace symbol (vectorised from `happyspacesymbol.png` into `src/components/Symbol.astro` and `src/assets/brand/happyspace-symbol.svg`), "01 —" numbered section labels carried over from the original Club page, thin rules, editorial index lists, numbered steps and paper-grain grounds.
+- **Patterns:** the HappySpace symbol (vectorised from `src/assets/brand/happyspace-symbol-original.png` into `src/components/Symbol.astro` and `src/assets/brand/happyspace-symbol.svg`), "01 —" numbered section labels carried over from the original Club page, thin rules, editorial index lists, numbered steps and paper-grain grounds.
 - **Motion:** gentle reveal-on-scroll, image settling and underline transitions, all disabled under `prefers-reduced-motion`.
 
 ---

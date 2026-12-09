@@ -26,7 +26,7 @@ founders:
     - key: aysil
       name: Ayşıl
       role: Psikolog · Mindfulness uzmanı
-      image: images/founder-aysil.jpg
+      image: images/founder-aysil.webp
       imageAlt: Psikolog Ayşıl'ın siyah beyaz portresi.
       credentials:
         - "Psikoloji Yüksek Lisansı (MSc), onur derecesiyle — Ulster University"
@@ -43,7 +43,7 @@ founders:
     - key: aynil
       name: Aynil
       role: Psikolog · Nörobilim uzmanı
-      image: images/founder-aynil.jpg
+      image: images/founder-aynil.webp
       imageAlt: Psikolog Aynil'in, tarihi bir taş binanın önünde çekilmiş siyah beyaz portresi.
       credentials:
         - "Psikoloji Lisansı (BSc), onur derecesiyle — University of Surrey"

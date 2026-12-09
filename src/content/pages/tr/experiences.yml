@@ -8,7 +8,7 @@ hero:
   caption: Bire bir · Küçük gruplar · Doğada
   title: "Bilgiyle yaşam arasında bir köprü."
   lead: Her deneyimi; bilimsel bir temel, şefkatli bir alan ve gündelik hayata taşınabilir bir pratik üzerine kuruyoruz. Kimi bire bir, kimi küçük bir grupla; kimi online, kimi doğanın içinde.
-  image: images/garden-path.jpg
+  image: images/garden-path.webp
   imageAlt: Yeşil bambular ve geniş yapraklı bitkiler arasında uzanan ahşap bir bahçe yolu.
 
 items:
@@ -24,7 +24,7 @@ items:
     languages: [tr, en]
     detail: Psikolog Ayşıl ve Psikolog Aynil eşliğinde
     cta: book
-    image: images/sessions-journal.jpg
+    image: images/sessions-journal.webp
     imagePosition: center
     imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
   - key: workshops
@@ -39,7 +39,7 @@ items:
     languages: [tr, en]
     detail: Bireylere ve kurumlara özel
     cta: events
-    image: images/workshops-candle.jpg
+    image: images/workshops-candle.webp
     imagePosition: 62% center
     imageAlt: Deniz kenarında, keten bir örtünün üzerindeki mumu kibritle yakan bir el.
   - key: talks
@@ -54,7 +54,7 @@ items:
     languages: [tr, en]
     detail: Konuk uzmanlarla ya da HappySpace ekibiyle
     cta: events
-    image: images/talks-candle-box.jpg
+    image: images/talks-candle-box.webp
     imagePosition: center 45%
     imageAlt: Beyaz keten üzerinde, kurutulmuş çiçekler ve gül yapraklarıyla süslenmiş kraft bir kutuda üç mum.
   - key: programmes
@@ -69,7 +69,7 @@ items:
     languages: [tr]
     detail: Sınırlı kontenjan
     cta: events
-    image: images/programmes-path.jpg
+    image: images/programmes-path.webp
     imagePosition: 53% center
     imageAlt: Altın saatte, ağaçlar ve uzun otlar arasındaki bir yolda yürüyen bir kişi.
   - key: retreats
@@ -84,7 +84,7 @@ items:
     languages: [tr]
     detail: Yılda birkaç kez, küçük gruplarla
     cta: contact
-    image: images/hero-daybeds.jpg
+    image: images/hero-daybeds.webp
     imageAlt: Gün batımında dağlara bakan, çizgili minderli ve havlularla hazırlanmış açık hava dinlenme yatakları.
 
 corporate:

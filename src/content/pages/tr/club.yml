@@ -9,7 +9,7 @@ hero:
   title: "Kendine dönmek, yavaşlamak ve birlikte iyi hissetmek için bir alan."
   lead: Psikoloji, mindfulness ve iyi oluş etrafında kurulan; öğrenmek, deneyimlemek ve gerçek bağlar kurmak için bir araya gelen özel bir üye topluluğu.
   cta: Bekleme listesine katıl
-  image: images/club-hero-pool.jpg
+  image: images/club-hero-pool.webp
   imageAlt: Palmiyeler ve yemyeşil ağaçlarla çevrili, taş zeminli sakin bir havuz.
 
 moments:
@@ -17,13 +17,13 @@ moments:
   title: Birlikte geçen zaman.
   lead: Göl kıyısında bir sabah, stüdyoda sessiz bir pratik, kortta paylaşılan bir kahkaha. Club'ın ritmi; küçük, gerçek ve birlikte yaşanan anlardan oluşur.
   items:
-    - image: images/lakeside-friends.jpg
+    - image: images/lakeside-friends.webp
       imageAlt: Dağların ve bulutların altında, göl kıyısındaki ahşap bir iskelede oturan üç arkadaş.
       caption: Göl kıyısında, sabah
-    - image: images/studio-practice.jpg
+    - image: images/studio-practice.webp
       imageAlt: Kemerli, aydınlık bir stüdyoda yerde oturarak birlikte pratik yapan insanlar.
       caption: Stüdyoda, birlikte nefes
-    - image: images/club-court.jpg
+    - image: images/club-court.webp
       imageAlt: Yukarıdan çekilmiş, yeşil bir kortta oyuna hazırlanan bir kadın ve uzun gölgesi.
       caption: Kortta, hafta sonu
 
@@ -54,7 +54,7 @@ whoFor:
     - Psikolojiye ve insan zihnine ilgi duyuyorsan.
     - Yeni ve anlamlı insanlarla tanışmak istiyorsan.
     - İyi oluşun, bakım ürünlerinden çok daha fazlası olduğuna inanıyorsan.
-  image: images/club-hero-villa.jpg
+  image: images/club-hero-villa.webp
   imageAlt: Zeytin ağaçları, lavanta ve agavlarla çevrili, havuzlu sakin bir avlu ve şezlonglar.
 
 application:

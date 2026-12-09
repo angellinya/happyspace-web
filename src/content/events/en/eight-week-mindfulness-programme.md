@@ -12,7 +12,7 @@ languages: [tr]
 capacity: 12 places
 host: Psychologists Ayşıl & Aynil
 translationKey: eight-week-mindfulness
-image: images/coast-walk.jpg
+image: images/coast-walk.webp
 imageAlt: Someone walking along a dirt path on the coast, towards the sea.
 ---
 

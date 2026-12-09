@@ -9,7 +9,7 @@ format: online
 location: Online · Link shared on registration
 languages: [en]
 host: Psychologist Aynil
-image: images/forest-light.jpg
+image: images/forest-light.webp
 imageAlt: Morning sun filtering through trees beside a clear stream below snowy mountains.
 translationKey: attention-and-the-brain
 ---
