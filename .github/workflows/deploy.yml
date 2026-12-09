@@ -18,11 +18,10 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  # Test address while the Squarespace site is still live. When moving to the
-  # main domain: set SITE_URL to https://www.happyspacewellbeing.com, set
-  # PUBLIC_NOINDEX to 'false', and change the custom domain in Settings → Pages.
-  SITE_URL: https://yeni.happyspacewellbeing.com
-  PUBLIC_NOINDEX: 'true'
+  # The live address (also set as the custom domain in Settings → Pages).
+  # For a hidden test copy elsewhere, change SITE_URL and set PUBLIC_NOINDEX to 'true'.
+  SITE_URL: https://www.happyspacewellbeing.com
+  PUBLIC_NOINDEX: 'false'
 
 jobs:
   build:

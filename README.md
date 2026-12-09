@@ -84,8 +84,9 @@ The access key lives in `src/lib/forms.ts`. It is public by design (it can only 
 
 The site is published by `.github/workflows/deploy.yml` on every push to `main`, and rebuilt every morning so past events drop off on their own.
 
-- **Address:** the `SITE_URL` setting in the workflow controls canonical links, the sitemap and social previews. It is currently the test address `https://yeni.happyspacewellbeing.com`, with `PUBLIC_NOINDEX: 'true'` so search engines ignore the test site.
-- **Moving to the main domain:** in the workflow set `SITE_URL` to `https://www.happyspacewellbeing.com` and `PUBLIC_NOINDEX` to `'false'`; in the repo's Settings → Pages change the custom domain to `www.happyspacewellbeing.com`; then point the domain's DNS to GitHub Pages (this replaces the Squarespace site).
+- **Address:** `https://www.happyspacewellbeing.com`, set as `SITE_URL` in the workflow (it controls canonical links, the sitemap and social previews) and as the custom domain in the repo's Settings → Pages. `happyspacewellbeing.com` without www redirects to it.
+- **DNS** (managed in Squarespace → Domains): four `A` records for `@` pointing to GitHub Pages (185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153) and a `CNAME` record `www` → `angellinya.github.io`.
+- **Test copies:** to publish somewhere hidden from search engines, change `SITE_URL` and set `PUBLIC_NOINDEX: 'true'`.
 
 ---
 
@@ -113,4 +114,4 @@ The journal has been taken off the site for now. Its pages, components and the t
 - [ ] **Privacy / KVKK notice:** it is a template. Have it reviewed by a legal adviser and add the data controller's registered details.
 - [ ] **Photography:** the site uses HappySpace's own photos: the daybeds hero, garden path, lakeside friends, Club villa, tennis court, studio practice and the founder portraits, in `src/assets/images/`. The studio-practice image is a low-resolution crop; replace it with the full-size file if you have it. Confirm you hold the rights to every image before launch.
 - [ ] **Forms:** add the Web3Forms access key in `src/lib/forms.ts`, then send a test from each form.
-- [ ] **Domain:** move from the test address to www (see Publishing).
+- [ ] **Domain:** DNS points to GitHub Pages and HTTPS is enforced (see Publishing).
