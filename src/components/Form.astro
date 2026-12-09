@@ -1,11 +1,13 @@
 ---
 /**
- * Progressive-enhancement form wrapper for Netlify Forms.
- * Works without JavaScript (falls back to a full POST); with JS it submits
- * in place and shows a localised confirmation.
+ * Progressive-enhancement form wrapper. Submissions go to Web3Forms, which
+ * emails them on (see src/lib/forms.ts). Works without JavaScript (a full POST
+ * that returns to the contact page); with JS it submits in place and shows a
+ * localised confirmation.
  */
 import { path, type Lang } from '../i18n/config';
 import { useT, type UIKey } from '../i18n/ui';
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from '../lib/forms';
 
 interface Props {
   name: string;
@@ -23,24 +25,36 @@ const consentHtml = t('form.consent').replace(
   `<a href="${path('privacy', lang)}" target="_blank">${t('form.consentLink')}</a>`,
 );
 const id = `f-${name}`;
+const formTitles: Record<string, string> = {
+  contact: 'İletişim formu',
+  'event-registration': 'Etkinlik kaydı',
+  'club-application': 'Club başvurusu',
+  newsletter: 'Bülten kaydı',
+  corporate: 'Kurumsal talep',
+};
+const subject = `HappySpace web sitesi — ${formTitles[name] ?? name} (${lang.toUpperCase()})`;
+const returnUrl = new URL(`${path('contact', lang)}?sent=${name}`, Astro.site).href;
+if (!WEB3FORMS_ACCESS_KEY) console.warn(`[forms] WEB3FORMS_ACCESS_KEY is empty: the "${name}" form cannot send yet.`);
 ---
 
 <form
   class:list={['form', cls, { 'form--inline': inline }]}
   name={name}
   method="POST"
-  action={`${path('contact', lang)}?sent=${name}`}
-  data-netlify="true"
-  netlify-honeypot="company_website"
+  action={WEB3FORMS_ENDPOINT}
   data-form
   data-error={t('form.error')}
   data-sending={t('form.sending')}
   id={id}
 >
-  <input type="hidden" name="form-name" value={name} />
+  <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
+  <input type="hidden" name="subject" value={subject} />
+  <input type="hidden" name="from_name" value="HappySpace Wellbeing web sitesi" />
+  <input type="hidden" name="form" value={name} />
   <input type="hidden" name="site_language" value={lang} />
+  <input type="hidden" name="redirect" value={returnUrl} data-redirect />
   <p class="hp" aria-hidden="true">
-    <label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off" /></label>
+    <label>Leave empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
   </p>
 
   <slot />
@@ -78,13 +92,11 @@ const id = `f-${name}`;
       if (btn) btn.disabled = true;
       if (label) label.textContent = form.dataset.sending ?? '…';
       try {
-        const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-        const res = await fetch('/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body,
-        });
-        if (!res.ok) throw new Error(String(res.status));
+        const data = new FormData(form);
+        data.delete('redirect');
+        const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || !json.success) throw new Error(json.message ?? String(res.status));
         if (status) {
           status.textContent = status.dataset.success ?? '';
           status.hidden = false;

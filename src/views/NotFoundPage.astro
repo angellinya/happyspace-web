@@ -17,6 +17,12 @@ const t = useT(lang);
       <a class="btn btn--solid" href={routes.home[lang]}>{t('notfound.cta')}</a>
     </div>
   </section>
+  {lang === 'tr' && (
+    <script is:inline>
+      // GitHub Pages serves this one 404 page for every missing address; send English visitors to the English one.
+      if (location.pathname.startsWith('/en/') && !location.pathname.startsWith('/en/404')) location.replace('/en/404/');
+    </script>
+  )}
 </Base>
 <style>
   .nf { min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 3rem) 5rem; }

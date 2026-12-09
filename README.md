@@ -15,7 +15,7 @@ npm run build      # type-checks, then builds to dist/
 npm run preview    # serves the production build
 ```
 
-Node 20+ is required (Netlify is configured for Node 22).
+Node 20+ is required (the GitHub Pages build uses Node 22).
 
 ---
 
@@ -36,7 +36,7 @@ Node 20+ is required (Netlify is configured for Node 22).
 - **Preference memory:** visitors who choose English are taken to `/en/` the next time they arrive at the homepage.
 - **SEO:** each page has a localised `<title>` and description, `hreflang` alternates (`tr`, `en`, `x-default`), Open Graph locale, JSON-LD (Organization, Service, Event, Person) and a bilingual sitemap.
 - **Delivery language:** every experience and event shows the language(s) it is actually delivered in (e.g. an English-language talk shows "İngilizce" on the Turkish site).
-- Old URLs (`/hizmetler`, etc.) redirect to the new pages (see `public/_redirects`).
+- The old `/hizmetler` URL redirects to `/deneyimler/` (see `redirects` in `astro.config.mjs`). Other old addresses (`/hakkimizda`, `/kurumsal`, `/iletisim`, `/club`) are unchanged.
 
 The route map lives in `src/i18n/config.ts`; interface strings (navigation, forms, labels) are in `src/i18n/ui.ts`.
 
@@ -60,14 +60,13 @@ All long-form copy is editable at **`/admin`** using [Sveltia CMS](https://githu
 - To link a Turkish and an English event, give both the same **Translation key**.
 - Event times are entered in **Istanbul time**. Past events drop off the "Upcoming" lists automatically.
 - Ticking **Draft** hides an event from the live site.
-- Uploaded images go to `src/assets/uploads/` and are automatically resized and served as AVIF/WebP.
+- Uploaded images go to `src/assets/uploads/` and are automatically resized and served as WebP.
 
 **Setting up CMS login (one-time, for a developer)**
 
-1. Put this project in a GitHub repository and set `backend.repo` in `scripts/build-cms-config.py`.
-2. Run `python3 scripts/build-cms-config.py` to regenerate `public/admin/config.yml`.
-3. Founders can then sign in at `/admin` with a GitHub account that has access, either with a personal access token or through an OAuth app (see the Sveltia CMS docs). Every save becomes a commit, and Netlify redeploys automatically.
-4. To edit locally without signing in, run `npm run dev`, open `http://localhost:4321/admin/` in Chrome or Edge, and choose **Work with Local Repository**.
+1. `backend.repo` in `scripts/build-cms-config.py` is set to `angellinya/happyspace-web`. If the repository moves, change it and run `python3 scripts/build-cms-config.py` to regenerate `public/admin/config.yml`.
+2. Founders can then sign in at `/admin` with a GitHub account that has access, either with a personal access token or through an OAuth app (see the Sveltia CMS docs). Every save becomes a commit, and GitHub Pages redeploys automatically (a few minutes).
+3. To edit locally without signing in, run `npm run dev`, open `http://localhost:4321/admin/` in Chrome or Edge, and choose **Work with Local Repository**.
 
 If you change the shape of a page's YAML, update the field definitions in `scripts/build-cms-config.py` and regenerate.
 
@@ -75,9 +74,18 @@ If you change the shape of a page's YAML, update the field definitions in `scrip
 
 ## Forms
 
-Newsletter, Club application, contact, event registration and organisation enquiries all use **Netlify Forms**. There is no backend to run; submissions appear in the Netlify dashboard, where email notifications can be set up. Forms submit in place with a localised confirmation and still work without JavaScript. Each form includes a honeypot and a KVKK consent checkbox.
+Newsletter, Club application, contact, event registration and organisation enquiries are sent through **[Web3Forms](https://web3forms.com)**, which emails each submission to the inbox its access key was created for. The email subject names the form and language, e.g. "HappySpace web sitesi — İletişim formu (TR)". Forms submit in place with a localised confirmation and still work without JavaScript (they return to the contact page). Each form includes a spam honeypot and a KVKK consent checkbox.
 
-Forms only work once deployed to Netlify. In local preview, submitting shows the error message.
+The access key lives in `src/lib/forms.ts`. It is public by design (it can only send messages to that inbox). Until it is filled in, forms show the error message and the build prints a warning. To change the receiving inbox, create a new key on web3forms.com with that address and replace it.
+
+---
+
+## Publishing (GitHub Pages)
+
+The site is published by `.github/workflows/deploy.yml` on every push to `main`, and rebuilt every morning so past events drop off on their own.
+
+- **Address:** the `SITE_URL` setting in the workflow controls canonical links, the sitemap and social previews. It is currently the test address `https://yeni.happyspacewellbeing.com`, with `PUBLIC_NOINDEX: 'true'` so search engines ignore the test site.
+- **Moving to the main domain:** in the workflow set `SITE_URL` to `https://www.happyspacewellbeing.com` and `PUBLIC_NOINDEX` to `'false'`; in the repo's Settings → Pages change the custom domain to `www.happyspacewellbeing.com`; then point the domain's DNS to GitHub Pages (this replaces the Squarespace site).
 
 ---
 
@@ -104,4 +112,5 @@ The journal has been taken off the site for now. Its pages, components and the t
 - [ ] **Founder quotes:** the personal quotes were removed from the About page (kept in `_archive/about.*.before-quotes.yml`). Confirm the founders quote on the homepage is approved.
 - [ ] **Privacy / KVKK notice:** it is a template. Have it reviewed by a legal adviser and add the data controller's registered details.
 - [ ] **Photography:** the site uses HappySpace's own photos: the daybeds hero, garden path, lakeside friends, Club villa, tennis court, studio practice and the founder portraits, in `src/assets/images/`. The studio-practice image is a low-resolution crop; replace it with the full-size file if you have it. Confirm you hold the rights to every image before launch.
-- [ ] **CMS:** set the GitHub repository (see above).
+- [ ] **Forms:** add the Web3Forms access key in `src/lib/forms.ts`, then send a test from each form.
+- [ ] **Domain:** move from the test address to www (see Publishing).
