@@ -170,10 +170,8 @@ const switchHref = (l: Lang) => alternates[l] ?? routes.home[l];
     .site-header__brand :global(.wordmark) { gap: 0.55rem; }
     .site-header__menu { gap: 0.55rem; }
   }
-  @media (max-width: 380px) {
-    .site-header__menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    .site-header__menu { min-width: 2.75rem; justify-content: flex-end; }
-  }
+  /* The word "Menü" is kept for screen readers only; the two lines are the visible button. */
+  .site-header__menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .site-header__nav a, .site-header__book, .lang-switch {
     font-size: 0.95rem; font-weight: 500; letter-spacing: 0.04em; position: relative; padding-block: 0.4rem;
   }
@@ -190,7 +188,7 @@ const switchHref = (l: Lang) => alternates[l] ?? routes.home[l];
   .lang-switch__item.is-current { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
   .lang-switch__sep { opacity: 0.35; }
 
-  .site-header__menu { display: inline-flex; align-items: center; gap: 0.75rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; min-height: 2.75rem; }
+  .site-header__menu { display: inline-flex; align-items: center; justify-content: flex-end; min-width: 2.75rem; gap: 0.75rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0.06em; min-height: 2.75rem; }
   .site-header__menu-icon { width: 22px; height: 8px; position: relative; display: inline-block; }
   .site-header__menu-icon i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform 0.5s var(--ease), top 0.5s var(--ease); }
   .site-header__menu-icon i:first-child { top: 0; }
