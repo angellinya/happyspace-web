@@ -6,8 +6,8 @@ type: programme
 start: "2027-03-02T19:00"
 end: "2027-04-20T21:00"
 schedule: 8 hafta · Salı akşamları, 19:00 – 21:00
-format: inperson
-location: Yüz yüze · Adres katılımcılarla paylaşılır
+format: online
+location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 capacity: 12 kişi
 host: Psikolog Ayşıl & Psikolog Aynil
