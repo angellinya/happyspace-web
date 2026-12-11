@@ -12,7 +12,6 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 image: images/sessions-journal.webp
 imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
 translationKey: happyspace-rituals-new-year-intentions
-registerUrl: https://calendly.com/happyspacewellbeing/happyspace-rituals-the-art-of-journaling
 ---
 
 Her ay düzenlediğimiz journaling buluşmamızın bu ayki odağı: yeni yıl ve niyet.
