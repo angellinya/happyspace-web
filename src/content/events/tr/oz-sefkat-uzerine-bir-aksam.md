@@ -9,7 +9,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 capacity: 16 kişi
-host: Psikolog Ayşıl
+host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp
 imageAlt: Krem rengi yumuşak keten çarşafların üzerinde, beyaz bir fincanda kahve.

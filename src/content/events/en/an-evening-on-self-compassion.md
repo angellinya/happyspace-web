@@ -9,7 +9,7 @@ format: online
 location: Online · Link shared on registration
 languages: [tr]
 capacity: 16 places
-host: Psychologist Ayşıl
+host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp
 imageAlt: A white cup of coffee resting on soft, cream linen sheets.
