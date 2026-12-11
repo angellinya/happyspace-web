@@ -7,14 +7,14 @@ start: "2027-02-04T19:00"
 end: "2027-02-04T20:15"
 format: online
 location: Online · Link shared on registration
-languages: [en]
+languages: [tr]
 host: Psychologist Aynil
 image: images/forest-light.webp
 imageAlt: Morning sun filtering through trees beside a clear stream below snowy mountains.
 translationKey: attention-and-the-brain
 ---
 
-In this talk, held in English for our international community, we explore what neuroscience can tell us about attention and the wandering mind.
+In this talk, we explore what neuroscience can tell us about attention and the wandering mind.
 
 ## What we will explore
 
@@ -23,4 +23,4 @@ In this talk, held in English for our international community, we explore what n
 - What we know about mindfulness practice — and what we do not yet know
 - Small, workable suggestions for everyday life
 
-We will leave time for questions at the end.
+We will leave time for questions at the end. Please note that this talk is delivered in **Turkish**.
