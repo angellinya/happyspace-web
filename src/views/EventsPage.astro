@@ -59,11 +59,11 @@ const filters = [
     </div>
   </section>
 
-  <section class="section section--tight ground-rose grain" aria-labelledby="ev-connect-title">
+  <section class="section section--tight ground-rose grain" aria-labelledby={home.newsletter.title ? 'ev-connect-title' : undefined} aria-label={home.newsletter.title ? undefined : home.newsletter.label}>
     <div class="wrap events-connect">
       <div class="stack">
         <Label text={home.newsletter.label} />
-        <h2 id="ev-connect-title" class="h3" set:html={rich(home.newsletter.title)} />
+        {home.newsletter.title && <h2 id="ev-connect-title" class="h3" set:html={rich(home.newsletter.title)} />}
       </div>
       <div class="stack">
         <p class="muted">{home.newsletter.body}</p>
