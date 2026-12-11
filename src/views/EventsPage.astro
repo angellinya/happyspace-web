@@ -16,7 +16,7 @@ const p = await getPage(lang, 'events');
 const home = await getPage(lang, 'home');
 const all = await getEvents(lang);
 const upcoming = all.filter((e) => isUpcoming(e));
-const past = all.filter((e) => !isUpcoming(e)).reverse().slice(0, 6);
+const past = all.filter((e) => !isUpcoming(e)).reverse();
 const filters = [
   { key: 'all', label: t('events.filterAll') },
   { key: 'online', label: t('format.online') },
@@ -29,34 +29,35 @@ const filters = [
 <Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('events')}>
   <PageHero label={p.hero.label} title={p.hero.title} lead={p.hero.lead} class="page-hero--rosewood" />
 
-  <section class="section events-list" aria-label={t('events.upcoming')} style="padding-top: calc(var(--section) * 0.55)">
+  <section class="section events-list" aria-label={t('events.tabsLabel')} style="padding-top: calc(var(--section) * 0.55)">
     <div class="wrap">
-      {upcoming.length > 0 && (
-        <div class="filters" role="group" aria-label={t('events.filterLabel')} data-filters>
-          {filters.map((f, i) => (
-            <button type="button" class="filter" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}>{f.label}</button>
-          ))}
-        </div>
-      )}
-      {upcoming.length ? (
+      <div class="tabs" role="tablist" aria-label={t('events.tabsLabel')} data-tabs>
+        <button type="button" class="tab" role="tab" id="tab-upcoming" aria-controls="panel-upcoming" aria-selected="true" data-tab="upcoming">{t('events.tabUpcoming')}</button>
+        <button type="button" class="tab" role="tab" id="tab-past" aria-controls="panel-past" aria-selected="false" tabindex="-1" data-tab="past">{t('events.tabPast')}</button>
+      </div>
+
+      <div class="tab-panel" id="panel-upcoming" role="tabpanel" aria-labelledby="tab-upcoming" data-panel="upcoming">
+        {upcoming.length > 0 && (
+          <div class="filters" role="group" aria-label={t('events.filterLabel')} data-filters>
+            {filters.map((f, i) => (
+              <button type="button" class="filter" aria-pressed={i === 0 ? 'true' : 'false'} data-filter={f.key}>{f.label}</button>
+            ))}
+          </div>
+        )}
         <ul class="events-list__ul" role="list" data-event-list>
           {upcoming.map((e) => <EventRow event={e} lang={lang} />)}
         </ul>
-      ) : (
-        <p class="lead">{t('events.none')}</p>
-      )}
-      <p class="lead events-list__empty" hidden data-empty>{t('events.none')}</p>
+        <p class="lead events-list__empty" hidden={upcoming.length > 0} data-empty>{t('events.none')}</p>
+      </div>
+
+      <div class="tab-panel" id="panel-past" role="tabpanel" aria-labelledby="tab-past" data-panel="past" hidden>
+        <ul class="past-list" role="list" data-past-list>
+          {past.map((e) => <EventRow event={e} lang={lang} />)}
+        </ul>
+        <p class="lead events-list__empty" hidden={past.length > 0} data-past-empty>{t('events.pastNone')}</p>
+      </div>
     </div>
   </section>
-
-  {past.length > 0 && (
-    <section class="section section--tight ground-sand grain" aria-labelledby="past-title">
-      <div class="wrap">
-        <h2 id="past-title" class="h3" style="margin-bottom: 2.5rem">{t('events.past')}</h2>
-        <ul role="list" class="past-list">{past.map((e) => <EventRow event={e} lang={lang} />)}</ul>
-      </div>
-    </section>
-  )}
 
   <section class="section section--tight ground-rose grain" aria-labelledby="ev-connect-title">
     <div class="wrap events-connect">
@@ -75,10 +76,43 @@ const filters = [
 <script>
   const list = document.querySelector<HTMLElement>('[data-event-list]');
   const empty = document.querySelector<HTMLElement>('[data-empty]');
+  const pastList = document.querySelector<HTMLElement>('[data-past-list]');
+  const pastEmpty = document.querySelector<HTMLElement>('[data-past-empty]');
+  const filtersEl = document.querySelector<HTMLElement>('[data-filters]');
   const now = Date.now();
-  list?.querySelectorAll<HTMLElement>('[data-end]').forEach((el) => {
-    if (Date.parse(el.dataset.end ?? '') < now) el.remove();
+
+  // The site is rebuilt daily; between rebuilds, move events that have just ended into "Past".
+  const ended = [...(list?.querySelectorAll<HTMLElement>('[data-end]') ?? [])].filter((el) => Date.parse(el.dataset.end ?? '') < now);
+  ended.reverse().forEach((el) => pastList?.prepend(el));
+  if (pastEmpty) pastEmpty.hidden = (pastList?.children.length ?? 0) > 0;
+  if (filtersEl && !list?.children.length) filtersEl.hidden = true;
+
+  // Tabs: "Upcoming" and "Past". #gecmis or #past in the address opens the past tab.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const pastHash = document.documentElement.lang === 'tr' ? '#gecmis' : '#past';
+  const select = (key: string, focus = false, push = false) => {
+    tabs.forEach((tab) => {
+      const on = tab.dataset.tab === key;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus();
+    });
+    panels.forEach((panel) => (panel.hidden = panel.dataset.panel !== key));
+    if (push) history.replaceState(null, '', key === 'past' ? pastHash : location.pathname + location.search);
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab.dataset.tab ?? 'upcoming', false, true));
+    tab.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+      select(next.dataset.tab ?? 'upcoming', true, true);
+    });
   });
+  const fromHash = () => select(location.hash === '#gecmis' || location.hash === '#past' ? 'past' : 'upcoming');
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const apply = (key: string) => {
     let shown = 0;
@@ -108,7 +142,15 @@ const filters = [
   .filter { min-height: 2.5rem; padding: 0.45rem 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); font-size: var(--fs-small); transition: background-color 0.3s var(--ease), color 0.3s var(--ease); }
   .filter:hover { border-color: var(--burgundy); }
   .filter[aria-pressed='true'] { background: var(--burgundy); border-color: var(--burgundy); color: var(--ivory); }
-  .events-list__ul, .past-list { border-top: 1px solid var(--line); }
+  .tabs { display: flex; gap: clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid var(--line); margin-bottom: 2.25rem; }
+  .tab { position: relative; padding: 0.4rem 0 0.9rem; font-family: var(--serif); font-size: clamp(1.25rem, 1rem + 0.8vw, 1.6rem); font-weight: 400; color: var(--ink); opacity: 0.5; transition: opacity 0.3s var(--ease); }
+  .tab:hover { opacity: 0.85; }
+  .tab[aria-selected='true'] { opacity: 1; color: var(--burgundy); }
+  .tab::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform 0.5s var(--ease); }
+  .tab[aria-selected='true']::after { transform: scaleX(1); }
+  .tab:focus-visible { outline: 1px solid var(--burgundy); outline-offset: 4px; }
+  .events-list__ul:not(:empty) { border-top: 1px solid var(--line); }
+  .past-list > :global(li:first-child > a) { padding-top: 0.75rem; }
   .past-list { opacity: 0.75; }
   .events-connect { display: grid; gap: 2.5rem; }
   @media (min-width: 900px) { .events-connect { grid-template-columns: 1fr 1fr; gap: 5rem; } }

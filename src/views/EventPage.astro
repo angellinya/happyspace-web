@@ -105,6 +105,13 @@ const ld = {
             )}
           </aside>
         )}
+        {!upcoming && (
+          <aside class="ev-register ev-done ground-sand grain" aria-labelledby="done-title">
+            <h2 id="done-title" class="h4">{t('events.completed')}</h2>
+            <p class="small muted">{t('events.completedBody')}</p>
+            <a class="link" href={path("events", lang)}>{t('events.seeUpcoming')} <span class="arrow" aria-hidden="true">→</span></a>
+          </aside>
+        )}
       </div>
     </div>
   </article>
