@@ -81,7 +81,7 @@ LANGS = [("tr", "Türkçe"), ("en", "English")]
 
 event_fields = [
   S("title", "Title"), T("summary", "Summary"),
-  SEL("type", "Type", [{"label": "Workshop / Atölye", "value": "workshop"}, {"label": "Talk / Söyleşi", "value": "talk"}, {"label": "Programme / Program", "value": "programme"}, {"label": "Retreat", "value": "retreat"}, {"label": "Gathering / Buluşma", "value": "gathering"}]),
+  SEL("type", "Type", [{"label": "Workshop / Atölye", "value": "workshop"}, {"label": "Talk / Söyleşi", "value": "talk"}, {"label": "Programme / Program", "value": "programme"}, {"label": "Retreat", "value": "retreat"}, {"label": "Mini workshop / Mini atölye", "value": "gathering"}]),
   {"name": "start", "label": "Starts (Istanbul time)", "widget": "datetime", "format": "YYYY-MM-DDTHH:mm", "picker_utc": False},
   {"name": "end", "label": "Ends (Istanbul time)", "widget": "datetime", "format": "YYYY-MM-DDTHH:mm", "picker_utc": False, "required": False},
   S("schedule", "Schedule (for multi-week)", required=False),
