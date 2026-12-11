@@ -1,6 +1,6 @@
 ---
 title: Yeni Yıla Niyetle Başlamak
-summary: Yeni yılın ilk haftasında, yönlendirmeli journaling ve mindfulness pratikleriyle geride bıraktığımız yıla bakıp yeni yıl için niyetlerimizi yazıya döktüğümüz 50 dakikalık bir buluşma.
+summary: "Her ay farklı bir tema etrafında bir araya geldiğimiz journaling buluşmalarımızın ocak ayındaki odağı: yeni başlangıçlar, hayaller ve niyetler."
 type: gathering
 start: "2027-01-05T19:00"
 end: "2027-01-05T20:00"
@@ -8,25 +8,32 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: 850 TL
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Psikolog Aynil
 image: images/sessions-journal.webp
 imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
 translationKey: happyspace-rituals-new-year-intentions
-draft: true
 ---
 
-Her ay düzenlediğimiz journaling buluşmamızın bu ayki odağı: yeni yıl ve niyet.
+Yeni bir yıl, yeni başlangıçlar, yeni deneyimler ve biriktirilecek güzel anılar…
 
-Yeni bir yıl, çoğu zaman uzun hedef listeleri ve “bu yıl her şey değişecek” sözleriyle başlar. Bu buluşmada başka bir yol deniyoruz: Önce geride bıraktığımız yıla şefkatle bakıyor, sonra yeni yılda neyi büyütmek istediğimizi sakin bir zihinle yazıya döküyoruz. Katı kararlar yerine, sana yön veren ve gerçekten taşıyabileceğin niyetler.
+Peki bu yıl hayatımızda nelere daha fazla yer açmak istiyoruz? Neleri deneyimlemek, keşfetmek ve öğrenmek istiyoruz?
 
-## Buluşmada
+Her ay farklı bir tema etrafında bir araya geldiğimiz journaling buluşmalarımızın ocak ayındaki odağı: yeni başlangıçlar, hayaller ve niyetler.
 
-- Geçen yılı fark etmek ve onurlandırmak için yönlendirmeli yazma soruları
-- Kendine ayıracağın kısa bir mindfulness pratiği
-- Hedef ve niyet arasındaki fark üzerine psikoloji temelli bir sohbet
-- Yeni yıl için kendi niyetlerini yazacağın sessiz bir zaman
+Bu buluşmada yeni yılın enerjisinden ilham alarak biraz yavaşlayacak, hayal gücümüze alan açacak ve yazı aracılığıyla kendimize merakla yaklaşacağız.
 
-Etkinlik, Psikolog Ayşıl ve Psikolog Aynil eşliğinde gerçekleşecek. Buluşmamız için bir defter ve kalem bulundurman yeterli.
+## Buluşmada bizi neler bekliyor?
+
+- Yeni başlangıçlar, niyetler ve değerler üzerine kısa bir psikolojik sohbet.
+- Rehberli mindfulness pratiği.
+- Yeni yıla özel, psikoloji temelli keşif soruları.
+- Hayal gücümüzden ve değerlerimizden ilham alan yönlendirmeli yazma pratikleri.
+
+Kusursuz bir yıl planlamak ya da kendimize yeni hedefler yüklemek yerine, nasıl bir yıl yaşamak istediğimizi merak, heyecan ve ilhamla keşfedeceğiz.
+
+Daha önce journaling yapmış olman gerekmiyor. Bir defter, bir kalem, biraz merak ve kendine ayıracağın 50 dakika yeterli.
+
+Psikolog Aynil eşliğinde gerçekleşecek bu buluşmaya seni de bekliyoruz.
 
 ## Kayıt
 
