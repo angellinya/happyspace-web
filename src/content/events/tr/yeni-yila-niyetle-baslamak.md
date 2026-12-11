@@ -1,5 +1,5 @@
 ---
-title: HappySpace Rituals — Yeni Yıla Niyetle Başlamak
+title: Yeni Yıla Niyetle Başlamak
 summary: Yeni yılın ilk haftasında, yönlendirmeli journaling ve mindfulness pratikleriyle geride bıraktığımız yıla bakıp yeni yıl için niyetlerimizi yazıya döktüğümüz 50 dakikalık bir buluşma.
 type: gathering
 start: "2027-01-05T19:00"
@@ -15,7 +15,7 @@ translationKey: happyspace-rituals-new-year-intentions
 registerUrl: https://calendly.com/happyspacewellbeing/happyspace-rituals-the-art-of-journaling
 ---
 
-HappySpace Rituals — yeni yıla, kendin için bir mola ile başla.
+Her ay düzenlediğimiz journaling buluşmamızın bu ayki odağı: yeni yıl ve niyet.
 
 Yeni bir yıl, çoğu zaman uzun hedef listeleri ve “bu yıl her şey değişecek” sözleriyle başlar. Bu buluşmada başka bir yol deniyoruz: Önce geride bıraktığımız yıla şefkatle bakıyor, sonra yeni yılda neyi büyütmek istediğimizi sakin bir zihinle yazıya döküyoruz. Katı kararlar yerine, sana yön veren ve gerçekten taşıyabileceğin niyetler.
 

@@ -1,5 +1,5 @@
 ---
-title: HappySpace Rituals — Beginning the Year with Intention
+title: Beginning the Year with Intention
 summary: A 50-minute gathering in the first week of the year, where we look back with guided journaling and mindfulness, and put our intentions for the new year into words.
 type: gathering
 start: "2027-01-05T19:00"
@@ -15,7 +15,7 @@ translationKey: happyspace-rituals-new-year-intentions
 registerUrl: https://calendly.com/happyspacewellbeing/happyspace-rituals-the-art-of-journaling
 ---
 
-HappySpace Rituals — begin the year with a pause, just for you.
+This month, our monthly journaling gathering focuses on the new year and intention.
 
 A new year often starts with long lists of goals and promises that this year everything will change. In this gathering we try another way: first we look back at the year behind us with kindness, then, with a calmer mind, we write down what we would like to grow in the year ahead. Not strict resolutions, but intentions that give you direction and that you can truly carry.
 
