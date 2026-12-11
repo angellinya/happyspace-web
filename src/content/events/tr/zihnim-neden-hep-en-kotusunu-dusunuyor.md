@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: mind-expects-the-worst
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Zihin neden en kötü senaryoları üretir?
 - Felaket düşünceleri nasıl büyür?

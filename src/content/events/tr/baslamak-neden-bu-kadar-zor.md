@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: why-is-starting-so-hard
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Ertelemenin düşünce, duygu ve kaçınma döngülerini fark etmek
 - ACT, BDT ve mindfulness temelli bilimsel pratikler

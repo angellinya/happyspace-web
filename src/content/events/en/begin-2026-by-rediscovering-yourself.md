@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: new-year-2026-rediscover
 ---
 
-## What the workshop covered
+## What's inside?
 
 - A science-based experience of inner change
 - The negativity bias, awareness and self-compassion

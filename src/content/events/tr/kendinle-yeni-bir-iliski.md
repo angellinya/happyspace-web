@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: new-relationship-with-yourself
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Tekrar eden ilişki ve davranış döngülerini anlamak
 - Otomatik düşünce ve duygusal tepkileri fark etmek

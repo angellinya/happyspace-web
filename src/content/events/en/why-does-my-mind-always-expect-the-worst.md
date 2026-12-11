@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: mind-expects-the-worst
 ---
 
-## What the workshop covered
+## What's inside?
 
 - Why does the mind produce worst-case scenarios?
 - How do catastrophic thoughts grow?

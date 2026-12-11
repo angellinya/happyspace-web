@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: new-year-2026-rediscover
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Bilimsel temelli bir içsel dönüşüm deneyimi
 - Negatiflik yanlılığı (negativity bias), farkındalık ve öz-şefkat

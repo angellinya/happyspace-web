@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: search-for-meaning
 ---
 
-## What the workshop covered
+## What's inside?
 
 - Exploring the difference between values and goals
 - Experiencing ways to rebuild a sense of meaning

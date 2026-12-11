@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: why-is-starting-so-hard
 ---
 
-## What the workshop covered
+## What's inside?
 
 - Noticing the thought, emotion and avoidance cycles of procrastination
 - Science-based practices from ACT, CBT and mindfulness

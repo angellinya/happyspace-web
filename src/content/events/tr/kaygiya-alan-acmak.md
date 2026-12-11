@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: kaygiya-alan-acmak
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Mindfulness ile kaygıyla şefkatli temas
 - Öz-şefkat püf noktaları

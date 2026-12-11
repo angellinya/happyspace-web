@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: kaygiya-alan-acmak
 ---
 
-## What the workshop covered
+## What's inside?
 
 - Meeting anxiety with mindfulness and compassion
 - Practical keys to self-compassion

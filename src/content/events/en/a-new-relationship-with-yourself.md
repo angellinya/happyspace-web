@@ -8,7 +8,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: new-relationship-with-yourself
 ---
 
-## What the workshop covered
+## What's inside?
 
 - Understanding repeating patterns in relationships and behaviour
 - Noticing automatic thoughts and emotional reactions

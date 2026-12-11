@@ -8,7 +8,7 @@ host: Psikolog Ayşıl ve Psikolog Aynil
 translationKey: search-for-meaning
 ---
 
-## Bu atölyede neler vardı?
+## Neler var?
 
 - Değerler ile hedefler arasındaki farkı keşfetmek
 - Anlam duygusunu yeniden inşa etmenin yollarını deneyimlemek
