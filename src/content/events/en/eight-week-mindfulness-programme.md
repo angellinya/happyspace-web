@@ -25,6 +25,6 @@ Change rarely happens in a single moment; it happens in small moments, repeated.
 - Themes of attention, stress, emotion and self-compassion
 - A small, safe and attentive group
 
-The programme draws on training in MBSR and MBCL. No previous experience is needed, though we ask that you intend to join for all eight weeks.
+The programme draws on MBSR and MBCL training, and on third-wave psychological approaches. No previous experience is needed, though we ask that you intend to join for all eight weeks.
 
 Please note that this programme is delivered in Turkish.

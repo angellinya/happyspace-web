@@ -25,4 +25,4 @@ Değişim çoğu zaman tek bir anda değil, tekrar eden küçük anlarda gerçek
 - Dikkat, stres, duygular ve öz-şefkat üzerine temalar
 - Küçük, güvenli ve özenli bir grup ortamı
 
-Program MBSR ve MBCL eğitimlerinden beslenir. Katılım için ön deneyim gerekmez; ancak sekiz haftanın tamamına katılmaya niyet etmeni öneriyoruz.
+Program MBSR, MBCL eğitimlerinden ve üçüncü dalga psikolojik yaklaşımlardan beslenir. Katılım için ön deneyim gerekmez; ancak sekiz haftanın tamamına katılmaya niyet etmeni öneriyoruz.
