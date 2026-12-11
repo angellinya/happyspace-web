@@ -12,6 +12,7 @@ host: Psychologist Ayşıl and Psychologist Aynil
 image: images/sessions-journal.webp
 imageAlt: An open journal with a ribbon bookmark on an oak table, beside a candle and a seashell.
 translationKey: happyspace-rituals-new-year-intentions
+draft: true
 ---
 
 This month, our monthly journaling gathering focuses on the new year and intention.
