@@ -16,7 +16,7 @@ const end = event.endObj ?? event.startObj;
     <time class="event-row__date" datetime={event.startObj.toISOString()}>
       <span class="event-row__day">{day(event.startObj, lang)}</span>
       <span class="event-row__month">{monthLong(event.startObj, lang)} {year(event.startObj, lang)}</span>
-      <span class="event-row__weekday">{weekday(event.startObj, lang)} · {time(event.startObj, lang)}</span>
+      <span class="event-row__weekday">{weekday(event.startObj, lang)}{event.hasTime && ` · ${time(event.startObj, lang)}`}</span>
     </time>
     <span class="event-row__main">
       <span class="meta event-row__type">{t(`events.type.${d.type}`)}</span>
@@ -24,7 +24,7 @@ const end = event.endObj ?? event.startObj;
       <span class="event-row__summary">{d.summary}</span>
     </span>
     <span class="event-row__facts">
-      <span class="event-row__fact">{t(`format.${d.format}`)}</span>
+      {d.format && <span class="event-row__fact">{t(`format.${d.format}`)}</span>}
       <LangChips lang={lang} languages={d.languages} />
       <span class="event-row__go" aria-hidden="true">→</span>
     </span>

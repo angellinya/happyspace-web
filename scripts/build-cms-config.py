@@ -19,7 +19,7 @@ HINT = "Line breaks are kept."
 meta = O("meta", "SEO", [S("title", "Page title"), T("description", "Meta description")], collapsed=True)
 img_pair = [I("image", "Image"), S("imageAlt", "Image description (alt text)")]
 langs = {"name": "languages", "label": "Delivered in", "widget": "select", "multiple": True, "options": [{"label": "Türkçe", "value": "tr"}, {"label": "English", "value": "en"}]}
-fmt = SEL("format", "Format", [{"label": "Online", "value": "online"}, {"label": "In person / Yüz yüze", "value": "inperson"}, {"label": "Online & in person", "value": "hybrid"}])
+fmt = SEL("format", "Format", [{"label": "Online", "value": "online"}, {"label": "In person / Yüz yüze", "value": "inperson"}, {"label": "Online & in person", "value": "hybrid"}], required=False)
 steps = lambda name="steps", label="Steps": L(name, label, [S("title", "Title"), T("body", "Text")])
 
 pages = {
@@ -85,7 +85,7 @@ event_fields = [
   {"name": "start", "label": "Starts (Istanbul time)", "widget": "datetime", "format": "YYYY-MM-DDTHH:mm", "picker_utc": False},
   {"name": "end", "label": "Ends (Istanbul time)", "widget": "datetime", "format": "YYYY-MM-DDTHH:mm", "picker_utc": False, "required": False},
   S("schedule", "Schedule (for multi-week)", required=False),
-  fmt, S("location", "Location"), langs,
+  fmt, S("location", "Location", required=False), langs,
   S("price", "Price", required=False), S("capacity", "Places", required=False), S("host", "Hosted by"),
   S("translationKey", "Translation key", hint="Use the same key on the Turkish and English versions to link them."),
   I("image", "Image", required=False), S("imageAlt", "Image description", required=False),

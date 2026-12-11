@@ -39,7 +39,7 @@ const sameDay = event.endObj && fullDate(event.endObj, lang) === fullDate(event.
 const whenText = event.endObj && !sameDay
   ? `${fullDate(event.startObj, lang)} – ${fullDate(event.endObj, lang)}`
   : `${weekday(event.startObj, lang)}, ${fullDate(event.startObj, lang)}`;
-const timeText = d.schedule ?? `${time(event.startObj, lang)}${event.endObj ? ` – ${time(event.endObj, lang)}` : ''}`;
+const timeText = d.schedule ?? (!event.hasTime ? undefined : `${time(event.startObj, lang)}${event.endObj ? ` – ${time(event.endObj, lang)}` : ''}`);
 
 const ld = {
   '@context': 'https://schema.org',
@@ -48,13 +48,13 @@ const ld = {
   description: d.summary,
   startDate: event.startObj.toISOString(),
   ...(event.endObj && { endDate: event.endObj.toISOString() }),
-  eventAttendanceMode:
+  ...(d.format && { eventAttendanceMode:
     d.format === 'online' ? 'https://schema.org/OnlineEventAttendanceMode'
     : d.format === 'inperson' ? 'https://schema.org/OfflineEventAttendanceMode'
-    : 'https://schema.org/MixedEventAttendanceMode',
+    : 'https://schema.org/MixedEventAttendanceMode' }),
   eventStatus: 'https://schema.org/EventScheduled',
   inLanguage: d.languages.map((l) => (l === 'tr' ? 'tr-TR' : 'en')),
-  location: d.format === 'online' ? { '@type': 'VirtualLocation', url: new URL(eventPath(event.slug, lang), Astro.site).href } : { '@type': 'Place', name: d.location },
+  ...(d.format === 'online' ? { location: { '@type': 'VirtualLocation', url: new URL(eventPath(event.slug, lang), Astro.site).href } } : d.location ? { location: { '@type': 'Place', name: d.location } } : {}),
   organizer: { '@type': 'Organization', name: 'HappySpace Wellbeing', url: Astro.site?.href },
 };
 ---
@@ -72,8 +72,8 @@ const ld = {
           </div>
           <dl class="ev-facts" data-reveal data-reveal-delay="2">
             <div><dt class="meta muted">{t('events.when')}</dt><dd>{whenText}</dd></div>
-            <div><dt class="meta muted">{t('events.time')}</dt><dd>{timeText}</dd></div>
-            <div><dt class="meta muted">{t('events.where')}</dt><dd>{d.location}</dd></div>
+            {timeText && <div><dt class="meta muted">{t('events.time')}</dt><dd>{timeText}</dd></div>}
+            {d.location && <div><dt class="meta muted">{t('events.where')}</dt><dd>{d.location}</dd></div>}
             <div><dt class="meta muted">{t('lang.deliveredIn')}</dt><dd><LangChips lang={lang} languages={d.languages} label={false} /></dd></div>
             <div><dt class="meta muted">{t('events.host')}</dt><dd>{d.host}</dd></div>
             {d.capacity && <div><dt class="meta muted">{t('events.capacity')}</dt><dd>{d.capacity}</dd></div>}

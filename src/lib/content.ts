@@ -22,7 +22,7 @@ const published = import.meta.env.PROD
   ? <T extends { data: { draft?: boolean } }>(e: T) => !e.data.draft
   : () => true;
 
-export type Event = CollectionEntry<'events'> & { lang: Lang; slug: string; startObj: Date; endObj?: Date };
+export type Event = CollectionEntry<'events'> & { lang: Lang; slug: string; startObj: Date; endObj?: Date; hasTime: boolean };
 
 export async function getEvents(lang?: Lang): Promise<Event[]> {
   const all = await getCollection('events', published);
@@ -32,6 +32,8 @@ export async function getEvents(lang?: Lang): Promise<Event[]> {
       lang: langOf(e.id),
       slug: slugOf(e.id),
       startObj: parseLocal(e.data.start),
+      // A start written as a plain date (e.g. 2026-04-10, for past events) shows no time.
+      hasTime: typeof e.data.start === 'string' && /\d{2}:\d{2}/.test(e.data.start),
       endObj: e.data.end ? parseLocal(e.data.end) : undefined,
     }))
     .filter((e) => !lang || e.lang === lang)

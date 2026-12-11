@@ -190,13 +190,13 @@ const founders = about.founders.people as { key: string; name: string; role: str
                     <span class="ecard__day">{day(e.startObj, lang)}</span>
                     <span class="ecard__when">
                       <span class="ecard__month">{monthLong(e.startObj, lang)} {year(e.startObj, lang)}</span>
-                      <span class="ecard__time">{weekday(e.startObj, lang)} · {time(e.startObj, lang)}</span>
+                      <span class="ecard__time">{weekday(e.startObj, lang)}{e.hasTime && ` · ${time(e.startObj, lang)}`}</span>
                     </span>
                   </time>
                   <span class="ecard__type">{t(`events.type.${e.data.type}`)}</span>
                   <span class="ecard__title">{e.data.title}</span>
                   <span class="ecard__foot">
-                    <span class="ecard__format">{t(`format.${e.data.format}`)}</span>
+                    {e.data.format && <span class="ecard__format">{t(`format.${e.data.format}`)}</span>}
                     <LangChips lang={lang} languages={e.data.languages} />
                     <span class="ecard__go" aria-hidden="true">→</span>
                   </span>

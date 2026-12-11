@@ -103,12 +103,14 @@
               "label": "Online & in person",
               "value": "hybrid"
             }
-          ]
+          ],
+          "required": false
         },
         {
           "name": "location",
           "label": "Location",
-          "widget": "string"
+          "widget": "string",
+          "required": false
         },
         {
           "name": "languages",
@@ -271,12 +273,14 @@
               "label": "Online & in person",
               "value": "hybrid"
             }
-          ]
+          ],
+          "required": false
         },
         {
           "name": "location",
           "label": "Location",
-          "widget": "string"
+          "widget": "string",
+          "required": false
         },
         {
           "name": "languages",
@@ -906,7 +910,8 @@
                       "label": "Online & in person",
                       "value": "hybrid"
                     }
-                  ]
+                  ],
+                  "required": false
                 },
                 {
                   "name": "languages",
@@ -2120,7 +2125,8 @@
                       "label": "Online & in person",
                       "value": "hybrid"
                     }
-                  ]
+                  ],
+                  "required": false
                 },
                 {
                   "name": "languages",
