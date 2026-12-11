@@ -5,6 +5,8 @@ type: workshop
 start: "2026-10-25"
 languages: [tr]
 host: Psychologist Ayşıl and Psychologist Aynil
+image: images/fog-hills.webp
+imageAlt: Gentle hills wrapped in morning fog and golden light.
 translationKey: mind-expects-the-worst
 ---
 

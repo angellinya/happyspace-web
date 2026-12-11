@@ -5,6 +5,8 @@ type: workshop
 start: "2026-09-24"
 languages: [tr]
 host: Psychologist Ayşıl and Psychologist Aynil
+image: images/stone-stairs.webp
+imageAlt: A curving staircase of beige stone in soft daylight.
 translationKey: why-is-starting-so-hard
 ---
 

@@ -5,6 +5,8 @@ type: workshop
 start: "2025-12-21"
 languages: [tr]
 host: Psikolog Ayşıl ve Psikolog Aynil
+image: images/curtain-light.webp
+imageAlt: Tül perdelerin arasından odaya süzülen sıcak gün ışığı.
 translationKey: new-year-2026-rediscover
 ---
 

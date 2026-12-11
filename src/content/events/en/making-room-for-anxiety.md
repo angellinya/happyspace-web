@@ -5,6 +5,8 @@ type: workshop
 start: "2025-07-10"
 languages: [tr]
 host: Psychologist Ayşıl and Psychologist Aynil
+image: images/pastel-sea.webp
+imageAlt: A calm, open sea beneath a soft pastel sky.
 translationKey: kaygiya-alan-acmak
 ---
 

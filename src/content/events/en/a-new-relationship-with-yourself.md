@@ -5,6 +5,8 @@ type: workshop
 start: "2026-02-08"
 languages: [tr]
 host: Psychologist Ayşıl and Psychologist Aynil
+image: images/tea-hands.webp
+imageAlt: Hands in a white knitted jumper holding a cup of tea.
 translationKey: new-relationship-with-yourself
 ---
 

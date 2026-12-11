@@ -5,6 +5,8 @@ type: workshop
 start: "2026-02-08"
 languages: [tr]
 host: Psikolog Ayşıl ve Psikolog Aynil
+image: images/tea-hands.webp
+imageAlt: Beyaz örgü kazaklı eller arasında tutulan bir fincan çay.
 translationKey: new-relationship-with-yourself
 ---
 

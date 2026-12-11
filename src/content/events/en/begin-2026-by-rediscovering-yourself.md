@@ -5,6 +5,8 @@ type: workshop
 start: "2025-12-21"
 languages: [tr]
 host: Psychologist Ayşıl and Psychologist Aynil
+image: images/curtain-light.webp
+imageAlt: Warm daylight filtering into a room through sheer curtains.
 translationKey: new-year-2026-rediscover
 ---
 

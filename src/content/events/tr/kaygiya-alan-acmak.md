@@ -5,6 +5,8 @@ type: workshop
 start: "2025-07-10"
 languages: [tr]
 host: Psikolog Ayşıl ve Psikolog Aynil
+image: images/pastel-sea.webp
+imageAlt: Pastel tonlarda bir gökyüzünün altında, sakin ve geniş bir deniz.
 translationKey: kaygiya-alan-acmak
 ---
 

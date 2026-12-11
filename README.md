@@ -104,6 +104,28 @@ The journal has been taken off the site for now. Its pages, components and the t
 - **Patterns:** the HappySpace symbol (vectorised from `src/assets/brand/happyspace-symbol-original.png` into `src/components/Symbol.astro` and `src/assets/brand/happyspace-symbol.svg`), "01 —" numbered section labels carried over from the original Club page, thin rules, editorial index lists, numbered steps and paper-grain grounds.
 - **Motion:** gentle reveal-on-scroll, image settling and underline transitions, all disabled under `prefers-reduced-motion`.
 
+## Images
+
+Photos live in `src/assets/images/` as WebP. At build time the site makes smaller copies of each photo, and every visitor downloads only the size that fits their screen. Large originals therefore don't slow the site down, but they do make the project heavier. Keep new photos small:
+
+- **Event photos:** 1600 × 1067 px (3:2), WebP at quality 85. That's the largest size an event page ever shows, and it usually comes to 40–120 KB.
+- **Full-width hero photos:** at most 2200 px wide.
+- **Look:** warm, natural light; soft neutral or earthy tones; calm and uncluttered; ideally no faces looking at the camera.
+- **Licence:** use only your own photos or free-licence photos, for example the Unsplash License. Not Unsplash+, which is paid.
+
+### Credits
+
+Past-event photos, all from Unsplash under the Unsplash License:
+
+| File | Photographer | Source |
+|---|---|---|
+| `pastel-sea.webp` | Diego Romeo | unsplash.com/photos/mMDZUdkFVN4 |
+| `curtain-light.webp` | 王 大洪 | unsplash.com/photos/ninCiZ_k6jI |
+| `tea-hands.webp` | Kelly Sikkema | unsplash.com/photos/mkVAGewqvqU |
+| `wheat-path.webp` | heino eisner | unsplash.com/photos/y6dUxc66kAs |
+| `stone-stairs.webp` | Tim van Cleef | unsplash.com/photos/x_3_Y6Vc-kc |
+| `fog-hills.webp` | Zetong Li | unsplash.com/photos/Uu1MoLHczCo |
+
 ---
 
 ## Before launch — please review
