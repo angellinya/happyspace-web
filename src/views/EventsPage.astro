@@ -152,6 +152,8 @@ const filters = [
   .events-list__ul:not(:empty) { border-top: 1px solid var(--line); }
   .past-list > :global(li:first-child > a) { padding-top: 0.75rem; }
   .past-list { opacity: 0.75; }
+  /* "No events" note: body size, with the same breathing room as an event row. */
+  .events-list__empty { font-size: var(--fs-body); padding-top: clamp(1.75rem, 3vw, 2.5rem); }
   .events-connect { display: grid; gap: 2.5rem; }
   @media (min-width: 900px) { .events-connect { grid-template-columns: 1fr 1fr; gap: 5rem; } }
 </style>
