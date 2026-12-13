@@ -2,8 +2,8 @@
 title: Beginning the Year with Intention
 summary: "Each month our journaling gatherings meet around a different theme. In January, the focus is new beginnings, dreams and intentions."
 type: gathering
-start: "2027-01-05T19:00"
-end: "2027-01-05T20:00"
+start: "2027-01-10T20:00"
+end: "2027-01-10T21:00"
 format: online
 location: Online · The link is shared after registration
 languages: [tr]

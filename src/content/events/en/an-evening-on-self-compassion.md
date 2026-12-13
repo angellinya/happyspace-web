@@ -3,8 +3,8 @@
 title: An evening on self-compassion
 summary: An experiential workshop on noticing how we speak to ourselves — and on cultivating a kinder inner voice.
 type: workshop
-start: "2027-01-14T19:30"
-end: "2027-01-14T21:30"
+start: "2027-01-21T19:30"
+end: "2027-01-21T21:30"
 format: online
 location: Online · Link shared on registration
 languages: [tr]

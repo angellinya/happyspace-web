@@ -2,8 +2,8 @@
 title: Yeni Yıla Niyetle Başlamak
 summary: "Her ay farklı bir tema etrafında bir araya geldiğimiz journaling buluşmalarımızın ocak ayındaki odağı: yeni başlangıçlar, hayaller ve niyetler."
 type: gathering
-start: "2027-01-05T19:00"
-end: "2027-01-05T20:00"
+start: "2027-01-10T20:00"
+end: "2027-01-10T21:00"
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
