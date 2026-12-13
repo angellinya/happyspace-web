@@ -3,11 +3,12 @@
 title: Attention and the brain
 summary: Why does the mind wander, and can attention be trained? A talk on current neuroscience, in plain and careful language.
 type: talk
-start: "2027-02-04T19:00"
-end: "2027-02-04T20:15"
+start: "2027-02-07T19:00"
+end: "2027-02-07T20:00"
 format: online
 location: Online · Link shared on registration
 languages: [tr]
+price: Free
 host: Psychologist Aynil
 image: images/forest-light.webp
 imageAlt: Morning sun filtering through trees beside a clear stream below snowy mountains.

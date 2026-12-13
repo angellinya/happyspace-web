@@ -3,11 +3,12 @@
 title: Dikkat ve beyin
 summary: Zihnimiz neden dolaşır, dikkat eğitilebilir mi? Nörobilimin güncel bulgularını sade bir dille konuştuğumuz bir söyleşi.
 type: talk
-start: "2027-02-04T19:00"
-end: "2027-02-04T20:15"
+start: "2027-02-07T19:00"
+end: "2027-02-07T20:00"
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
+price: Ücretsiz
 host: Psikolog Aynil
 image: images/forest-light.webp
 imageAlt: Karlı dağların eteğinde, ağaçların arasından süzülen sabah güneşi ve berrak bir dere.
