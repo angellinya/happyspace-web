@@ -8,7 +8,6 @@ end: "2027-01-31T21:30"
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
-capacity: 16 kişi
 host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp

@@ -8,7 +8,6 @@ end: "2027-01-31T21:30"
 format: online
 location: Online · Link shared on registration
 languages: [tr]
-capacity: 16 places
 host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp

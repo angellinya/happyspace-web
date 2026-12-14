@@ -9,7 +9,6 @@ schedule: 8 weeks · Tuesday evenings, 19:00 – 21:00
 format: online
 location: Online · The link is shared after registration
 languages: [tr]
-capacity: 12 places
 host: Psychologists Ayşıl & Aynil
 translationKey: eight-week-mindfulness
 image: images/coast-walk.webp

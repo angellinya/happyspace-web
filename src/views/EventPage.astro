@@ -24,6 +24,8 @@ const alternates: Alternates = { [lang]: eventPath(event.slug, lang) };
 if (alt) alternates[alt.lang] = eventPath(alt.slug, alt.lang);
 const others = all.filter((e) => e.lang === lang && e.id !== event.id && isUpcoming(e)).slice(0, 2);
 const upcoming = isUpcoming(event);
+// Upcoming events show "Kontenjan: Sınırlı" unless a specific capacity is set in the CMS.
+const capacityText = d.capacity ?? (upcoming ? t('events.capacityLimited') : undefined);
 
 // Every event page carries a wide photograph; if an event has none, a calm image for its type stands in.
 const fallbackImage: Record<string, string> = {
@@ -76,7 +78,7 @@ const ld = {
             {d.location && <div><dt class="meta muted">{t('events.where')}</dt><dd>{d.location}</dd></div>}
             <div><dt class="meta muted">{t('lang.deliveredIn')}</dt><dd><LangChips lang={lang} languages={d.languages} label={false} /></dd></div>
             <div><dt class="meta muted">{t('events.host')}</dt><dd>{d.host}</dd></div>
-            {d.capacity && <div><dt class="meta muted">{t('events.capacity')}</dt><dd>{d.capacity}</dd></div>}
+            {capacityText && <div><dt class="meta muted">{t('events.capacity')}</dt><dd>{capacityText}</dd></div>}
             {d.price && <div><dt class="meta muted">{t('events.price')}</dt><dd>{d.price}</dd></div>}
           </dl>
         </div>

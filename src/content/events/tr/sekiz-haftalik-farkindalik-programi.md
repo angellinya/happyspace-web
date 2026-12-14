@@ -9,7 +9,6 @@ schedule: 8 hafta · Salı akşamları, 19:00 – 21:00
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
-capacity: 12 kişi
 host: Uzman Psikolog Ayşıl & Uzman Psikolog Aynil
 translationKey: eight-week-mindfulness
 image: images/coast-walk.webp
