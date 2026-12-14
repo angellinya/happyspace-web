@@ -8,7 +8,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: Ücretsiz
-host: Psikolog Ayşıl
+host: Uzman Psikolog Ayşıl
 image: images/tree-bench-sunset.webp
 imageAlt: Gün batımında yaşlı bir ağacın altında, bankta oturup vadiye bakan uzun saçlı bir kadın.
 translationKey: how-aware-are-we-living

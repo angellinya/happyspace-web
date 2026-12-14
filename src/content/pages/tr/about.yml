@@ -6,7 +6,7 @@ meta:
 hero:
   label: Hakkımızda
   title: "Psikolojinin kültürle, bilimin gündelik hayatla buluştuğu yer."
-  lead: HappySpace, iki kız kardeş psikolog tarafından; ortak bir vizyon ve uzun soluklu bir yolculuk niyetiyle kuruldu.
+  lead: HappySpace, iki kız kardeş uzman psikolog tarafından; ortak bir vizyon ve uzun soluklu bir yolculuk niyetiyle kuruldu.
 
 story:
   label: Hikayemiz
@@ -25,9 +25,9 @@ founders:
   people:
     - key: aysil
       name: Ayşıl
-      role: Psikolog · Mindfulness uzmanı
+      role: Uzman Psikolog · Mindfulness uzmanı
       image: images/founder-aysil.webp
-      imageAlt: Psikolog Ayşıl'ın siyah beyaz portresi.
+      imageAlt: Uzman Psikolog Ayşıl'ın siyah beyaz portresi.
       credentials:
         - "Psikoloji Yüksek Lisansı (MSc), onur derecesiyle — Ulster University"
         - "Varoluşçu Terapi ve Nöropsikanaliz — Dr. Anna Scarnà · University of Oxford"
@@ -42,9 +42,9 @@ founders:
         - "British Psychological Society (BPS) üyesi"
     - key: aynil
       name: Aynil
-      role: Psikolog · Nörobilim uzmanı
+      role: Uzman Psikolog · Nörobilim uzmanı
       image: images/founder-aynil.webp
-      imageAlt: Psikolog Aynil'in, tarihi bir taş binanın önünde çekilmiş siyah beyaz portresi.
+      imageAlt: Uzman Psikolog Aynil'in, tarihi bir taş binanın önünde çekilmiş siyah beyaz portresi.
       credentials:
         - "Psikoloji Lisansı (BSc), onur derecesiyle — University of Surrey"
         - "Uygulamalı Nörobilim Yüksek Lisansı (MSc) — King's College London"

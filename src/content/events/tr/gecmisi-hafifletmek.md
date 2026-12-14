@@ -8,7 +8,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: 850 TL
-host: Psikolog Ayşıl
+host: Uzman Psikolog Ayşıl
 image: images/workshops-candle.webp
 imageAlt: Deniz kıyısında, beyaz keten bir örtünün üzerindeki mumu kibritle yakan bir el.
 translationKey: easing-the-past
@@ -31,7 +31,7 @@ Amacımız geçmişi unutmak ya da silmek değil; onunla daha nazik ve daha özg
 
 Daha önce meditasyon deneyimin olması gerekmiyor. Sessiz bir köşe, rahat bir oturuş ve kendine ayıracağın bir saat yeterli.
 
-Psikolog Ayşıl eşliğinde gerçekleşecek bu mini atölyeye seni de bekliyoruz.
+Uzman Psikolog Ayşıl eşliğinde gerçekleşecek bu mini atölyeye seni de bekliyoruz.
 
 ## Kayıt
 

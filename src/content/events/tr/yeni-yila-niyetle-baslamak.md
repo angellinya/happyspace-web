@@ -8,7 +8,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: 850 TL
-host: Psikolog Aynil
+host: Uzman Psikolog Aynil
 image: images/sessions-journal.webp
 imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
 translationKey: happyspace-rituals-new-year-intentions
@@ -33,7 +33,7 @@ Kusursuz bir yıl planlamak ya da kendimize yeni hedefler yüklemek yerine, nas�
 
 Daha önce journaling yapmış olman gerekmiyor. Bir defter, bir kalem, biraz merak ve kendine ayıracağın 50 dakika yeterli.
 
-Psikolog Aynil eşliğinde gerçekleşecek bu buluşmaya seni de bekliyoruz.
+Uzman Psikolog Aynil eşliğinde gerçekleşecek bu buluşmaya seni de bekliyoruz.
 
 ## Kayıt
 

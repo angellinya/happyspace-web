@@ -4,7 +4,7 @@ summary: "Tekrar eden döngüleri fark edip iç sesimizle, bedenimizle ve değer
 type: workshop
 start: "2026-02-08"
 languages: [tr]
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 image: images/tea-hands.webp
 imageAlt: Beyaz örgü kazaklı eller arasında tutulan bir fincan çay.
 translationKey: new-relationship-with-yourself

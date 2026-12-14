@@ -4,7 +4,7 @@ summary: "Değerler, adanmış eylem ve varoluşçu terapiden beslenerek anlam d
 type: workshop
 start: "2026-04-10"
 languages: [tr]
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 image: images/wheat-path.webp
 imageAlt: Gün batımında altın rengi bir buğday tarlasının içinden ufka uzanan bir patika.
 translationKey: search-for-meaning

@@ -9,7 +9,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: Ücretsiz
-host: Psikolog Aynil
+host: Uzman Psikolog Aynil
 image: images/forest-light.webp
 imageAlt: Karlı dağların eteğinde, ağaçların arasından süzülen sabah güneşi ve berrak bir dere.
 translationKey: attention-and-the-brain

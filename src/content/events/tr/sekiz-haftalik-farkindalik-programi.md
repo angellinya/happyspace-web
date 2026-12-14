@@ -10,7 +10,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 capacity: 12 kişi
-host: Psikolog Ayşıl & Psikolog Aynil
+host: Uzman Psikolog Ayşıl & Uzman Psikolog Aynil
 translationKey: eight-week-mindfulness
 image: images/coast-walk.webp
 imageAlt: Kıyı boyunca uzanan toprak bir patikada, denize doğru yürüyen biri.

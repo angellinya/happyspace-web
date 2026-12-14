@@ -4,7 +4,7 @@ summary: "Ertelemenin ardındaki düşünce, duygu ve kaçınma döngülerini AC
 type: workshop
 start: "2026-09-24"
 languages: [tr]
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 image: images/stone-stairs.webp
 imageAlt: Gün ışığı alan, bej taştan kıvrımlı bir merdiven.
 translationKey: why-is-starting-so-hard

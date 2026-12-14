@@ -59,8 +59,8 @@ const organisation = {
   logo: new URL('/favicon.svg', site).href,
   sameAs: ['https://www.instagram.com/happyspace.wellbeing/', 'https://www.linkedin.com/company/happyspacewellbeing/'],
   founder: [
-    { '@type': 'Person', name: 'Ayşıl', jobTitle: lang === 'tr' ? 'Psikolog' : 'Psychologist' },
-    { '@type': 'Person', name: 'Aynil', jobTitle: lang === 'tr' ? 'Psikolog' : 'Psychologist' },
+    { '@type': 'Person', name: 'Ayşıl', jobTitle: lang === 'tr' ? 'Uzman Psikolog' : 'Psychologist' },
+    { '@type': 'Person', name: 'Aynil', jobTitle: lang === 'tr' ? 'Uzman Psikolog' : 'Psychologist' },
   ],
 };
 const ld = [organisation, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [])];

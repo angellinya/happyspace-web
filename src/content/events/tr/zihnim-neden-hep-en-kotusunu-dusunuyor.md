@@ -4,7 +4,7 @@ summary: "Felaket senaryolarının nasıl büyüdüğünü anlayıp düşüncele
 type: workshop
 start: "2026-10-25"
 languages: [tr]
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 image: images/fog-hills.webp
 imageAlt: Sabah sisinin ve altın rengi ışığın sardığı yumuşak tepeler.
 translationKey: mind-expects-the-worst

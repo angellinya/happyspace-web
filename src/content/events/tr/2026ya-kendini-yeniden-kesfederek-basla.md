@@ -4,7 +4,7 @@ summary: "Yeni yıla farkındalık, öz-şefkat ve değerlerimize hizalanan niye
 type: workshop
 start: "2025-12-21"
 languages: [tr]
-host: Psikolog Ayşıl ve Psikolog Aynil
+host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 image: images/curtain-light.webp
 imageAlt: Tül perdelerin arasından odaya süzülen sıcak gün ışığı.
 translationKey: new-year-2026-rediscover
