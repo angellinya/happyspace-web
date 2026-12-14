@@ -3,8 +3,8 @@
 title: Öz-şefkat üzerine bir akşam
 summary: Kendimize nasıl konuştuğumuzu fark etmek ve daha nazik bir iç ses geliştirmek için deneyimsel bir atölye.
 type: workshop
-start: "2027-01-21T19:30"
-end: "2027-01-21T21:30"
+start: "2027-01-31T19:30"
+end: "2027-01-31T21:30"
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
