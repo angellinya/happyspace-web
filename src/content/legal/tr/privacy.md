@@ -1,7 +1,7 @@
 ---
 title: Gizlilik ve KVKK Aydınlatma Metni
 description: HappySpace Wellbeing'in kişisel verileri nasıl işlediğine dair aydınlatma metni.
-updated: "2026-11-28"
+updated: "2026-12-14"
 ---
 
 <!-- TASLAK: Bu metin bir şablondur. Yayına almadan önce bir hukuk danışmanına kontrol ettirin ve veri sorumlusu bilgilerini (unvan, adres, MERSİS vb.) ekleyin. -->
@@ -14,7 +14,7 @@ HappySpace Wellbeing. İletişim: happyspacewellbeing@gmail.com
 
 ## İşlenen kişisel veriler
 
-Formlarımız aracılığıyla bizimle paylaştığın ad soyad, e-posta adresi, telefon numarası (isteğe bağlı), yaşadığın şehir, tercih ettiğin dil ve mesajında yer verdiğin bilgiler. Web sitemiz, temel işleyiş için gerekli olanlar dışında çerez kullanmaz.
+Formlarımız aracılığıyla bizimle paylaştığın ad soyad, e-posta adresi, telefon numarası (isteğe bağlı), yaşadığın şehir, tercih ettiğin dil ve mesajında yer verdiğin bilgiler.
 
 ## İşleme amaçları
 
@@ -22,15 +22,24 @@ Formlarımız aracılığıyla bizimle paylaştığın ad soyad, e-posta adresi,
 - Etkinlik, atölye ve program kayıtlarını yönetmek
 - HappySpace Club bekleme listesi ve başvurularını değerlendirmek
 - Açık onay vermen hâlinde bülten göndermek
+- İzin vermen hâlinde web sitemizin nasıl kullanıldığını anlamak ve geliştirmek
 - Yasal yükümlülüklerimizi yerine getirmek
 
 ## Hukuki sebepler
 
-Kişisel verilerin; KVKK'nın 5. maddesinde yer alan bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, veri sorumlusunun meşru menfaati ve bülten gönderimi için açık rızan hukuki sebeplerine dayanılarak işlenir.
+Kişisel verilerin; KVKK'nın 5. maddesinde yer alan bir sözleşmenin kurulması veya ifasıyla doğrudan ilgili olması, veri sorumlusunun meşru menfaati ve bülten gönderimi ile istatistik çerezleri için açık rızan hukuki sebeplerine dayanılarak işlenir.
+
+## Çerezler ve site istatistikleri
+
+Web sitemiz, temel işleyiş için gerekli olanlar dışında yalnızca **iznin olursa** çerez kullanır. Siteye ilk girişinde bu izni sana soruyoruz; izin vermezsen istatistik araçları hiç yüklenmez.
+
+İzin verirsen, Google Tag Manager aracılığıyla Google Analytics'i kullanırız. Bu sayede hangi sayfaların ziyaret edildiğini, ziyaretçilerin siteye nereden geldiğini, cihaz ve tarayıcı türünü ve yaklaşık konumu (şehir/ülke düzeyinde) toplu olarak görebiliriz. Bu hizmet Google tarafından sağlanır ve veriler yurt dışında işlenebilir. Reklam veya kişiselleştirilmiş reklam amaçlı çerez kullanmayız.
+
+Tercihini dilediğin zaman her sayfanın en altındaki **Çerez tercihleri** bağlantısından değiştirebilirsin.
 
 ## Aktarım
 
-Kişisel verilerin, yalnızca hizmetlerimizi sunabilmek için kullandığımız barındırma, form ve e-posta hizmet sağlayıcılarıyla, bu amaçlarla sınırlı olarak paylaşılabilir. Bu sağlayıcıların bir kısmı yurt dışında bulunabilir.
+Kişisel verilerin, yalnızca hizmetlerimizi sunabilmek için kullandığımız barındırma, form, e-posta ve (iznin hâlinde) site istatistiği hizmet sağlayıcılarıyla, bu amaçlarla sınırlı olarak paylaşılabilir. Bu sağlayıcıların bir kısmı yurt dışında bulunabilir.
 
 ## Saklama süresi
 

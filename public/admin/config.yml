@@ -2901,6 +2901,13 @@
                   "widget": "string"
                 }
               ]
+            },
+            {
+              "name": "gtm",
+              "label": "Google Tag Manager ID",
+              "widget": "string",
+              "required": false,
+              "hint": "GTM-XXXXXXX. Loads only after a visitor accepts the cookie banner."
             }
           ]
         }

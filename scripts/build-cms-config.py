@@ -105,7 +105,8 @@ for code, name in LANGS:
         S("title", "Title"), T("description", "Description"), {"name": "updated", "label": "Last updated", "widget": "datetime", "time_format": False, "format": "YYYY-MM-DD"}, {"name": "body", "label": "Text", "widget": "markdown"}]}]})
 collections.append({"name": "settings", "label": "Site settings", "files": [{"name": "site", "label": "Contact & links", "file": "src/content/settings/site.yml", "format": "yaml", "fields": [
     S("email", "Email"), S("calendly", "Calendly URL"), S("instagram", "Instagram URL"), S("linkedin", "LinkedIn URL"),
-    O("hours", "Hours", [S("tueFri", "Tuesday – Friday"), S("sat", "Saturday")])]}]})
+    O("hours", "Hours", [S("tueFri", "Tuesday – Friday"), S("sat", "Saturday")]),
+    S("gtm", "Google Tag Manager ID", required=False, hint="GTM-XXXXXXX. Loads only after a visitor accepts the cookie banner.")]}]})
 
 config = {
   "backend": {"name": "github", "repo": "angellinya/happyspace-web", "branch": "main"},

@@ -18,6 +18,7 @@ const settings = defineCollection({
     instagram: z.string().url(),
     linkedin: z.string().url(),
     hours: z.object({ tueFri: z.string(), sat: z.string() }),
+    gtm: z.string().regex(/^GTM-[A-Z0-9]+$/).optional(),
   }),
 });
 

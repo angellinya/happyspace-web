@@ -9,6 +9,8 @@ import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ConsentBanner from '../components/ConsentBanner.astro';
+import { getSettings } from '../lib/content';
 import { htmlLang, ogLocale, type Alternates, type Lang } from '../i18n/config';
 import { useT } from '../i18n/ui';
 import defaultOg from '../assets/images/lakeside-friends.webp';
@@ -40,6 +42,8 @@ const {
 } = Astro.props;
 
 const t = useT(lang);
+const settings = await getSettings();
+const gtm = import.meta.env.PROD ? settings.gtm : undefined;
 const site = Astro.site!;
 const fullTitle = title ? `${title} — HappySpace Wellbeing` : `HappySpace Wellbeing — ${t('site.tagline')}`;
 const desc = description ?? t('meta.defaultDescription');
@@ -103,6 +107,7 @@ const ld = [organisation, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd]
       <slot />
     </main>
     <Footer lang={lang} alternates={alternates} />
+    {gtm && <ConsentBanner lang={lang} gtm={gtm} />}
 
   </body>
 </html>

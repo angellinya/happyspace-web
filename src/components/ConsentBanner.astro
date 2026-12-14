@@ -1,0 +1,110 @@
+---
+/**
+ * Analytics consent (KVKK / GDPR).
+ * Google Tag Manager is NOT loaded until the visitor clicks "Kabul et".
+ * The choice is remembered in localStorage ('hs-consent' = granted | denied).
+ * Any element with [data-consent-open] (e.g. the footer link) reopens the banner.
+ */
+import { path, type Lang } from '../i18n/config';
+import { useT } from '../i18n/ui';
+
+interface Props { lang: Lang; gtm: string }
+const { lang, gtm } = Astro.props;
+const t = useT(lang);
+---
+
+<div class="consent ground-sand" data-consent data-gtm={gtm} role="region" aria-label={t('consent.label')} hidden>
+  <p class="consent__text">
+    {t('consent.text')} <a href={path('privacy', lang)}>{t('consent.more')}</a>
+  </p>
+  <div class="consent__actions">
+    <button type="button" class="consent__btn" data-consent-choice="denied">{t('consent.decline')}</button>
+    <button type="button" class="consent__btn" data-consent-choice="granted">{t('consent.accept')}</button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var KEY = 'hs-consent';
+    var box = document.querySelector('[data-consent]');
+    if (!box) return;
+    var id = box.getAttribute('data-gtm');
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { window.dataLayer.push(arguments); }
+
+    function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
+    function set(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+    function loadGtm() {
+      if (window.__hsGtm) return;
+      window.__hsGtm = true;
+      // Analytics only — never advertising.
+      gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+      window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(id);
+      document.head.appendChild(s);
+    }
+
+    function clearGaCookies() {
+      var host = location.hostname.replace(/^www\./, '');
+      document.cookie.split(';').forEach(function (c) {
+        var name = c.split('=')[0].trim();
+        if (/^_ga|^_gid|^_gat/.test(name)) {
+          ['', '; domain=' + host, '; domain=.' + host].forEach(function (d) {
+            document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + d;
+          });
+        }
+      });
+    }
+
+    function show() { box.hidden = false; }
+    function hide() { box.hidden = true; }
+
+    box.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-consent-choice]');
+      if (!btn) return;
+      var v = btn.getAttribute('data-consent-choice');
+      set(v);
+      hide();
+      if (v === 'granted') loadGtm();
+      else {
+        if (window.__hsGtm) gtag('consent', 'update', { analytics_storage: 'denied' });
+        clearGaCookies();
+      }
+    });
+
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-consent-open]')) { e.preventDefault(); show(); }
+    });
+
+    var c = get();
+    if (c === 'granted') loadGtm();
+    else if (c !== 'denied') show();
+  })();
+</script>
+
+<style>
+  .consent {
+    position: fixed; z-index: 60;
+    left: 0.75rem; right: 0.75rem; bottom: 0.75rem;
+    max-width: 23rem;
+    padding: 0.8rem 1rem;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    box-shadow: 0 10px 28px -16px rgba(46, 29, 26, 0.3);
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.45rem 1rem;
+  }
+  .consent[hidden] { display: none; }
+  .consent__text { flex: 1 1 13rem; font-size: 0.75rem; line-height: 1.5; color: var(--ink-soft); }
+  .consent__text a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .consent__actions { display: flex; gap: 1rem; margin-left: auto; }
+  .consent__btn {
+    font-size: 0.66rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase;
+    color: var(--burgundy); padding: 0.35rem 0; white-space: nowrap;
+    border-bottom: 1px solid transparent; transition: border-color 0.3s var(--ease);
+  }
+  .consent__btn:hover, .consent__btn:focus-visible { border-bottom-color: currentColor; }
+  @media (min-width: 720px) { .consent { left: 1.25rem; bottom: 1.25rem; right: auto; } }
+</style>

@@ -6,3 +6,5 @@ linkedin: https://www.linkedin.com/company/happyspacewellbeing/
 hours:
   tueFri: "10:00 – 18:00"
   sat: "11:00 – 17:00"
+# Google Tag Manager container. Loads only after a visitor accepts the cookie banner.
+gtm: GTM-M5XSRFMQ

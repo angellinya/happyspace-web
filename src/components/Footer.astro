@@ -66,6 +66,7 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
     <div class="site-footer__base">
       <p>© {year} HappySpace Wellbeing. {t('footer.rights')}</p>
       <a href={path('privacy', lang)}>{t('footer.legal')}</a>
+      {s.gtm && <button type="button" class="site-footer__cookies" data-consent-open>{t('consent.prefs')}</button>}
       <a href="#main">{t('footer.top')} ↑</a>
     </div>
   </div>
@@ -100,4 +101,6 @@ const other: Lang = lang === 'tr' ? 'en' : 'tr';
     display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; justify-content: space-between; font-size: 0.74rem; opacity: 0.75;
   }
   .site-footer__base p { flex: 1 1 auto; }
+  .site-footer__cookies { font-size: inherit; text-align: left; }
+  .site-footer__cookies:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 </style>
