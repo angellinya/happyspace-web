@@ -8,6 +8,7 @@ format: online
 location: Online · The link is shared after registration
 languages: [tr]
 price: 850 TL
+capacity: 4 of 12 booked
 host: Psychologist Ayşıl
 image: images/workshops-candle.webp
 imageAlt: A hand lighting a candle with a match, on white linen beside the sea.

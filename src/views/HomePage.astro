@@ -26,16 +26,6 @@ const founders = about.founders.people as { key: string; name: string; role: str
 ---
 
 <Base lang={lang} title={p.meta.title} description={p.meta.description} alternates={alternatesFor('home')} header="overlay" ogImage={img(p.hero.image)}>
-  {
-    lang === 'tr' && (
-      <script is:inline>
-        // Returning visitors who explicitly chose English land on the English home.
-        try {
-          if (localStorage.getItem('hs-lang') === 'en' && !document.referrer.startsWith(location.origin)) location.replace('/en/');
-        } catch (e) {}
-      </script>
-    )
-  }
 
   <!-- Hero -->
   <section class="hero on-image" aria-labelledby="hero-title">

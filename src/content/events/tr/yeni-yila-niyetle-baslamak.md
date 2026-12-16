@@ -8,6 +8,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: 850 TL
+capacity: 3 / 12 kişi
 host: Uzman Psikolog Aynil
 image: images/sessions-journal.webp
 imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.

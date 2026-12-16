@@ -97,6 +97,31 @@ const ld = [organisation, ...(Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd]
     <meta name="theme-color" content={ground === 'burgundy' ? '#7f3a33' : '#f9ede2'} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script is:inline>
+      // Language: on arrival from outside the site, send visitors to their language.
+      // An explicit choice from the language switch ('hs-lang') always wins; otherwise the browser language decides
+      // (Turkish → TR, anything else → EN). Search-engine crawlers are never redirected.
+      (function () {
+        try {
+          if (/bot|crawl|spider|slurp|lighthouse|preview|headless/i.test(navigator.userAgent)) return;
+          if (document.referrer && document.referrer.indexOf(location.origin) === 0) return;
+          var page = (document.documentElement.lang || 'tr').slice(0, 2);
+          var want = localStorage.getItem('hs-lang');
+          if (want !== 'tr' && want !== 'en') {
+            var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'tr'];
+            want = 'en';
+            for (var i = 0; i < langs.length; i++) {
+              var l = String(langs[i]).toLowerCase();
+              if (l.indexOf('tr') === 0) { want = 'tr'; break; }
+              if (l.indexOf('en') === 0) { want = 'en'; break; }
+            }
+          }
+          if (want === page) return;
+          var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+          if (alt && alt.href) { var to = new URL(alt.href).pathname; if (to !== location.pathname) location.replace(to + location.search + location.hash); }
+        } catch (e) {}
+      })();
+    </script>
     <script is:inline>document.documentElement.classList.add('js');</script>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
   </head>

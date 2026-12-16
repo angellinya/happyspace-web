@@ -8,6 +8,7 @@ format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
 price: 850 TL
+capacity: 4 / 12 kişi
 host: Uzman Psikolog Ayşıl
 image: images/workshops-candle.webp
 imageAlt: Deniz kıyısında, beyaz keten bir örtünün üzerindeki mumu kibritle yakan bir el.

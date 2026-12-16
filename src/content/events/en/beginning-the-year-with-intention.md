@@ -8,6 +8,7 @@ format: online
 location: Online · The link is shared after registration
 languages: [tr]
 price: 850 TL
+capacity: 3 of 12 booked
 host: Psychologist Aynil
 image: images/sessions-journal.webp
 imageAlt: An open journal with a ribbon bookmark on an oak table, beside a candle and a seashell.
