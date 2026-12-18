@@ -8,6 +8,7 @@ end: "2027-01-31T21:30"
 format: online
 location: Online · Bağlantı kayıt sonrası paylaşılır
 languages: [tr]
+price: 1.850 TL
 host: Uzman Psikolog Ayşıl ve Uzman Psikolog Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp
@@ -25,3 +26,7 @@ Kış ortasında, yılın temposunun biraz yavaşladığı bir akşam. Bu atöly
 - Paylaşım ve kapanış
 
 Herhangi bir ön deneyim gerekmez. Yanında bir defter, bir kalem ve sıcak bir içecek olması yeterli.
+
+## Kayıt
+
+Katılım ücreti 1.850 TL. Kaydın tamamlanabilmesi için ödeme yapılması gerekiyor; ödeme bilgileri kayıt sonrasında e-posta ile iletilecek. Bu etkinlik **Türkçe** gerçekleştirilecektir.

@@ -8,6 +8,7 @@ end: "2027-01-31T21:30"
 format: online
 location: Online · Link shared on registration
 languages: [tr]
+price: 1,850 TL
 host: Psychologist Ayşıl and Psychologist Aynil
 translationKey: evening-self-compassion
 image: images/linen-coffee.webp
@@ -26,4 +27,6 @@ A winter evening, when the pace of the year has eased a little. In this workshop
 
 No previous experience is needed. A notebook, a pen and a warm drink are all you need to bring.
 
-Please note that this workshop is delivered in Turkish.
+## Registration
+
+The fee is 1,850 TL. Your place is confirmed once payment is made; payment details are sent by email after you register. This workshop is delivered in **Turkish**.
