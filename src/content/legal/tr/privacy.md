@@ -39,7 +39,7 @@ Tercihini dilediğin zaman her sayfanın en altındaki **Çerez tercihleri** ba�
 
 ## Aktarım
 
-Kişisel verilerin, yalnızca hizmetlerimizi sunabilmek için kullandığımız barındırma, form, e-posta ve (iznin hâlinde) site istatistiği hizmet sağlayıcılarıyla, bu amaçlarla sınırlı olarak paylaşılabilir. Bu sağlayıcıların bir kısmı yurt dışında bulunabilir.
+Kişisel verilerin, yalnızca hizmetlerimizi sunabilmek için kullandığımız barındırma, form, randevu (Calendly), e-posta ve (iznin hâlinde) site istatistiği hizmet sağlayıcılarıyla, bu amaçlarla sınırlı olarak paylaşılabilir. Bu sağlayıcıların bir kısmı yurt dışında bulunabilir.
 
 ## Saklama süresi
 

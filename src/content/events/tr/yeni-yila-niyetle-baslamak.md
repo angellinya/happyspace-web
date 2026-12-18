@@ -13,6 +13,7 @@ host: Uzman Psikolog Aynil
 image: images/sessions-journal.webp
 imageAlt: Meşe bir masada, kurdele ayraçlı açık bir defter; yanında bir mum ve bir deniz kabuğu.
 translationKey: happyspace-rituals-new-year-intentions
+registerUrl: https://calendly.com/happyspacewellbeing/yeni-yila-niyetle-baslamak-mini-atolye
 ---
 
 Yeni bir yıl, yeni başlangıçlar, yeni deneyimler ve biriktirilecek güzel anılar…

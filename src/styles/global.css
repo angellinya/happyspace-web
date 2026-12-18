@@ -374,3 +374,9 @@ fieldset.field { border: 0; padding: 0; min-width: 0; }
 .prose--legal > p:first-child::first-letter { all: unset; }
 .prose--legal h2 { font-family: var(--sans); font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; margin-top: 2.4em; }
 .prose--legal { font-size: 1rem; }
+
+/* ---------- Calendly pop-up (event registration) ---------- */
+/* Let the pop-up use the screen height (up to 900px) so each Calendly step fits without an inner scroll bar where possible. */
+@media (min-width: 976px) {
+  html body .calendly-overlay .calendly-popup { height: calc(100% - 2rem); max-height: 1080px !important; }
+}

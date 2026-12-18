@@ -13,6 +13,7 @@ host: Psychologist Aynil
 image: images/sessions-journal.webp
 imageAlt: An open journal with a ribbon bookmark on an oak table, beside a candle and a seashell.
 translationKey: happyspace-rituals-new-year-intentions
+registerUrl: https://calendly.com/happyspacewellbeing/yeni-yila-niyetle-baslamak-mini-atolye
 ---
 
 A new year: new beginnings, new experiences and lovely memories still to be made…

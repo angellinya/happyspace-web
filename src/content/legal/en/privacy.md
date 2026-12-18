@@ -39,7 +39,7 @@ You can change your choice at any time with the **Cookie preferences** link at t
 
 ## Sharing
 
-Your data may be shared, solely for these purposes, with the hosting, form, email and (with your permission) site-analytics providers we use to deliver our services. Some of these providers may be located outside Türkiye.
+Your data may be shared, solely for these purposes, with the hosting, form, booking (Calendly), email and (with your permission) site-analytics providers we use to deliver our services. Some of these providers may be located outside Türkiye.
 
 ## How long we keep it
 
