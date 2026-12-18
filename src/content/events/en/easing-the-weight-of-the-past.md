@@ -13,6 +13,7 @@ host: Psychologist Ayşıl
 image: images/workshops-candle.webp
 imageAlt: A hand lighting a candle with a match, on white linen beside the sea.
 translationKey: easing-the-past
+registerUrl: https://calendly.com/happyspacewellbeing/gecmisi-hafifletmek-mini-atolye
 ---
 
 We all carry something from the past: words left unsaid, stories left unfinished, sometimes a regret, sometimes a hurt…

@@ -93,7 +93,7 @@ const ld = {
         {upcoming && (
           <aside class="ev-register ground-sand grain" id="register" aria-labelledby="register-title">
             <h2 id="register-title" class="h4">{t('events.register')}</h2>
-            <p class="small muted">{t(d.registerUrl ? 'events.registerLinkIntro' : 'events.registerIntro')}</p>
+            <p class="small muted">{t(d.registerUrl ? (/^(ücretsiz|free)$/i.test(d.price ?? '') ? 'events.registerLinkIntroFree' : 'events.registerLinkIntro') : 'events.registerIntro')}</p>
             {d.registerUrl ? (
               <a class="btn btn--solid" href={d.registerUrl} target="_blank" rel="noopener" data-calendly={/^https:\/\/calendly\.com\//.test(d.registerUrl) ? '' : undefined}>{t('events.register')} <span class="arrow" aria-hidden="true">→</span></a>
             ) : (

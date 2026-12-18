@@ -12,6 +12,7 @@ host: Uzman Psikolog Ayşıl
 image: images/tree-bench-sunset.webp
 imageAlt: Gün batımında yaşlı bir ağacın altında, bankta oturup vadiye bakan uzun saçlı bir kadın.
 translationKey: how-aware-are-we-living
+registerUrl: https://calendly.com/happyspacewellbeing/hayatimizi-ne-kadar-farkinda-yasiyoruz-soylesi
 ---
 
 Gündelik hayatımızın ne kadarını otomatik pilotta geçiriyoruz? Bu söyleşide mindfulness ve psikolojik esneklik perspektifinden gündelik hayatımızı nasıl deneyimlediğimizi, kendimizle ve yaşadığımız anla nasıl bir ilişki kurduğumuzu konuşacağız.

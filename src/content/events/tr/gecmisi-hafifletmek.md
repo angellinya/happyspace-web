@@ -13,6 +13,7 @@ host: Uzman Psikolog Ayşıl
 image: images/workshops-candle.webp
 imageAlt: Deniz kıyısında, beyaz keten bir örtünün üzerindeki mumu kibritle yakan bir el.
 translationKey: easing-the-past
+registerUrl: https://calendly.com/happyspacewellbeing/gecmisi-hafifletmek-mini-atolye
 ---
 
 Hepimiz geçmişten bir şeyler taşırız: söylenemeyen sözler, tamamlanmamış hikâyeler, bazen bir pişmanlık, bazen bir kırgınlık…

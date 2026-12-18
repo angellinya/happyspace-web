@@ -12,6 +12,7 @@ host: Psychologist Ayşıl
 image: images/tree-bench-sunset.webp
 imageAlt: A woman with long hair sitting on a bench beneath an old tree at sunset, looking out over a valley.
 translationKey: how-aware-are-we-living
+registerUrl: https://calendly.com/happyspacewellbeing/hayatimizi-ne-kadar-farkinda-yasiyoruz-soylesi
 ---
 
 How much of our daily lives do we spend on autopilot? In this talk, we look at how we experience everyday life from the perspective of mindfulness and psychological flexibility, and at the relationship we build with ourselves and with the present moment.
